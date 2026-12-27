@@ -13,5 +13,8 @@
     "typecheck": "npm run typecheck -w @gospel-world/shared",
     "test": "npm run test -w @gospel-world/shared",
     "ci": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
   }
 }

@@ -36,7 +36,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Scan for committed secrets
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The gitleaks GitHub Action requires a licence key for organisation-owned
+      # repositories. Running the open-source scanner directly needs no key.
+      - name: Scan full git history for committed secrets
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo" \
+            zricethezav/gitleaks:v8.18.4 \
+            detect --source=/repo --redact --verbose --exit-code=1
