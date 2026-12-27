@@ -1,0 +1,24 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment and secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Supabase local stack
+supabase/.branches/
+supabase/.temp/
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
+*.log

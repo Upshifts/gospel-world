@@ -1,0 +1,17 @@
+{
+  "name": "gospel-world",
+  "version": "0.0.0",
+  "private": true,
+  "description": "GOSPEL WORLD (provisional project name): international Gospel music streaming platform",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "npm run typecheck -w @gospel-world/shared",
+    "test": "npm run test -w @gospel-world/shared",
+    "ci": "npm run typecheck && npm test"
+  }
+}
