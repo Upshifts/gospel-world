@@ -9,13 +9,13 @@ var TEXT = {
     emptyT: "The first songs are on their way", emptyS: "Songs appear here as soon as they are published.", verse: "O sing unto the Lord a new song: sing unto the Lord, all the earth.", ref: "Psalm 96:1 (KJV)",
     failT: "Can't load the music", failS: "Check your internet connection, then try again.", retry: "Try again", loading: "Loading music…", libEmpty: "Songs you play show up here", libSub: "Kept on this phone only.",
     from: "Playing from", next: "Next up", play: "Play", pause: "Pause", nextB: "Next song", prev: "Previous song", shuffle: "Shuffle", repeat: "Repeat", close: "Close player", open: "Open player", back: "Back", seek: "Position in song",
-    noPlay: "This song can't be played right now.", noNet: "No connection. Check your internet and try again.", gone: "This page is no longer available.", song1: "song", songN: "songs", album: "Album", single: "Single", ep: "EP", artist: "Artist", phone: "On this phone", add: "Add songs from this phone", phoneSub: "Only you can hear these. They are never uploaded.", remove: "Remove from this phone", more: "Options for", edit: "Song details", fTitle: "Title", fWho: "Artist", fAlb: "Album", photo: "Choose a photo", save: "Save", cancel: "Cancel", unknown: "Unknown artist", newest: "Newest", az: "A–Z", byArtist: "By artist", seeAll: "See all", adding: "Adding songs", added: "Added", dup: "Already added", offline: "You're offline. Songs on this phone still play.", badFile: "That file isn't a song this phone can play.", noKeep: "Added for now. This phone has no room to keep it.", lang: "Mudar para português", other: "PT" },
+    noPlay: "This song can't be played right now.", noNet: "No connection. Check your internet and try again.", gone: "This page is no longer available.", song1: "song", songN: "songs", album: "Album", single: "Single", ep: "EP", artist: "Artist", phone: "On this phone", add: "Add songs from this phone", phoneSub: "Only you can hear these. They are never uploaded.", remove: "Remove from this phone", more: "Options for", edit: "Song details", fTitle: "Title", fWho: "Artist", fAlb: "Album", photo: "Choose a photo", artistPic: "Artist photo", artistPicSub: "Used on every song by this artist that has no photo of its own.", noPic: "That photo couldn't be opened.", save: "Save", cancel: "Cancel", unknown: "Unknown artist", newest: "Newest", az: "A–Z", byArtist: "By artist", seeAll: "See all", adding: "Adding songs", added: "Added", dup: "Already added", offline: "You're offline. Songs on this phone still play.", badFile: "That file isn't a song this phone can play.", noKeep: "Added for now. This phone has no room to keep it.", lang: "Mudar para português", other: "PT" },
   pt: { home: "Início", search: "Pesquisar", library: "Biblioteca", am: "Bom dia", pm: "Boa tarde", eve: "Boa noite", recent: "Tocadas recentemente", fresh: "Músicas novas", albums: "Álbuns", artists: "Artistas", songs: "Músicas", all: "Todas as músicas",
     find: "Músicas, artistas ou álbuns", start: "Encontre um louvor", startSub: "Pesquise por música, artista ou álbum.", none: "Nada encontrado para", noneSub: "Verifique a ortografia ou tente o nome do artista.",
-    emptyT: "As primeiras músicas estão a chegar", emptyS: "As músicas aparecem aqui assim que forem publicadas.", verse: "Cantai ao Senhor um cântico novo, cantai ao Senhor, todos os moradores da terra.", ref: "Salmos 96:1 (Almeida)",
+    emptyT: "As primeiras músicas estão a chegar", emptyS: "As músicas aparecem aqui assim que forem publicadas.", verse: "Cantai ao Senhor um cântico novo, cantai ao Senhor, toda a terra.", ref: "Salmos 96:1 (Almeida)",
     failT: "Não foi possível carregar a música", failS: "Verifique a ligação à internet e tente novamente.", retry: "Tentar novamente", loading: "A carregar músicas…", libEmpty: "As músicas que ouvir aparecem aqui", libSub: "Guardadas apenas neste telefone.",
     from: "A tocar de", next: "A seguir", play: "Tocar", pause: "Pausar", nextB: "Próxima música", prev: "Música anterior", shuffle: "Aleatório", repeat: "Repetir", close: "Fechar leitor", open: "Abrir leitor", back: "Voltar", seek: "Posição na música",
-    noPlay: "Esta música não pode ser tocada agora.", noNet: "Sem ligação. Verifique a internet e tente novamente.", gone: "Esta página já não está disponível.", song1: "música", songN: "músicas", album: "Álbum", single: "Single", ep: "EP", artist: "Artista", phone: "Neste telefone", add: "Adicionar músicas deste telefone", phoneSub: "Só você as pode ouvir. Nunca são enviadas.", remove: "Remover deste telefone", more: "Opções para", edit: "Detalhes da música", fTitle: "Título", fWho: "Artista", fAlb: "Álbum", photo: "Escolher uma foto", save: "Guardar", cancel: "Cancelar", unknown: "Artista desconhecido", newest: "Recentes", az: "A–Z", byArtist: "Por artista", seeAll: "Ver todas", adding: "A adicionar músicas", added: "Adicionadas", dup: "Já adicionada", offline: "Está sem ligação. As músicas deste telefone continuam a tocar.", badFile: "Este ficheiro não é uma música que o telefone possa tocar.", noKeep: "Adicionada por agora. Não há espaço para a guardar.", lang: "Switch to English", other: "EN" }
+    noPlay: "Esta música não pode ser tocada agora.", noNet: "Sem ligação. Verifique a internet e tente novamente.", gone: "Esta página já não está disponível.", song1: "música", songN: "músicas", album: "Álbum", single: "Single", ep: "EP", artist: "Artista", phone: "Neste telefone", add: "Adicionar músicas deste telefone", phoneSub: "Só você as pode ouvir. Nunca são enviadas.", remove: "Remover deste telefone", more: "Opções para", edit: "Detalhes da música", fTitle: "Título", fWho: "Artista", fAlb: "Álbum", photo: "Escolher uma foto", artistPic: "Foto do artista", artistPicSub: "Usada em todas as músicas deste artista que não têm foto própria.", noPic: "Não foi possível abrir essa foto.", save: "Guardar", cancel: "Cancelar", unknown: "Artista desconhecido", newest: "Recentes", az: "A–Z", byArtist: "Por artista", seeAll: "Ver todas", adding: "A adicionar músicas", added: "Adicionadas", dup: "Já adicionada", offline: "Está sem ligação. As músicas deste telefone continuam a tocar.", badFile: "Este ficheiro não é uma música que o telefone possa tocar.", noKeep: "Adicionada por agora. Não há espaço para a guardar.", lang: "Switch to English", other: "EN" }
 };
 function read(k, d) { try { var v = JSON.parse(localStorage.getItem("gw." + k)); return v == null ? d : v; } catch (e) { return d; } }
 function save(k, v) { try { localStorage.setItem("gw." + k, JSON.stringify(v)); } catch (e) {} }
@@ -34,35 +34,54 @@ var PATHS = {
   home: "M12 3 3 10.5V21h6.5v-6h5v6H21V10.5z", search: "M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.8 4.7 1.4-1.4-4.8-4.7A7.5 7.5 0 0 0 10.5 3m0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11", library: "M4 4h2v16H4zm5 0h2v16H9zm4.6.6 1.9-.6 5 15.4-1.9.6z",
   play: "M7 4.5v15l12.5-7.5z", pause: "M6.5 4.5h4v15h-4zm7 0h4v15h-4z", next: "M5 4.5v15l10.5-7.5zM16.5 4.5h2.5v15h-2.5z", prev: "M19 4.5v15L8.500 12zM5 4.500h2.500v15H5z",
   shuffle: "M16 4l4.500 3.500L16 11V8.500h-1.700l-6.600 8.500H3v-2h3.700l6.600-8.500H16zM3 6.500h4.700l2 2.600-1.300 1.600-2.700-2.200H3zm10.300 6.800 1.700 2.200H16V13l4.500 3.500L16 20v-2.500h-2.700L12 15z", repeat: "M7 6h10v-2.500l4.500 3.500-4.500 3.500V8H6v4H4V8a2 2 0 0 1 2-2zm10 12H7v2.500L2.500 17 7 13.500V16h11v-4h2v4a2 2 0 0 1-2 2z",
-  plus: "M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z", more: "M10.500 4h3v3h-3zm0 6.500h3v3h-3zm0 6.500h3v3h-3z", close: "M6.400 5 12 10.600 17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400-5.600-5.600L6.400 19 5 17.600l5.600-5.600L5 6.400z",
+  plus: "M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z", more: "M10.500 4h3v3h-3zm0 6.500h3v3h-3zm0 6.500h3v3h-3z", photo: "M9 4h6l1.500 2.500H20a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7.500a1 1 0 0 1 1-1h3.500zm3 4.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9m0 2a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5", close: "M6.400 5 12 10.600 17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400-5.600-5.600L6.400 19 5 17.600l5.600-5.600L5 6.400z",
   down: "M5.400 8 12 14.600 18.600 8 20 9.400l-8 8-8-8z", back: "M15.500 4 17 5.400 10.400 12l6.600 6.600-1.500 1.400-8-8z"
 };
 var NS = "http://www.w3.org/2000/svg";
 function icon(n) { var s = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "i"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", PATHS[n]); s.append(p); return s; }
 function setIcon(btn, n, label) { btn.replaceChildren(icon(n)); if (label) btn.setAttribute("aria-label", label); }
 
-// ---- cover art: a stained-glass window drawn from the item's id ------------
-var PANES = [["#5b34d6", "#9d7bff", "#35d3e6", "#ffc45e"], ["#0c6f94", "#35d3e6", "#9d7bff", "#ff8a6b"], ["#8c2f7f", "#e46fb4", "#ffc45e", "#7a5cf0"], ["#176d5f", "#4fd3a5", "#ffe08a", "#2f86d8"], ["#a34420", "#ff9a5a", "#ffd977", "#8f4fd0"], ["#2b3fa8", "#6f8dff", "#7fe3f0", "#f08bc0"]];
+// ---- pictures: the photo if there is one, else a scripture card ------------
+// King James Version, and Almeida 1911 in today's spelling. Both are in the public domain.
+var VERSES = [
+  ["Ps", "Sl", "150:6", "Psalm", "Salmos", "Let every thing that hath breath praise the Lord.", "Tudo quanto tem fôlego louve ao Senhor.", /praise|louv|breath|folego/],
+  ["Ps", "Sl", "100:2", "Psalm", "Salmos", "Serve the Lord with gladness: come before his presence with singing.", "Servi ao Senhor com alegria; e entrai diante dele com canto.", /sing|glad|cant/],
+  ["Ps", "Sl", "27:1", "Psalm", "Salmos", "The Lord is my light and my salvation; whom shall I fear?", "O Senhor é a minha luz e a minha salvação; a quem temerei?", /fear|salva|medo|temer/],
+  ["Ps", "Sl", "23:1", "Psalm", "Salmos", "The Lord is my shepherd; I shall not want.", "O Senhor é o meu pastor, nada me faltará.", /shepherd|pastor/],
+  ["Ps", "Sl", "46:10", "Psalm", "Salmos", "Be still, and know that I am God.", "Aquietai-vos, e sabei que eu sou Deus.", /still|quiet|peace|paz/],
+  ["Ps", "Sl", "95:1", "Psalm", "Salmos", "O come, let us sing unto the Lord.", "Vinde, cantemos ao Senhor.", /come|vinde|vem/],
+  ["Ps", "Sl", "34:1", "Psalm", "Salmos", "I will bless the Lord at all times.", "Louvarei ao Senhor em todo o tempo.", /bless|bendi/],
+  ["Ps", "Sl", "28:7", "Psalm", "Salmos", "The Lord is my strength and my shield.", "O Senhor é a minha força e o meu escudo.", /shield|trust|escudo|confi/],
+  ["Ex", "Êx", "15:2", "Exodus", "Êxodo", "The Lord is my strength and song.", "O Senhor é a minha força, e o meu cântico.", /song|cantico/],
+  ["Neh", "Ne", "8:10", "Nehemiah", "Neemias", "The joy of the Lord is your strength.", "A alegria do Senhor é a vossa força.", /joy|strength|alegri|forca/],
+  ["1 Cor", "1 Co", "1:29", "1 Corinthians", "1 Coríntios", "That no flesh should glory in his presence.", "Para que nenhuma carne se glorie perante ele.", /flesh|presence|carne|presenca/],
+  ["Phil", "Fp", "4:4", "Philippians", "Filipenses", "Rejoice in the Lord alway: and again I say, Rejoice.", "Regozijai-vos sempre no Senhor; outra vez digo, regozijai-vos.", /rejoic|happy|regozij|feliz/],
+  ["Phil", "Fp", "4:13", "Philippians", "Filipenses", "I can do all things through Christ which strengtheneth me.", "Posso todas as coisas naquele que me fortalece.", /\bcan\b|posso/],
+  ["John", "Jo", "8:12", "John", "João", "I am the light of the world.", "Eu sou a luz do mundo.", /light|world|\bluz\b|mundo/],
+  ["Heb", "Hb", "13:8", "Hebrews", "Hebreus", "Jesus Christ the same yesterday, and to day, and for ever.", "Jesus Cristo é o mesmo ontem, e hoje, e eternamente.", /jesus|yeshua|christ|cristo|name|nome/],
+  ["Rom", "Rm", "8:31", "Romans", "Romanos", "If God be for us, who can be against us?", "Se Deus é por nós, quem será contra nós?", /victor|battle|vitori|batalha/],
+  ["Ps", "Sl", "136:1", "Psalm", "Salmos", "O give thanks unto the Lord; for he is good.", "Louvai ao Senhor, porque ele é bom.", /thank|good|mercy|grac|\bbom\b|obrigad/],
+  ["Isa", "Is", "60:1", "Isaiah", "Isaías", "Arise, shine; for thy light is come.", "Levanta-te, esclarece, porque já vem a tua luz.", /arise|shine|glory|levanta|gloria/],
+  ["Ps", "Sl", "118:24", "Psalm", "Salmos", "This is the day which the Lord hath made.", "Este é o dia que fez o Senhor.", /\bday\b|morning|\bdia\b|manha/],
+  ["Rev", "Ap", "4:8", "Revelation", "Apocalipse", "Holy, holy, holy, Lord God Almighty.", "Santo, Santo, Santo é o Senhor Deus, o Todo-poderoso.", /holy|spirit|worship|santo|espirito|ador/]
+];
+var TONES = ["#4b2fa8", "#0d5f80", "#7a2a68", "#15604f", "#8a3b1c", "#2a3f9c", "#5a2f86", "#1f5a86"];
 function seed(id) { var n = 2166136261, i; for (i = 0; i < id.length; i++) n = Math.imul(n ^ id.charCodeAt(i), 16777619); return n >>> 0; }
-function rng(n) { return function () { n = (n + 0x6d2b79f5) | 0; var x = Math.imul(n ^ (n >>> 15), 1 | n); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
 var covers = {}; // item id -> { url, color }
 function art(id, cls) {
-  if (covers[id]) { var im = h("img", { src: covers[id].url, alt: "" }); im.addEventListener("error", function () { box.replaceWith(glass(id, cls)); }); var box = h("span", { cls: "art" + (cls ? " " + cls : ""), "aria-hidden": "true" }, im); return box; }
-  return glass(id, cls);
+  var box = h("span", { cls: "art" + (cls ? " " + cls : ""), "aria-hidden": "true" });
+  if (covers[id]) { var im = h("img", { src: covers[id].url, alt: "" }); im.addEventListener("error", function () { im.replaceWith(plain(id, cls)); }); box.append(im); } else box.append(plain(id, cls));
+  return box;
 }
-function glass(id, cls) {
-  var n = seed(id || "gw"), r = rng(n), pal = PANES[n % PANES.length], cx = 25 + r() * 50, cy = 30 + r() * 45, rays = 9 + Math.floor(r() * 5), off = r() * 6.28, rings = [0, 15 + r() * 6, 36 + r() * 8, 130], out = "", i, j;
-  function pt(rad, a) { return (cx + Math.cos(a) * rad).toFixed(1) + " " + (cy + Math.sin(a) * rad).toFixed(1); }
-  for (j = 2; j > 0; j--) for (i = 0; i < rays; i++) {
-    var a1 = off + i / rays * 6.2832, a2 = off + (i + 1) / rays * 6.2832;
-    out += '<path fill="' + pal[Math.floor(r() * (j === 1 ? 4 : 3))] + '" fill-opacity="' + (0.55 + r() * 0.45).toFixed(2) + '" d="M' + pt(rings[j], a1) + "L" + pt(rings[j + 1], a1) + "L" + pt(rings[j + 1], a2) + "L" + pt(rings[j], a2) + 'z"/>';
-  }
-  var s = h("span", { cls: "art" + (cls ? " " + cls : ""), "aria-hidden": "true" });
-  // Built only from numbers and the fixed palette above.
-  s.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#14121f"/><g stroke="#14121f" stroke-width="1.700">' + out + '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rings[1].toFixed(1) + '" fill="#fff4d6"/></g></svg>';
-  return s;
+function plain(id, cls) {
+  var n = seed(id), a = cls === "round" && find(artists, id), el = h("span", { cls: "sc", style: "--c:" + TONES[n % TONES.length] });
+  if (a) { el.append(h("span", { cls: "ini" }, a.name.replace(new RegExp("^(?:" + TITLES + "\\b\\.?\\s+)+(?=\\S)", "i"), "").split(/\s+/).slice(0, 2).map(function (w) { return Array.from(w)[0].toUpperCase(); }).join(""))); return el; }
+  // A verse that echoes the title when there is one, otherwise always the same verse for the same song.
+  var name = fold((byId[id] || find(albums, id) || {}).title || (find(albums, id) || {}).name), hits = name ? VERSES.filter(function (v) { return v[7].test(name); }) : [], v = (hits.length ? hits : VERSES)[(n >>> 5) % (hits.length || VERSES.length)], pt = lang === "pt" ? 1 : 0, text = v[5 + pt].replace(/-/g, "\u2011");
+  el.append(h("span", { cls: "v" + (text.length > 44 ? " lng" : "") }, text), h("span", { cls: "r" }, v[3 + pt] + " " + v[2]), h("span", { cls: "s" }, h("i", null, v[pt]), v[2]));
+  return el;
 }
-function tint(id) { if (covers[id]) return "color-mix(in srgb," + covers[id].color + " 55%,#14121f)"; return "color-mix(in srgb," + PANES[seed(id) % PANES.length][0] + " 62%,#14121f)"; }
+function tint(id) { if (covers[id]) return "color-mix(in srgb," + covers[id].color + " 55%,#14121f)"; return "color-mix(in srgb," + TONES[seed(id) % TONES.length] + " 75%,#14121f)"; }
 
 // ---- catalogue -------------------------------------------------------------
 var songs = [], byId = {}, albums = [], artists = [], state = "loading";
@@ -70,7 +89,7 @@ function load() {
   state = "loading"; route();
   var q = "select=id,title,track_no,disc_no,duration_ms,published_at,artist:artists!songs_primary_artist_id_fkey(id,stage_name),album:albums(id,title,release_type,release_date)&status=eq.published&order=published_at.desc.nullslast&limit=1000";
   fetch(API + "/rest/v1/songs?" + q, { headers: { apikey: KEY } }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (rows) {
-    songs = rows; build();
+    songs = rows; covers = {}; build();
     state = "ready"; route();
   }).catch(function () { state = "failed"; route(); });
 }
@@ -83,11 +102,14 @@ function build() {
       who = s.who && leadName(s.who); k = s.who && artistKey(s.who);
       s.artist = k ? { id: names[k] || "p" + seed(k).toString(36), stage_name: s.who } : null;
       s.album = s.alb ? { id: "a" + seed((s.aa ? artistKey(s.aa) : k) + "|" + fold(s.alb)).toString(36), title: s.alb, release_type: "album" } : null;
-      if (c && c.cover) { c.art = c.art || { url: URL.createObjectURL(c.cover), color: c.color }; covers[s.id] = c.art; [s.artist, s.album].forEach(function (x) { if (x && !covers[x.id]) covers[x.id] = c.art; }); }
+      if (c && c.cover) { c.art = c.art || { url: URL.createObjectURL(c.cover), color: c.color }; covers[s.id] = c.art; if (s.album && !covers[s.album.id]) covers[s.album.id] = c.art; if (s.artist && !covers[s.artist.id]) covers[s.artist.id] = c.art; }
     } else if (s.artist) { who = s.artist.stage_name; k = artistKey(who); names[k] = names[k] || s.artist.id; }
     if (s.artist) { if (!ar[s.artist.id]) { ar[s.artist.id] = { id: s.artist.id, name: who, songs: [] }; artists.push(ar[s.artist.id]); } ar[s.artist.id].songs.push(s); }
     if (s.album) { if (!al[s.album.id]) { al[s.album.id] = { id: s.album.id, name: s.album.title, type: s.album.release_type, date: s.album.release_date, by: s.local ? s.aa || who : by(s), songs: [] }; albums.push(al[s.album.id]); } al[s.album.id].songs.push(s); }
   });
+  // A photo chosen for the artist wins; otherwise any photo from their songs. Songs and albums without one share it.
+  artists.forEach(function (a) { var p = pics[artistKey(a.name)]; if (p) covers[a.id] = p; });
+  songs.concat(local).forEach(function (s) { var c = s.artist && covers[s.artist.id]; if (s.album && !covers[s.album.id] && c) covers[s.album.id] = c; c = s.album && covers[s.album.id] || c; if (!covers[s.id] && c) covers[s.id] = c; });
   // Spellings differ between files ("SINACH", "Sinach"), so each artist gets the one used most.
   artists.forEach(function (a) { var n = {}; a.songs.forEach(function (s) { if (!s.local) n[a.name] = Infinity; else { var w = leadName(s.who); n[w] = (n[w] || 0) + 1; } }); Object.keys(n).forEach(function (w) { if (n[w] > n[a.name]) a.name = w; }); });
   albums.forEach(function (a) { a.songs.sort(function (x, y) { return (x.disc_no || 1) - (y.disc_no || 1) || (x.track_no || 0) - (y.track_no || 0); }); });
@@ -232,7 +254,7 @@ function details(file, name) {
 }
 
 // ---- the listener's own files: kept in this browser only, never uploaded ----
-var local = [], blobs = {};
+var local = [], blobs = {}, pics = {}; // pics: photos chosen for an artist
 function store(mode, fn) {
   return new Promise(function (ok, no) {
     var o = indexedDB.open("gw-phone", 1);
@@ -246,7 +268,8 @@ function keepLocal(f) { var s = { id: f.id, duration_ms: f.ms, at: f.at, local: 
 function localUrl(id) { var b = blobs[id]; return b && (b.url = b.url || URL.createObjectURL(b.file)); }
 function loadLocal() {
   return store("readonly", function (o) { return o.getAll(); }).then(function (a) {
-    a.sort(function (x, y) { return y.at - x.at; }).forEach(keepLocal); if (!a.length) return; build(); route();
+    a = a.filter(function (f) { if (f.kind !== "artist") return true; pics[f.key] = { url: URL.createObjectURL(f.cover), color: f.color }; return false; });
+    a.sort(function (x, y) { return y.at - x.at; }).forEach(keepLocal); covers = {}; build(); route(); if (!a.length) return;
     // Songs added before the app could read details get theirs now.
     var old = a.filter(function (f) { return f.v !== 2; }), chain = Promise.resolve();
     old.forEach(function (f) { chain = chain.then(function () { return details(f.file, f.file.name || f.title); }).then(function (d) { return change(byId[f.id], d); }); });
@@ -254,6 +277,13 @@ function loadLocal() {
   }).catch(function () {});
 }
 function change(s, d) { if (!s) return; var f = Object.assign(blobs[s.id].rec, d, { v: 2 }); fill(s, f); return store("readwrite", function (o) { return o.put(f); }).catch(function () { toast(t("noKeep")); }); }
+function setArtistPic(name, file) {
+  return shrink(file).then(function (p) {
+    if (!p) { toast(t("noPic")); return; }
+    var k = artistKey(name); pics[k] = { url: URL.createObjectURL(p.blob), color: p.color }; refresh();
+    return store("readwrite", function (o) { return o.put({ id: "artist-" + k, kind: "artist", key: k, cover: p.blob, color: p.color }); }).catch(function () { toast(t("noKeep")); });
+  });
+}
 function refresh() { covers = {}; build(); route(); paintFull(); paint(); }
 function measure(file) {
   return new Promise(function (ok, no) { var a = document.createElement("audio"), u = URL.createObjectURL(file); function end(f, v) { URL.revokeObjectURL(u); f(v); } a.preload = "metadata"; a.onloadedmetadata = function () { end(ok, isFinite(a.duration) ? Math.round(a.duration * 1000) : 0); }; a.onerror = function () { end(no); }; a.src = u; });
@@ -320,7 +350,7 @@ function goTo(p) { return function () { location.hash = p; }; }
 function albumCards(a) { return a.map(function (x) { return card(x.id, x.name, x.by || typeName(x), goTo("#/album/" + x.id)); }); }
 function artistCards(a) { return a.map(function (x) { return card(x.id, x.name, t("artist"), goTo("#/artist/" + x.id), true); }); }
 function recents() { return read("recent", []).map(function (id) { return byId[id]; }).filter(Boolean); }
-function note(title, body, extra) { return h("div", { cls: "empty" }, art("window-" + title.length), h("h1", null, title), h("p", null, body), extra); }
+function note(title, body, extra) { return h("div", { cls: "empty" }, h("h1", null, title), h("p", null, body), extra); }
 function langBtn() { return h("button", { cls: "lang", "aria-label": t("lang"), on: function () { lang = lang === "en" ? "pt" : "en"; save("lang", lang); route(); paintFull(); paint(); } }, t("other")); }
 function blocked() {
   if (state === "loading") return h("div", { cls: "empty" }, h("p", { role: "status" }, t("loading")));
@@ -373,9 +403,11 @@ function library() {
 function collection(x, isArtist) {
   if (!x) return [h("div", { cls: "top" }, backBtn()), blocked() || h("div", { cls: "empty" }, h("p", null, t("gone")))];
   var bg = h("div", { cls: "glow", style: "height:380px;background:linear-gradient(" + tint(x.id) + ",transparent)" }), mine = isArtist ? albums.filter(function (a) { return a.songs[0].artist && a.songs[0].artist.id === x.id; }) : [];
+  var photo = null, pick;
+  if (isArtist) { pick = h("input", { type: "file", accept: "image/*", hidden: "" }); pick.addEventListener("change", function () { if (pick.files[0]) setArtistPic(x.name, pick.files[0]); }); photo = h("div", { cls: "add" }, h("button", { cls: "song", on: function () { pick.click(); } }, h("span", { cls: "plus" }, icon("photo")), h("span", { cls: "x" }, h("b", null, t("artistPic")), h("span", { cls: "sub" }, t("artistPicSub")))), pick); }
   var big = h("button", { cls: "big", id: "pagePlay", on: function () { if (cur() && queueKey === x.id) toggle(); else start(x.songs, shuffle ? Math.floor(Math.random() * x.songs.length) : 0, x.name, x.id); } });
   return [bg, h("div", { cls: "top" }, backBtn()), h("div", { cls: "hero" }, art(x.id, isArtist && "round"), h("div", null, h("h1", null, x.name), h("p", { cls: "sub" }, (isArtist ? [t("artist")] : [typeName(x), x.by, x.date && x.date.slice(0, 4)]).concat(count(x.songs.length)).filter(Boolean).join(" · ")))),
-    h("div", { cls: "acts" }, big, h("button", { cls: "ic", "data-shuffle": "", "aria-label": t("shuffle"), on: flipShuffle }, icon("shuffle"))), list(x.songs, x.name, !isArtist)].concat(shelf(t("albums"), albumCards(mine)));
+    h("div", { cls: "acts" }, big, h("button", { cls: "ic", "data-shuffle": "", "aria-label": t("shuffle"), on: flipShuffle }, icon("shuffle"))), list(x.songs, x.name, !isArtist)].concat(shelf(t("albums"), albumCards(mine)), photo || []);
 }
 function backBtn() { return h("button", { cls: "ic", style: "margin-left:-12px", "aria-label": t("back"), on: function () { if (moved) history.back(); else location.hash = "#/"; } }, icon("back")); }
 var moved = false, scrolls = {};
