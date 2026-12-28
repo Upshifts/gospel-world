@@ -34,11 +34,7 @@ jobs:
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: gw-${{ github.run_id }}
           BUBBLEWRAP_KEY_PASSWORD: gw-${{ github.run_id }}
-        run: |
-          bubblewrap init --manifest=https://gospel-world-playback.nnorest08.workers.dev/manifest.json --skipPwaValidation --directory=. || true
-          cp twa-manifest.json twa-manifest.json.keep || true
-          cp twa-manifest.json.keep twa-manifest.json
-          bubblewrap build --skipPwaValidation --skipVersionUpgrade
+        run: bubblewrap build --skipPwaValidation --skipVersionUpgrade
       - uses: actions/upload-artifact@v4
         with:
           name: gospel-world-apk
