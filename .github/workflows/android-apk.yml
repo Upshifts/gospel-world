@@ -30,6 +30,16 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass "gw-$GITHUB_RUN_ID" -keypass "gw-$GITHUB_RUN_ID" \
             -dname "CN=GOSPEL WORLD, OU=UPSHIFTS, O=UPSHIFTS, C=MZ"
+      - name: Point Bubblewrap at the preinstalled JDK and Android SDK
+        run: |
+          mkdir -p ~/.bubblewrap
+          cat > ~/.bubblewrap/config.json <<EOF
+          {
+            "jdkPath": "$JAVA_HOME",
+            "androidSdkPath": "$ANDROID_HOME"
+          }
+          EOF
+          cat ~/.bubblewrap/config.json
       - name: Build the APK
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: gw-${{ github.run_id }}
