@@ -52,10 +52,10 @@ const json = (status: number, body: unknown) => new Response(JSON.stringify(body
 
 // The listener app's files live in this repo. Each is pinned to a commit and checked against its
 // SHA-256 before it is served, so nothing but the reviewed file can ever reach a listener.
-const APP_COMMIT = "e2e8c98e785a2163315b9422443f1c74a2fb292c";
+const APP_COMMIT = "f820425551a1195769cf78003cf39e18cde09c10";
 const FILES: Record<string, [path: string, sha256: string, type: string]> = {
-  "/": ["services/listener-web/index.html", "d7f72f4b71bba10651a2afd9f3242c79e7a0e04b14289ac3825453447b9ad4b3", "text/html; charset=utf-8"],
-  "/app.js": ["services/listener-web/app.js", "3d6f9b837e353b5ae9e87388fecdac038a1e2df770b9e717a3b59c9bcb7dcaca", "application/javascript; charset=utf-8"],
+  "/": ["services/listener-web/index.html", "7ae63e6ae449c65453afb715b53857bdceddc8e73504589fe05fb958dd96432f", "text/html; charset=utf-8"],
+  "/app.js": ["services/listener-web/app.js", "827c8f522865574141d2c573df8abd1e1d5dbf72db4665c619dc07f38e03857e", "application/javascript; charset=utf-8"],
   "/icon-512.png": ["android/icon-512.png", "437c0856acdc6e0e4d26ce2695bac3844d8c5368585de40d4a98024b78d90a2d", "image/png"],
 };
 const SOURCES = ["https://cdn.jsdelivr.net/gh/Upshifts/gospel-world@", "https://raw.githubusercontent.com/Upshifts/gospel-world/"];
@@ -78,7 +78,7 @@ async function appFile(request: Request, env: Env, name: string, waitUntil: (p: 
   const [path, sha, type] = FILES[name]!;
   const headers: Record<string, string> = {
     "Content-Type": type, "Cache-Control": "no-cache", ETag: '"' + sha + '"', "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
-    "Content-Security-Policy": `default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ${env.SUPABASE_URL}; media-src https://${env.B2_ENDPOINT_HOST}; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+    "Content-Security-Policy": `default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ${env.SUPABASE_URL}; media-src blob: https://${env.B2_ENDPOINT_HOST}; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
   };
   if ((request.headers.get("if-none-match") ?? "").includes(sha)) return new Response(null, { status: 304, headers });
   const ready = kept.get(sha);
