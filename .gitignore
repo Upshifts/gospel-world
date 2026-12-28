@@ -22,3 +22,4 @@ supabase/.temp/
 .idea/
 .vscode/
 *.log
+__pycache__/
