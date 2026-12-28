@@ -38,13 +38,9 @@ jobs:
       - name: Point Bubblewrap at the preinstalled JDK and Android SDK
         run: |
           mkdir -p ~/.bubblewrap
-          cat > ~/.bubblewrap/config.json <<EOF
-          {
-            "jdkPath": "$JAVA_HOME",
-            "androidSdkPath": "$ANDROID_HOME"
-          }
-          EOF
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
+          bubblewrap doctor </dev/null 2>&1 | tail -15 || true
       - name: Diagnose the SDK setup
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
