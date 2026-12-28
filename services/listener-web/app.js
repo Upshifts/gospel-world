@@ -9,13 +9,13 @@ var TEXT = {
     emptyT: "The first songs are on their way", emptyS: "Songs appear here as soon as they are published.", verse: "O sing unto the Lord a new song: sing unto the Lord, all the earth.", ref: "Psalm 96:1 (KJV)",
     failT: "Can't load the music", failS: "Check your internet connection, then try again.", retry: "Try again", loading: "Loading music…", libEmpty: "Songs you play show up here", libSub: "Kept on this phone only.",
     from: "Playing from", next: "Next up", play: "Play", pause: "Pause", nextB: "Next song", prev: "Previous song", shuffle: "Shuffle", repeat: "Repeat", close: "Close player", open: "Open player", back: "Back", seek: "Position in song",
-    noPlay: "This song can't be played right now.", noNet: "No connection. Check your internet and try again.", gone: "This page is no longer available.", song1: "song", songN: "songs", album: "Album", single: "Single", ep: "EP", artist: "Artist", phone: "On this phone", add: "Add songs from this phone", phoneSub: "Only you can hear these. They are never uploaded.", remove: "Remove from this phone", more: "Options for", edit: "Song details", fTitle: "Title", fWho: "Artist", fAlb: "Album", photo: "Choose a photo", artistPic: "Artist photo", artistPicSub: "Used on every song by this artist that has no photo of its own.", noPic: "That photo couldn't be opened.", tag: "Praise & Worship", today: "Today's verse", findT: "Find the songs on your phone", findS: "Allow access to your music and every song appears here by itself. Nothing is uploaded.", findB: "Allow access", looking: "Looking for songs on this phone…", noneT: "No songs on this phone yet", noneS: "Download or copy music to your phone and it will appear here by itself.", hide: "Hide from this app", hidden: "Show hidden songs", about: "Barak (\u2068בָּרַךְ\u2069) is a Hebrew word that means to bless, and to kneel. It is the word used in Psalm 103:1.", made: "Made by UPSHIFTS", save: "Save", cancel: "Cancel", unknown: "Unknown artist", newest: "Newest", az: "A–Z", byArtist: "By artist", seeAll: "See all", adding: "Adding songs", added: "Added", dup: "Already added", offline: "You're offline. Songs on this phone still play.", badFile: "That file isn't a song this phone can play.", noKeep: "Added for now. This phone has no room to keep it.", lang: "Mudar para português", other: "PT" },
+    noPlay: "This song can't be played right now.", noNet: "No connection. Check your internet and try again.", gone: "This page is no longer available.", song1: "song", songN: "songs", album: "Album", single: "Single", ep: "EP", artist: "Artist", phone: "On this phone", add: "Add songs from this phone", phoneSub: "Only you can hear these. They are never uploaded.", remove: "Remove from this phone", more: "Options for", edit: "Song details", fTitle: "Title", fWho: "Artist", fAlb: "Album", photo: "Choose a photo", artistPic: "Artist photo", artistPicSub: "Used on every song by this artist that has no photo of its own.", noPic: "That photo couldn't be opened.", tag: "Praise & Worship", today: "Today's verse", findT: "Find the songs on your phone", findS: "Allow access to your music and every song appears here by itself. Nothing is uploaded.", findB: "Allow access", looking: "Looking for songs on this phone…", noneT: "No songs on this phone yet", noneS: "Download or copy music to your phone and it will appear here by itself.", hide: "Hide from this app", hidden: "Show hidden songs", about: "Barak (\u2068בָּרַךְ\u2069) is a Hebrew word that means to bless, and to kneel. It is the word used in Psalm 103:1.", made: "Made by UPSHIFTS", themes: "Themes", done: "Done", save: "Save", cancel: "Cancel", unknown: "Unknown artist", newest: "Newest", az: "A–Z", byArtist: "By artist", seeAll: "See all", adding: "Adding songs", added: "Added", dup: "Already added", offline: "You're offline. Songs on this phone still play.", badFile: "That file isn't a song this phone can play.", noKeep: "Added for now. This phone has no room to keep it.", lang: "Mudar para português", other: "PT" },
   pt: { home: "Início", search: "Pesquisar", library: "Biblioteca", am: "Bom dia", pm: "Boa tarde", eve: "Boa noite", recent: "Tocadas recentemente", fresh: "Músicas novas", albums: "Álbuns", artists: "Artistas", songs: "Músicas", all: "Todas as músicas",
     find: "Músicas, artistas ou álbuns", start: "Encontre um louvor", startSub: "Pesquise por música, artista ou álbum.", none: "Nada encontrado para", noneSub: "Verifique a ortografia ou tente o nome do artista.",
     emptyT: "As primeiras músicas estão a chegar", emptyS: "As músicas aparecem aqui assim que forem publicadas.", verse: "Cantai ao Senhor um cântico novo, cantai ao Senhor, toda a terra.", ref: "Salmos 96:1 (Almeida)",
     failT: "Não foi possível carregar a música", failS: "Verifique a ligação à internet e tente novamente.", retry: "Tentar novamente", loading: "A carregar músicas…", libEmpty: "As músicas que ouvir aparecem aqui", libSub: "Guardadas apenas neste telefone.",
     from: "A tocar de", next: "A seguir", play: "Tocar", pause: "Pausar", nextB: "Próxima música", prev: "Música anterior", shuffle: "Aleatório", repeat: "Repetir", close: "Fechar leitor", open: "Abrir leitor", back: "Voltar", seek: "Posição na música",
-    noPlay: "Esta música não pode ser tocada agora.", noNet: "Sem ligação. Verifique a internet e tente novamente.", gone: "Esta página já não está disponível.", song1: "música", songN: "músicas", album: "Álbum", single: "Single", ep: "EP", artist: "Artista", phone: "Neste telefone", add: "Adicionar músicas deste telefone", phoneSub: "Só você as pode ouvir. Nunca são enviadas.", remove: "Remover deste telefone", more: "Opções para", edit: "Detalhes da música", fTitle: "Título", fWho: "Artista", fAlb: "Álbum", photo: "Escolher uma foto", artistPic: "Foto do artista", artistPicSub: "Usada em todas as músicas deste artista que não têm foto própria.", noPic: "Não foi possível abrir essa foto.", tag: "Louvor e Adoração", today: "Versículo de hoje", findT: "Encontrar as músicas do telefone", findS: "Permita o acesso às suas músicas e todas aparecem aqui sozinhas. Nada é enviado.", findB: "Permitir acesso", looking: "À procura de músicas neste telefone…", noneT: "Ainda não há músicas neste telefone", noneS: "Descarregue ou copie músicas para o telefone e elas aparecem aqui sozinhas.", hide: "Ocultar nesta aplicação", hidden: "Mostrar músicas ocultas", about: "Barak (\u2068בָּרַךְ\u2069) é uma palavra hebraica que significa bendizer e ajoelhar-se. É a palavra usada em Salmos 103:1.", made: "Feito por UPSHIFTS", save: "Guardar", cancel: "Cancelar", unknown: "Artista desconhecido", newest: "Recentes", az: "A–Z", byArtist: "Por artista", seeAll: "Ver todas", adding: "A adicionar músicas", added: "Adicionadas", dup: "Já adicionada", offline: "Está sem ligação. As músicas deste telefone continuam a tocar.", badFile: "Este ficheiro não é uma música que o telefone possa tocar.", noKeep: "Adicionada por agora. Não há espaço para a guardar.", lang: "Switch to English", other: "EN" }
+    noPlay: "Esta música não pode ser tocada agora.", noNet: "Sem ligação. Verifique a internet e tente novamente.", gone: "Esta página já não está disponível.", song1: "música", songN: "músicas", album: "Álbum", single: "Single", ep: "EP", artist: "Artista", phone: "Neste telefone", add: "Adicionar músicas deste telefone", phoneSub: "Só você as pode ouvir. Nunca são enviadas.", remove: "Remover deste telefone", more: "Opções para", edit: "Detalhes da música", fTitle: "Título", fWho: "Artista", fAlb: "Álbum", photo: "Escolher uma foto", artistPic: "Foto do artista", artistPicSub: "Usada em todas as músicas deste artista que não têm foto própria.", noPic: "Não foi possível abrir essa foto.", tag: "Louvor e Adoração", today: "Versículo de hoje", findT: "Encontrar as músicas do telefone", findS: "Permita o acesso às suas músicas e todas aparecem aqui sozinhas. Nada é enviado.", findB: "Permitir acesso", looking: "À procura de músicas neste telefone…", noneT: "Ainda não há músicas neste telefone", noneS: "Descarregue ou copie músicas para o telefone e elas aparecem aqui sozinhas.", hide: "Ocultar nesta aplicação", hidden: "Mostrar músicas ocultas", about: "Barak (\u2068בָּרַךְ\u2069) é uma palavra hebraica que significa bendizer e ajoelhar-se. É a palavra usada em Salmos 103:1.", made: "Feito por UPSHIFTS", themes: "Temas", done: "Concluir", save: "Guardar", cancel: "Cancelar", unknown: "Artista desconhecido", newest: "Recentes", az: "A–Z", byArtist: "Por artista", seeAll: "Ver todas", adding: "A adicionar músicas", added: "Adicionadas", dup: "Já adicionada", offline: "Está sem ligação. As músicas deste telefone continuam a tocar.", badFile: "Este ficheiro não é uma música que o telefone possa tocar.", noKeep: "Adicionada por agora. Não há espaço para a guardar.", lang: "Switch to English", other: "EN" }
 };
 function read(k, d) { try { var v = JSON.parse(localStorage.getItem("gw." + k)); return v == null ? d : v; } catch (e) { return d; } }
 function save(k, v) { try { localStorage.setItem("gw." + k, JSON.stringify(v)); } catch (e) {} }
@@ -34,6 +34,7 @@ var PATHS = {
   home: "M12 3 3 10.5V21h6.5v-6h5v6H21V10.5z", search: "M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.8 4.7 1.4-1.4-4.8-4.7A7.5 7.5 0 0 0 10.5 3m0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11", library: "M4 4h2v16H4zm5 0h2v16H9zm4.6.6 1.9-.6 5 15.4-1.9.6z",
   play: "M7 4.5v15l12.5-7.5z", pause: "M6.5 4.5h4v15h-4zm7 0h4v15h-4z", next: "M5 4.5v15l10.5-7.5zM16.5 4.5h2.5v15h-2.5z", prev: "M19 4.5v15L8.500 12zM5 4.500h2.500v15H5z",
   shuffle: "M16 4l4.500 3.500L16 11V8.500h-1.700l-6.600 8.500H3v-2h3.700l6.600-8.500H16zM3 6.500h4.700l2 2.600-1.300 1.600-2.700-2.200H3zm10.300 6.800 1.700 2.200H16V13l4.500 3.500L16 20v-2.500h-2.700L12 15z", repeat: "M7 6h10v-2.500l4.500 3.500-4.500 3.500V8H6v4H4V8a2 2 0 0 1 2-2zm10 12H7v2.500L2.500 17 7 13.500V16h11v-4h2v4a2 2 0 0 1-2 2z",
+  theme: "M12 3a9 9 0 0 0 0 18c1.300 0 2-.900 2-1.900 0-1.200-1-1.500-1-2.600 0-.900.700-1.500 1.700-1.500H17a4 4 0 0 0 4-4c0-4.500-4-8-9-8M6.800 12.500a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800m3-4a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800m4.600 0a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800m3 4a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800",
   plus: "M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z", more: "M10.500 4h3v3h-3zm0 6.500h3v3h-3zm0 6.500h3v3h-3z", photo: "M9 4h6l1.500 2.500H20a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7.500a1 1 0 0 1 1-1h3.500zm3 4.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9m0 2a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5", close: "M6.400 5 12 10.600 17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400-5.600-5.600L6.400 19 5 17.600l5.600-5.600L5 6.400z",
   down: "M5.400 8 12 14.600 18.600 8 20 9.400l-8 8-8-8z", back: "M15.500 4 17 5.400 10.400 12l6.600 6.600-1.500 1.400-8-8z"
 };
@@ -72,6 +73,8 @@ var VERSES = [
   ["2 Tim", "2 Tm", "2:9", "2 Timothy", "2 Timóteo", "The word of God is not bound.", "A palavra de Deus não está presa.", /chain|free|bound|livre|cadeia/],
   ["Heb", "Hb", "13:15", "Hebrews", "Hebreus", "Let us offer the sacrifice of praise to God continually.", "Ofereçamos sempre por ele a Deus sacrifício de louvor.", /sacrifice|offer|sacrifici|ofer/],
   ["Ps", "Sl", "68:25", "Psalm", "Salmos", "The singers went before, the players on instruments followed after.", "Os cantores iam adiante, os tocadores de instrumentos atrás.", /choir|band|coro/],
+  ["Ps", "Sl", "30:5", "Psalm", "Salmos", "Weeping may endure for a night, but joy cometh in the morning.", "O choro pode durar uma noite, mas a alegria vem pela manhã.", /morning|night|weep|tears|manha|noite|choro/],
+  ["Ps", "Sl", "119:105", "Psalm", "Salmos", "Thy word is a lamp unto my feet, and a light unto my path.", "A tua palavra é uma lâmpada para os meus pés e uma luz para o meu caminho.", /lamp|path|\bway\b|guide|lampada|caminho/],
   ["Ps", "Sl", "103:1", "Psalm", "Salmos", "Bless the Lord, O my soul.", "Bendize, ó alma minha, ao Senhor.", /soul|bless|barak|alma|bendi/],
   ["Ps", "Sl", "95:6", "Psalm", "Salmos", "Let us kneel before the Lord our maker.", "Ajoelhemos diante do Senhor que nos criou.", /kneel|bow|surrender|ajoelh|prostr/],
   ["Ps", "Sl", "134:2", "Psalm", "Salmos", "Lift up your hands in the sanctuary, and bless the Lord.", "Levantai as vossas mãos no santuário, e bendizei ao Senhor.", /hands|lift|maos/],
@@ -90,7 +93,54 @@ function today() {
   var d = new Date(), v = VERSES[Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5) % VERSES.length], x = words(v), hr = d.getHours();
   return h("section", { cls: "page" }, h("p", { cls: "k" }, t(hr < 12 ? "am" : hr < 18 ? "pm" : "eve"), h("span", null, t("today"))), h("p", { cls: "w" }, h("span", { cls: "cap" }, x[0]), x.slice(1)), h("cite", null, ref(v)));
 }
-var TONES = ["#4a149c", "#13288f", "#0b4f9c", "#6a1b8f", "#241a7a", "#0a5f8a", "#7a2468", "#33209c"];
+// ---- themes ----------------------------------------------------------------
+// Colours live in index.html. Here: the name, its scripture, whether it is light, and the colours of the scripture cards.
+var THEMES = {
+  barak: { name: ["Barak", "Barak"], bg: "#06041a", verse: ["Ps", "Sl", "103:1", "Psalm", "Salmos", "Bless the Lord, O my soul.", "Bendize, ó alma minha, ao Senhor."], tones: ["#4a149c", "#13288f", "#0b4f9c", "#6a1b8f", "#241a7a", "#0a5f8a", "#7a2468", "#33209c"] },
+  morning: { name: ["Morning", "Manhã"], bg: "#f1f4fb", light: true, band: true, verse: ["Ps", "Sl", "30:5", "Psalm", "Salmos", "Joy cometh in the morning.", "A alegria vem pela manhã."], tones: ["#2c3e50", "#9a4048", "#b2443f", "#4a4a66", "#74455a", "#34566e"] },
+  pentecost: { name: ["Pentecost", "Pentecostes"], bg: "#1c0a30", verse: ["Acts", "At", "2:3", "Acts", "Atos", "Cloven tongues like as of fire.", "Línguas repartidas, como que de fogo."], tones: ["#9b0f68", "#b3202f", "#b0420c", "#5f1c8e", "#a5145c", "#7c2a6e"] },
+  sinai: { name: ["Sinai", "Sinai"], bg: "#15151a", verse: ["Ex", "Êx", "24:17", "Exodus", "Êxodo", "Like devouring fire on the top of the mount.", "Como um fogo consumidor no cume do monte."], tones: ["#6b4526", "#8a4a1e", "#3a4250", "#75522e", "#4c3a42", "#5a3a22"] },
+  city: { name: ["New Jerusalem", "Nova Jerusalém"], bg: "#e4eff9", light: true, verse: ["Rev", "Ap", "21:16", "Revelation", "Apocalipse", "The length and the breadth and the height of it are equal.", "O seu comprimento, largura e altura eram iguais."], tones: ["#0f4f8a", "#0b6f9e", "#1b3f73", "#a65300", "#0a7389", "#2d5aa8"] }
+};
+var theme = read("theme", "barak"); if (!THEMES[theme]) theme = "barak";
+function dress() {
+  var d = document.documentElement; d.dataset.theme = theme; d.toggleAttribute("data-light", !!THEMES[theme].light);
+  document.querySelector("meta[name=theme-color]").content = THEMES[theme].bg;
+}
+dress();
+var scenes = 0;
+// Sinai: first light behind the mountain. New Jerusalem: a city as long as it is wide and high, so cubes.
+function scene(k) {
+  var out = "", id = "s" + (++scenes);
+  if (k === "sinai") out = '<svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="' + id + 'a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241d2b"/><stop offset=".3" stop-color="#5b2a24"/><stop offset=".52" stop-color="#c4622a"/><stop offset=".66" stop-color="#f7bd6b"/></linearGradient><radialGradient id="' + id + 'b"><stop offset="0" stop-color="#fff6d8"/><stop offset=".22" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="0"/></radialGradient><linearGradient id="' + id + 'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15151a" stop-opacity="0"/><stop offset="1" stop-color="#15151a"/></linearGradient></defs><rect width="400" height="330" fill="url(#' + id + 'a)"/><g fill="#ffcf9a" opacity=".16"><ellipse cx="90" cy="92" rx="120" ry="9"/><ellipse cx="310" cy="112" rx="130" ry="7"/><ellipse cx="200" cy="132" rx="170" ry="5"/></g><circle cx="262" cy="150" r="120" fill="url(#' + id + 'b)"/><path fill="#a4502b" d="M0 196 48 172l40 14 52-30 46 22 34-14 60 26 52-20 68 26v140H0z"/><path fill="#6a3322" d="M0 226l60-30 34 12 42-26 40 18 52-38 24-26 12-12 14 14 18 8 34 38 38 12 32 20v120H0z"/><path fill="#3a2320" d="M0 240l74-22 60 20 66-26 70 24 60-18 70 22v90H0z"/><path fill="#1d1a1d" d="M0 262l90-14 90 16 110-18 110 18v66H0z"/><rect y="230" width="400" height="100" fill="url(#' + id + 'c)"/></svg>';
+  if (k === "city") {
+    var cube = function (x, y, z, turn, c) { return '<g transform="translate(' + x + " " + y + ") rotate(" + turn + ") scale(" + z + ')"><path fill="' + c[0] + '" d="M0-10 8.700-5 0 0-8.700-5z"/><path fill="' + c[1] + '" d="M-8.700-5 0 0V10L-8.700 5z"/><path fill="' + c[2] + '" d="M8.700-5 0 0V10L8.700 5z"/></g>'; }, sky = ["#a9ecff", "#35b6ee", "#1677bd"], gold = ["#ffdc92", "#ffab2e", "#e87806"];
+    out = '<svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="' + id + 'a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc4ea"/><stop offset=".55" stop-color="#c5dff3"/><stop offset="1" stop-color="#e4eff9"/></linearGradient></defs><rect width="400" height="440" fill="url(#' + id + 'a)"/>' + cube(332, 122, 5.200, 12, sky) + cube(244, 104, 2.400, -14, gold) + cube(66, 132, 3.800, -10, gold) + cube(148, 114, 1.700, 20, sky) + cube(392, 236, 3.600, -18, gold) + cube(6, 262, 4.200, 14, sky) + cube(372, 330, 2.200, 24, sky) + "</svg>";
+  }
+  if (!out) return null;
+  var el = h("div", { cls: "scene", "aria-hidden": "true" }); el.innerHTML = out; return el; // fixed drawings, no outside text
+}
+function pickTheme() {
+  var dlg = h("dialog", { cls: "sheet", "aria-label": t("themes") }), grid = h("div", { cls: "themes" }), pt = lang === "pt" ? 1 : 0;
+  Object.keys(THEMES).forEach(function (k) {
+    var x = THEMES[k], v = x.verse;
+    grid.append(h("button", { "aria-pressed": String(k === theme), on: function () {
+      theme = k; save("theme", k); dress(); route(); paintFull(); paint();
+      grid.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); this.setAttribute("aria-pressed", "true");
+    } }, h("span", { cls: "tp", "data-theme": k, style: "--t1:" + x.tones[1], "aria-hidden": "true" }, h("span", { cls: "glow" }), scene(k), h("i", { cls: "p1" }), h("i", { cls: "p2" }), h("i", { cls: "p3" }), h("i", { cls: "p5" }), h("i", { cls: "p4" })), h("b", null, x.name[pt]), h("span", { cls: "vs" }, v[5 + pt], h("cite", null, ref(v)))));
+  });
+  dlg.append(h("h2", null, t("themes")), grid, h("div", { cls: "two" }, h("button", { cls: "btn", on: function () { dlg.close(); } }, t("done"))));
+  dlg.addEventListener("close", function () { dlg.remove(); }); dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  document.body.append(dlg); dlg.showModal();
+}
+function themeBtn() { return h("button", { cls: "lang p", "aria-label": t("themes"), on: pickTheme }, icon("theme")); }
+// The clock and battery icons need to be dark on a light screen and light on a dark one.
+var lastBars = "";
+function bars() {
+  var x = THEMES[theme], open = $("full").classList.contains("up"), top = scrollY < 24; $("bar").classList.toggle("on", !top && !open);
+  var o = { do: "bars", dark: !!x.light && !open && !(x.band && top && shown === "#/"), bg: x.bg }, j = JSON.stringify(o);
+  if (phone && j !== lastBars) { lastBars = j; tell(o); }
+}
 function seed(id) { var n = 2166136261, i; for (i = 0; i < id.length; i++) n = Math.imul(n ^ id.charCodeAt(i), 16777619); return n >>> 0; }
 var covers = {}; // item id -> { url, color }
 function art(id, cls) {
@@ -99,13 +149,13 @@ function art(id, cls) {
   return box;
 }
 function plain(id, cls) {
-  var n = seed(id), a = cls === "round" && find(artists, id), el = h("span", { cls: "sc", style: "--c:" + TONES[n % TONES.length] });
+  var n = seed(id), a = cls === "round" && find(artists, id), el = h("span", { cls: "sc", style: "--c:" + THEMES[theme].tones[n % THEMES[theme].tones.length] });
   if (a) { el.append(h("span", { cls: "ini" }, a.name.replace(new RegExp("^(?:" + TITLES + "\\b\\.?\\s+)+(?=\\S)", "i"), "").split(/\s+/).slice(0, 2).map(function (w) { return Array.from(w)[0].toUpperCase(); }).join(""))); return el; }
   var v = verseOf(id), text = words(v);
   el.append(h("span", { cls: "v" + (text.length > 44 ? " lng" : "") }, text), h("span", { cls: "r" }, ref(v)), h("span", { cls: "s" }, h("i", null, v[lang === "pt" ? 1 : 0]), v[2]));
   return el;
 }
-function tint(id) { if (covers[id]) return "color-mix(in srgb," + covers[id].color + " 55%,#06041a)"; return "color-mix(in srgb," + TONES[seed(id) % TONES.length] + " 80%,#06041a)"; }
+function tint(id) { if (covers[id]) return "color-mix(in srgb," + covers[id].color + " 55%,var(--deep))"; return "color-mix(in srgb," + THEMES[theme].tones[seed(id) % THEMES[theme].tones.length] + " 80%,var(--deep))"; }
 
 // ---- catalogue -------------------------------------------------------------
 var songs = [], byId = {}, albums = [], artists = [], state = "loading";
@@ -298,6 +348,9 @@ function keepLocal(f) { var s = { id: f.id, duration_ms: f.ms, at: f.at, local: 
 // ---- the Android app's link to the phone's own music and player ----
 // Only the app offers window.PhoneMusic. Without it (a browser), songs are picked by hand and played by the page.
 var phone = window.PhoneMusic || null, phoneState = phone ? "looking" : null, edits = {}, found = [], heard = { at: 0, time: 0, len: 0 }, sentQueue = null, waiting = null, gone = 0;
+// Room for the clock at the top and the gesture bar at the bottom, as the phone reports it.
+function edges(e) { if (e) { document.documentElement.style.setProperty("--st", e[0] + "px"); document.documentElement.style.setProperty("--sb", e[1] + "px"); } }
+if (phone) edges(read("edges", null));
 function tell(o) { phone.postMessage(JSON.stringify(o)); }
 function takeSongs() {
   var had = {}; local.forEach(function (s) { had[s.id] = s; }); gone = 0; local = [];
@@ -311,6 +364,7 @@ function takeSongs() {
 }
 function onPhone(m) {
   if (m.type === "songs") { found = m.songs; phoneState = "ready"; takeSongs(); if (waiting) restore(waiting); else if (!queue.length) tell({ do: "state" }); }
+  else if (m.type === "edges") { save("edges", [m.top, m.bottom]); edges([m.top, m.bottom]); }
   else if (m.type === "denied") { phoneState = "denied"; found = []; takeSongs(); }
   else if (m.type === "art") { found.forEach(function (f) { if (m.art[f.id]) { f.art = m.art[f.id]; if (blobs[f.id]) blobs[f.id].phone = { url: "/__art/" + f.id + "?" + f.ver, color: f.art }; } }); refresh(); }
   else if (m.type === "state") {
@@ -426,7 +480,7 @@ function songRow(s, list, from, num) {
 function list(arr, from, num, all) { return h("div", null, arr.map(function (s, i) { var r = songRow(s, all || arr, from, num && i + 1); return s.local ? h("div", { cls: "own" }, r, h("button", { cls: "ic", "aria-label": t("more") + " " + s.title, on: function () { editSheet(s); } }, icon("more"))) : r; })); }
 function card(id, name, sub, go, round) { return h("button", { cls: "card" + (round ? " c" : ""), on: go }, art(id, round && "round"), h("b", { cls: "cut" }, name), h("span", { cls: "sub cut" }, sub)); }
 function shelf(title, cards, verse) { return cards.length ? [h("h2", null, title), verse, h("div", { cls: "row" }, cards)] : []; }
-function brand() { return h("div", { cls: "top brand" }, h("img", { src: "/icon-512.png", alt: "" }), h("div", null, h("b", null, "Barak"), h("span", null, t("tag"))), langBtn()); }
+function brand() { return h("div", { cls: "top brand" }, h("img", { src: "/icon-512.png", alt: "" }), h("div", null, h("b", null, "Barak"), h("span", null, t("tag"))), themeBtn(), langBtn()); }
 function goTo(p) { return function () { location.hash = p; }; }
 function albumCards(a) { return a.map(function (x) { return card(x.id, x.name, x.by || typeName(x), goTo("#/album/" + x.id)); }); }
 function artistCards(a) { return a.map(function (x) { return card(x.id, x.name, t("artist"), goTo("#/artist/" + x.id), true); }); }
@@ -439,7 +493,7 @@ function blocked() {
   if (!songs.length) return note(t("emptyT"), t("emptyS"), h("blockquote", null, t("verse"), h("cite", null, t("ref"))));
 }
 function home() {
-  var top = [h("div", { cls: "glow" }), brand(), today()], b = blocked(), ask = phone && access();
+  var top = [scene(theme) || h("div", { cls: "glow" }), brand(), today()], b = blocked(), ask = phone && access();
   if (ask) { top.push(ask); if (!songs.length) return top; }
   else if (phone && !local.length && !songs.length) return top.concat(note(t("noneT"), t("noneS")), addBtn() || []);
   else if (b && !local.length) return top.concat(b, state === "loading" ? [] : addBtn() || []);
@@ -481,11 +535,11 @@ function library() {
     } else body.append(list(mine, t("phone")));
     rec = recents().filter(function (s) { return !s.local; }); if (rec.length) body.append(h("h2", null, t("recent")), list(rec, t("recent"))); else if (!mine.length && !(phone && access())) body.append(phone ? note(t("noneT"), t("noneS")) : note(t("libEmpty"), t("libSub")));
   }
-  return [h("div", { cls: "top" }, h("h1", null, t("library")), langBtn()), line("Col", "3:16"), h("div", { cls: "chips" }, ["songs", "albums", "artists"].map(function (k) { return h("button", { "aria-pressed": String(k === libTab), on: function () { libTab = k; route(); } }, t(k)); })), body, h("footer", null, h("p", null, t("about")), line("Ps", "103:1"), h("b", null, t("made")))];
+  return [h("div", { cls: "top" }, h("h1", null, t("library")), h("span", { style: "display:flex;gap:8px" }, themeBtn(), langBtn())), line("Col", "3:16"), h("div", { cls: "chips" }, ["songs", "albums", "artists"].map(function (k) { return h("button", { "aria-pressed": String(k === libTab), on: function () { libTab = k; route(); } }, t(k)); })), body, h("footer", null, h("p", null, t("about")), line("Ps", "103:1"), h("b", null, t("made")))];
 }
 function collection(x, isArtist) {
   if (!x) return [h("div", { cls: "top" }, backBtn()), blocked() || h("div", { cls: "empty" }, h("p", null, t("gone")))];
-  var bg = h("div", { cls: "glow", style: "height:380px;background:linear-gradient(" + tint(x.id) + ",transparent)" }), mine = isArtist ? albums.filter(function (a) { return a.songs[0].artist && a.songs[0].artist.id === x.id; }) : [];
+  var bg = h("div", { cls: "glow tint", style: "background:linear-gradient(" + tint(x.id) + ",transparent)" }), mine = isArtist ? albums.filter(function (a) { return a.songs[0].artist && a.songs[0].artist.id === x.id; }) : [];
   var photo = null, pick;
   if (isArtist) { pick = h("input", { type: "file", accept: "image/*", hidden: "" }); pick.addEventListener("change", function () { if (pick.files[0]) setArtistPic(x.name, pick.files[0]); }); photo = h("div", { cls: "add" }, h("button", { cls: "song", on: function () { pick.click(); } }, h("span", { cls: "plus" }, icon("photo")), h("span", { cls: "x" }, h("b", null, t("artistPic")), h("span", { cls: "sub" }, t("artistPicSub")))), pick); }
   var big = h("button", { cls: "big", id: "pagePlay", on: function () { if (cur() && queueKey === x.id) toggle(); else start(x.songs, shuffle ? Math.floor(Math.random() * x.songs.length) : 0, x.name, x.id); } });
@@ -500,8 +554,8 @@ function route() {
   document.documentElement.lang = lang;
   $("full").classList.toggle("up", p === "#/playing" && !!cur());
   document.body.style.overflow = p === "#/playing" && cur() ? "hidden" : ""; view.inert = $("nav").inert = $("mini").inert = p === "#/playing" && !!cur();
-  if (p === "#/playing") { if (cur()) { if (!shown) draw("#/"); return; } history.replaceState(null, "", "#/"); p = "#/"; }
-  draw(p);
+  if (p === "#/playing") { if (cur()) { if (!shown) draw("#/"); bars(); return; } history.replaceState(null, "", "#/"); p = "#/"; }
+  draw(p); bars();
 }
 function draw(p) {
   var m = p.match(/^#\/(album|artist)\/(.+)$/), tab = p === "#/search" ? "search" : p === "#/library" ? "library" : p === "#/" ? "home" : null, same = shown === p, y = same ? scrollY : scrolls[p] || 0;
@@ -510,7 +564,7 @@ function draw(p) {
   $("nav").replaceChildren.apply($("nav"), ["home", "search", "library"].map(function (k) { return h("a", { href: k === "home" ? "#/" : "#/" + k, "aria-current": k === tab ? "page" : null }, icon(k), t(k)); }));
   shown = p; scrollTo(0, y); paint();
 }
-var lastY = 0; addEventListener("scroll", function () { if (location.hash !== "#/playing") lastY = scrollY; }, { passive: true });
+var lastY = 0; addEventListener("scroll", function () { if (location.hash !== "#/playing") lastY = scrollY; bars(); }, { passive: true });
 addEventListener("hashchange", function () { moved = true; route(); });
 
 // ---- player ----------------------------------------------------------------
