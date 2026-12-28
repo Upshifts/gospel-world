@@ -52,12 +52,13 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME"
           ls "$ANDROID_HOME" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/platforms" 2>&1 || true
           bubblewrap doctor </dev/null 2>&1 | tail -40 || true
+      - name: Generate the Android project
+        run: bubblewrap update --skipVersionUpgrade </dev/null
       - name: Build the APK
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: gw-${{ github.run_id }}
           BUBBLEWRAP_KEY_PASSWORD: gw-${{ github.run_id }}
-        # Bubblewrap asks whether to generate the Android project (none is committed). Answer yes.
-        run: yes y | bubblewrap build --skipPwaValidation --skipVersionUpgrade
+        run: bubblewrap build --skipPwaValidation --skipVersionUpgrade </dev/null
       - uses: actions/upload-artifact@v4
         with:
           name: gospel-world-apk
