@@ -225,11 +225,10 @@ begin
   perform set_config('request.jwt.claims', '{"role":"anon"}', true);
   set local role anon;
 
-  begin
-    select count(*) into cnt from public.songs;
-    fails := fails || 'T19 anon read songs table; ';
-  exception when others then passes := passes + 1;
-  end;
+  -- T19: anonymous users see published songs only (column-limited, row-filtered)
+  select count(*) into cnt from public.songs where status <> 'published';
+  if cnt = 0 then passes := passes + 1;
+  else fails := fails || 'T19 anon can read unpublished songs; '; end if;
 
   select count(*) into cnt from public.public_songs where id = s1;
   if cnt = 1 then passes := passes + 1;
@@ -352,6 +351,116 @@ begin
   else fails := fails || 'T32 profile or listener role missing after sign-up; '; end if;
 
   -- =========================================================================
+  -- =========================================================================
+  -- M2 · Role administration, account deletion and hardened views
+  -- =========================================================================
+  perform set_config('request.jwt.claims', '{"role":"service_role"}', true);
+
+  -- T33: an admin can grant a role
+  perform public.admin_set_role(c_admin, c_listener, 'moderator', true);
+  select count(*) into cnt from public.user_roles where user_id = c_listener and role = 'moderator';
+  if cnt = 1 then passes := passes + 1;
+  else fails := fails || 'T33 admin could not grant moderator; '; end if;
+
+  -- T34: role grants are written to the audit log
+  select count(*) into cnt from public.admin_audit_log
+    where action = 'role.grant' and actor_id = c_admin and entity_id = c_listener;
+  if cnt >= 1 then passes := passes + 1;
+  else fails := fails || 'T34 role grant not audited; '; end if;
+
+  -- T35: a moderator cannot grant admin
+  begin
+    perform public.admin_set_role(c_listener, c_artist2, 'admin', true);
+    fails := fails || 'T35 moderator granted admin; ';
+  exception when others then passes := passes + 1;
+  end;
+
+  -- T36: authenticated clients cannot call role administration directly
+  perform set_config('request.jwt.claims', json_build_object('sub', c_admin, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  begin
+    perform public.admin_set_role(c_admin, c_listener, 'listener', true);
+    fails := fails || 'T36 authenticated client called admin_set_role; ';
+  exception when others then passes := passes + 1;
+  end;
+  reset role;
+
+  -- T37: unknown roles are rejected
+  perform set_config('request.jwt.claims', '{"role":"service_role"}', true);
+  begin
+    perform public.admin_set_role(c_admin, c_listener, 'superuser', true);
+    fails := fails || 'T37 unknown role accepted; ';
+  exception when others then passes := passes + 1;
+  end;
+
+  -- T38: the last admin cannot be removed
+  delete from public.user_roles where role = 'admin' and user_id <> c_admin;
+  begin
+    perform public.admin_set_role(c_admin, c_admin, 'admin', false);
+    fails := fails || 'T38 last admin was removed; ';
+  exception when others then passes := passes + 1;
+  end;
+
+  -- T39: an artist who owns an artist profile cannot be deleted until ownership is transferred
+  begin
+    perform public.admin_prepare_account_deletion(c_artist1);
+    fails := fails || 'T39 artist owner deletion was allowed; ';
+  exception when others then passes := passes + 1;
+  end;
+
+  -- T40: a listener passes the deletion pre-check, which is audited
+  begin
+    perform public.admin_prepare_account_deletion(c_listener);
+    select count(*) into cnt from public.admin_audit_log
+      where action = 'account.deletion_started' and entity_id = c_listener;
+    if cnt = 1 then passes := passes + 1;
+    else fails := fails || 'T40 deletion pre-check not audited; '; end if;
+  exception when others then fails := fails || 'T40 listener deletion pre-check failed; ';
+  end;
+
+  -- T41: staff can read all roles
+  perform set_config('request.jwt.claims', json_build_object('sub', c_admin, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  select count(*) into cnt from public.user_roles where user_id = c_artist1;
+  reset role;
+  if cnt >= 1 then passes := passes + 1;
+  else fails := fails || 'T41 admin cannot read roles; '; end if;
+
+  -- T42: anonymous users cannot execute the artwork helper
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  set local role anon;
+  begin
+    perform public.can_show_artwork(alb1, now());
+    fails := fails || 'T42 anon executed can_show_artwork; ';
+  exception when others then passes := passes + 1;
+  end;
+
+  -- T43: anonymous users never see unpublished albums
+  select count(*) into cnt from public.public_albums where id = alb2;
+  if cnt = 0 then passes := passes + 1;
+  else fails := fails || 'T43 draft album visible to anon; '; end if;
+  reset role;
+
+  -- T44: anonymous users cannot read non-public profile columns
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  set local role anon;
+  begin
+    select count(*) into cnt from public.profiles where deleted_at is null;
+    fails := fails || 'T44 anon read profiles.deleted_at; ';
+  exception when others then passes := passes + 1;
+  end;
+  reset role;
+
+  -- T45: a suspended artist cannot be seen through the public artist view
+  perform set_config('request.jwt.claims', '{"role":"service_role"}', true);
+  update public.artists set status = 'suspended' where id = a2;
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  set local role anon;
+  select count(*) into cnt from public.public_artists where id = a2;
+  if cnt = 0 then passes := passes + 1;
+  else fails := fails || 'T45 suspended artist visible publicly; '; end if;
+  reset role;
+
   -- RESULT: always rolls back
   -- =========================================================================
   if fails = '' then
