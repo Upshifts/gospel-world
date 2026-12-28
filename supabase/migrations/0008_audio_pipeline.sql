@@ -7,7 +7,7 @@
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values
-  ('quarantine', 'quarantine', false, 209715200,
+  ('quarantine', 'quarantine', false, 52428800,
      array['audio/wav', 'audio/x-wav', 'audio/mpeg', 'audio/mp4', 'audio/x-m4a',
            'audio/aac', 'audio/flac', 'audio/ogg', 'audio/webm', 'application/octet-stream']),
   ('published', 'published', false, null, null)
