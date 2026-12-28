@@ -1,16 +1,20 @@
 package org.upshifts.barak
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.database.ContentObserver
 import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
 import android.provider.Settings
+import android.view.HapticFeedbackConstants
 import android.view.ViewGroup
 import android.webkit.ServiceWorkerClient
 import android.webkit.ServiceWorkerController
@@ -27,6 +31,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -67,6 +72,15 @@ class MainActivity : ComponentActivity() {
     }
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         picking?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(it.resultCode, it.data)); picking = null
+    }
+    private var deleting: List<String> = emptyList()
+    private val askToDelete = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
+        if (it.resultCode == RESULT_OK) deleted(deleting)
+        deleting = emptyList()
+    }
+    private val askToWrite = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) deleteFiles(deleting)
+        deleting = emptyList()
     }
     private val rescan = Runnable { if (Songs.allowed(this)) sendSongs() }
     // New downloads and deleted files show up by themselves.
@@ -200,7 +214,7 @@ class MainActivity : ComponentActivity() {
         val app = applicationContext
         worker.execute {
             val songs = runCatching { Songs.list(app) }.getOrElse { JSONArray() }
-            main.post { if (mine == scan) send(JSONObject().put("type", "songs").put("songs", songs)) }
+            main.post { if (mine == scan) send(JSONObject().put("type", "songs").put("songs", songs).put("delete", if (Build.VERSION.SDK_INT >= 30) "system" else "app")) }
             Songs.readArt(app, songs, { mine != scan }) { art -> main.post { send(JSONObject().put("type", "art").put("art", art)) } }
         }
     }
@@ -216,6 +230,23 @@ class MainActivity : ComponentActivity() {
             askMusic.launch(Songs.permission)
         }
     }
+
+    /** From Android 11 the system shows its own question and does the deleting. Before that the page has already asked. */
+    private fun delete(ids: List<String>) {
+        if (ids.isEmpty()) return
+        deleting = ids
+        if (Build.VERSION.SDK_INT >= 30) {
+            val request = MediaStore.createDeleteRequest(contentResolver, ids.mapNotNull(Songs::uri))
+            askToDelete.launch(IntentSenderRequest.Builder(request.intentSender).build())
+        } else if (checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+            deleteFiles(ids); deleting = emptyList()
+        } else askToWrite.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+    }
+
+    private fun deleteFiles(ids: List<String>) =
+        deleted(ids.filter { id -> Songs.uri(id)?.let { runCatching { contentResolver.delete(it, null, null) > 0 }.getOrDefault(false) } == true })
+
+    private fun deleted(ids: List<String>) { if (ids.isNotEmpty()) send(JSONObject().put("type", "deleted").put("ids", JSONArray(ids))) }
 
     override fun onResume() {
         super.onResume()
@@ -233,6 +264,12 @@ class MainActivity : ComponentActivity() {
         if (what == "bars") {
             val bg = o.optString("bg")
             wear(bg, o.optBoolean("dark")); getPreferences(MODE_PRIVATE).edit().putString("bg", bg).apply()
+            return
+        }
+        if (what == "buzz") { web.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); return }
+        if (what == "delete") {
+            val a = o.getJSONArray("ids")
+            delete((0 until minOf(a.length(), 1000)).map { a.getString(it) }.filter { Songs.uri(it) != null })
             return
         }
         val p = player ?: run { if (link?.isDone != true) waiting.addLast(o); return }

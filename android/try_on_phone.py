@@ -67,6 +67,12 @@ def tap(words, seconds=40):
     return at
 
 
+def hold(words):
+    at = wait(words)
+    if at:
+        adb(f"input swipe {at[0]} {at[1]} {at[0]} {at[1]} 900"); time.sleep(1)
+
+
 def check(name, ok, more=""):
     print(("PASS " if ok else "FAIL ") + name, more, flush=True)
     if not ok:
@@ -132,6 +138,11 @@ tap("^Close player", 5); tap("^Library", 5); tap("^Newest", 5)
 sh("adb", "push", "songs/later.mp3", "/sdcard/Download/", check=True); scan()
 if not wait("On this phone|By artist", 3): adb("input keyevent KEYCODE_BACK"); time.sleep(1)
 check("a new download shows up by itself", bool(wait("(?i)later", 25))); shot("8-new-song")
+hold("^later"); shot("8-hold"); tap("^Edit$"); tap("^Title|^later$"); adb("input keyevent 123 67 67 67 67 67 67 67 67"); adb("input text Renamed"); shot("8-edit"); adb("input keyevent 66"); time.sleep(2)
+check("a song can be renamed", bool(wait("^Renamed", 15)))
+hold("^Renamed"); tap("^Test Hymn Four"); shot("8-pick"); tap("^Delete$"); time.sleep(2); shot("8-ask"); tap("^Allow$|^Delete$"); time.sleep(4); shot("8-deleted")
+ui = screen(); check("deleted songs leave the list", "Renamed" not in ui and "Test Hymn Four" not in ui and "Test Song Two" in ui)
+check("deleted songs leave the phone", "later" not in adb("ls /sdcard/Download") and "HYMN" not in adb("ls /sdcard/Download") and "two.mp3" in adb("ls /sdcard/Music"))
 adb(f"am force-stop {PKG}"); adb("svc wifi disable"); adb("svc data disable"); time.sleep(3)
 adb(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
 check("opens without internet", bool(wait("Demo Singer", 40))); shot("9-offline")
