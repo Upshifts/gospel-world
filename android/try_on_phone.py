@@ -115,7 +115,7 @@ adb("input keyevent KEYCODE_WAKEUP"); time.sleep(1); shot("7-lock-screen"); adb(
 adb("cmd media_session dispatch pause"); time.sleep(1); check("pauses from outside", not playing()[0])
 adb("cmd media_session dispatch play"); time.sleep(1); check("resumes from outside", playing()[0])
 adb("cmd media_session dispatch pause"); adb(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1"); time.sleep(4)
-tap("^Library", 5); tap("^Newest", 5)
+tap("^Close player", 5); tap("^Library", 5); tap("^Newest", 5)
 sh("adb", "push", "songs/later.mp3", "/sdcard/Download/", check=True); scan()
 if not wait("On this phone|By artist", 3): adb("input keyevent KEYCODE_BACK"); time.sleep(1)
 check("a new download shows up by itself", bool(wait("(?i)later", 25))); shot("8-new-song")
