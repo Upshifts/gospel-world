@@ -52,10 +52,10 @@ const json = (status: number, body: unknown) => new Response(JSON.stringify(body
 
 // The listener app's files live in this repo. Each is pinned to a commit and checked against its
 // SHA-256 before it is served, so nothing but the reviewed file can ever reach a listener.
-const APP_COMMIT = "dfe0e52d4026bc0ebc388a8f7c04ffe50c778e08";
+const APP_COMMIT = "1c94e3db212b4395b09ee42108a0b0e5c73e1b2e";
 const FILES: Record<string, [path: string, sha256: string, type: string]> = {
-  "/": ["services/listener-web/index.html", "7ae63e6ae449c65453afb715b53857bdceddc8e73504589fe05fb958dd96432f", "text/html; charset=utf-8"],
-  "/app.js": ["services/listener-web/app.js", "2b46c85e9c7fa667b0c6b80c2fbe576ff177c580b322675afa7ff79f2e2f7a15", "application/javascript; charset=utf-8"],
+  "/": ["services/listener-web/index.html", "cb569ebb06d514ecca376fcdfb52a6a32381b95618fd98e9f74af0684cbb3a91", "text/html; charset=utf-8"],
+  "/app.js": ["services/listener-web/app.js", "5a626d7bd7cdf342f0f9a13903d412b3d804bd6c08f5bc4261f16eabd1b6f3a2", "application/javascript; charset=utf-8"],
   "/icon-512.png": ["android/icon-512.png", "437c0856acdc6e0e4d26ce2695bac3844d8c5368585de40d4a98024b78d90a2d", "image/png"],
 };
 const SOURCES = ["https://cdn.jsdelivr.net/gh/Upshifts/gospel-world@", "https://raw.githubusercontent.com/Upshifts/gospel-world/"];
