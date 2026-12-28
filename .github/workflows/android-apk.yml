@@ -45,6 +45,9 @@ jobs:
           done
           mkdir -p ~/.bubblewrap
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
+          # Gradle rejects two different SDK paths, so use one for the rest of the job.
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
           cat ~/.bubblewrap/config.json
           bubblewrap doctor </dev/null 2>&1 | tail -15 || true
       - name: Diagnose the SDK setup
