@@ -1,4 +1,4 @@
-export { createS3Client, storageConfigFromEnv, type StorageConfig } from "./storage.js";
+export { createS3Client, storageConfigFromEnv, bucketNamesFromEnv, type StorageConfig, type BucketNames } from "./storage.js";
 export { probeAudio, measureLoudness, UploadRejected, type ProbeResult } from "./probe.js";
 export { transcodeVariant, VARIANTS, type VariantSpec } from "./transcode.js";
 export {
@@ -14,3 +14,4 @@ export {
   type RunnerDeps,
   type JobOutcome,
 } from "./runner.js";
+export { runJob, type JobConfig } from "./job.js";

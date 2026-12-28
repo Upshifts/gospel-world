@@ -37,3 +37,20 @@ export function storageConfigFromEnv(env: NodeJS.ProcessEnv): StorageConfig {
     secretAccessKey,
   };
 }
+
+export interface BucketNames {
+  quarantine: string;
+  published: string;
+}
+
+/**
+ * Bucket names come from the environment so the same code can use Backblaze B2
+ * (one bucket for both) or local test servers (separate buckets).
+ * Keys do not collide: quarantine objects end in .bin, published variants end in .m4a.
+ */
+export function bucketNamesFromEnv(env: NodeJS.ProcessEnv): BucketNames {
+  return {
+    quarantine: env.S3_QUARANTINE_BUCKET ?? "quarantine",
+    published: env.S3_PUBLISHED_BUCKET ?? "published",
+  };
+}
