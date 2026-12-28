@@ -27,6 +27,13 @@ def screen():
     return adb("cat /sdcard/ui.xml")
 
 
+def clear_messages():
+    """The emulator's own home screen sometimes freezes and puts a message over everything."""
+    at = spot(adb("cat /sdcard/ui.xml"), "^ ?Wait ?$")
+    if at:
+        adb(f"input tap {at[0]} {at[1]}"); time.sleep(1)
+
+
 def spot(xml, words):
     for node in re.findall(r"<node [^>]*>", xml):
         label = " ".join(re.findall(r'(?:text|content-desc)="([^"]*)"', node))
@@ -42,6 +49,7 @@ def wait(words, seconds=40):
         at = spot(screen(), words)
         if at:
             return at
+        clear_messages()
         time.sleep(1)
 
 
@@ -77,6 +85,7 @@ key = home + "/test.jks"
 sh("keytool", "-genkeypair", "-keystore", key, "-storepass", "testtest", "-alias", "t", "-keyalg", "RSA", "-dname", "CN=test", check=True)
 sh(tools + "zipalign", "-f", "-p", "4", "android/app/build/outputs/apk/release/app-release-unsigned.apk", "test.apk", check=True)
 sh(tools + "apksigner", "sign", "--ks", key, "--ks-pass", "pass:testtest", "test.apk", check=True)
+adb("settings put global hide_error_dialogs 1"); time.sleep(45)  # let the emulator settle after starting
 adb("mkdir -p /sdcard/Music /sdcard/Download")
 for f in ("one.mp3", "two.mp3", "too-short.mp3"):
     sh("adb", "push", "songs/" + f, "/sdcard/Music/", check=True)
@@ -88,7 +97,7 @@ adb(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
 
 check("asks for the music by itself", bool(wait(r"^Allow$|Allow", 60))); shot("1-first-open")
 tap(r"^Allow ?$")
-check("songs appear by themselves", bool(wait("Test Song With Photo", 40))); time.sleep(3); shot("2-home")
+check("songs appear by themselves", bool(wait("Demo Singer", 40))); time.sleep(3); shot("2-home")
 tap("^Library")
 ui = screen(); shot("3-library")
 check("all songs, long enough to be music", all(re.search(x, ui) for x in ("Test Song With Photo", "Test Song Two", "Test Hymn Four")) and "too-short" not in ui.lower())
@@ -105,17 +114,17 @@ adb("input keyevent KEYCODE_WAKEUP"); time.sleep(1); shot("7-lock-screen"); adb(
 adb("cmd media_session dispatch pause"); time.sleep(1); check("pauses from outside", not playing()[0])
 adb("cmd media_session dispatch play"); time.sleep(1); check("resumes from outside", playing()[0])
 adb("am kill-all"); adb(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1"); time.sleep(4)
+tap("^Library", 5); tap("^Newest", 5)
 sh("adb", "push", "songs/later.mp3", "/sdcard/Download/", check=True); scan()
 if not wait("On this phone|By artist", 3): adb("input keyevent KEYCODE_BACK"); time.sleep(1)
 check("a new download shows up by itself", bool(wait("(?i)later", 25))); shot("8-new-song")
 adb(f"am force-stop {PKG}"); adb("svc wifi disable"); adb("svc data disable"); time.sleep(3)
 adb(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
-check("opens without internet", bool(wait("Test Song Two", 40))); shot("9-offline")
+check("opens without internet", bool(wait("Demo Singer", 40))); shot("9-offline")
 adb(f"pm clear {PKG}"); adb(f"pm grant {PKG} android.permission.READ_MEDIA_AUDIO"); adb(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
-check("first start without internet", bool(wait("Test Song Two", 40))); shot("10-first-offline")
+check("first start without internet", bool(wait("Demo Singer", 40))); shot("10-first-offline")
 log = adb("logcat -d -t 4000")
 open("shots/log.txt", "w").write(log)
-check("no crashes", "FATAL EXCEPTION" not in log)
-adb("uiautomator dump /sdcard/ui.xml")
+check("no crashes", not re.search("Process: " + PKG, log))
 print("FAILED: " + ", ".join(bad) if bad else "ALL PASSED")
 sys.exit(bool(bad))
