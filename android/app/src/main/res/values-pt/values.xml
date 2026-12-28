@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_title">Primeiro, uma atualização rápida</string>
+    <string name="update_text">O Barak precisa de uma versão mais recente de uma parte do seu telefone chamada Android System WebView. É grátis e só precisa de o fazer uma vez.</string>
+    <string name="update_button">Atualizar agora</string>
+</resources>

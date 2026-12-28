@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Barak</string>
+    <string name="update_title">One quick update first</string>
+    <string name="update_text">Barak needs a newer version of a part of your phone called Android System WebView. It is free, and you only do this once.</string>
+    <string name="update_button">Update now</string>
     <color name="ink">#06041a</color>
     <style name="Barak" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/ink</item>

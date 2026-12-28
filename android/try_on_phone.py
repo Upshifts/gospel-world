@@ -102,6 +102,8 @@ adb("logcat -c")
 live = subprocess.Popen(["adb", "logcat"], stdout=open("shots/live.txt", "w"))
 adb(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
 
+if os.environ.get("OLD_PHONE"):  # this image's WebView has never been updated
+    check("explains the update an old phone needs", bool(wait("(?i)update now", 40))); shot("1-old-phone"); sys.exit(bool(bad))
 check("asks for the music by itself", bool(wait(r"^Allow$|Allow", 60))); shot("1-first-open")
 tap(r"^Allow ?$")
 check("songs appear by themselves", bool(wait("Demo Singer", 40))); time.sleep(3); shot("2-home")

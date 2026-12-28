@@ -21,6 +21,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Button
 import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
@@ -76,6 +77,7 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(saved: Bundle?) {
         super.onCreate(saved)
+        if (tooOld()) return
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
         web = WebView(this)
         web.setBackgroundColor(getColor(R.color.ink))
@@ -134,7 +136,27 @@ class MainActivity : ComponentActivity() {
         web.loadUrl("$origin/")
     }
 
+    /** The screens are drawn by the phone's own WebView. A very old one would only show a blank page, so say so and offer the update. */
+    private fun tooOld(): Boolean {
+        val view = WebViewCompat.getCurrentWebViewPackage(this)
+        val version = view?.versionName?.substringBefore('.')?.toIntOrNull() ?: 0
+        if (version >= 111 && WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return false
+        setContentView(R.layout.update)
+        findViewById<Button>(R.id.update).setOnClickListener {
+            val id = view?.packageName ?: "com.google.android.webview"
+            runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$id"))) }
+                .onFailure { runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$id"))) } }
+        }
+        return true
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        if (!::web.isInitialized) recreate() // back from updating
+    }
+
     override fun onDestroy() {
+        if (!::web.isInitialized) { worker.shutdown(); super.onDestroy(); return }
         contentResolver.unregisterContentObserver(watcher)
         main.removeCallbacksAndMessages(null)
         scan++
@@ -197,6 +219,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (!::web.isInitialized) return
         if (page != null && Songs.allowed(this)) { main.removeCallbacks(rescan); main.post(rescan) }
         state()
     }
