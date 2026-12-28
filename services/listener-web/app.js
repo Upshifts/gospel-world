@@ -9,13 +9,13 @@ var TEXT = {
     emptyT: "The first songs are on their way", emptyS: "Songs appear here as soon as they are published.", verse: "O sing unto the Lord a new song: sing unto the Lord, all the earth.", ref: "Psalm 96:1 (KJV)",
     failT: "Can't load the music", failS: "Check your internet connection, then try again.", retry: "Try again", loading: "Loading music…", libEmpty: "Songs you play show up here", libSub: "Kept on this phone only.",
     from: "Playing from", next: "Next up", play: "Play", pause: "Pause", nextB: "Next song", prev: "Previous song", shuffle: "Shuffle", repeat: "Repeat", close: "Close player", open: "Open player", back: "Back", seek: "Position in song",
-    noPlay: "This song can't be played right now.", noNet: "No connection. Check your internet and try again.", gone: "This page is no longer available.", song1: "song", songN: "songs", album: "Album", single: "Single", ep: "EP", artist: "Artist", phone: "On this phone", add: "Add songs from this phone", phoneSub: "Only you can hear these. They are never uploaded.", remove: "Remove from this phone", more: "Options for", edit: "Song details", fTitle: "Title", fWho: "Artist", fAlb: "Album", photo: "Choose a photo", artistPic: "Artist photo", artistPicSub: "Used on every song by this artist that has no photo of its own.", noPic: "That photo couldn't be opened.", tag: "Praise & Worship", today: "Today's verse", findT: "Find the songs on your phone", findS: "Allow access to your music and every song appears here by itself. Nothing is uploaded.", findB: "Allow access", looking: "Looking for songs on this phone…", noneT: "No songs on this phone yet", noneS: "Download or copy music to your phone and it will appear here by itself.", hide: "Hide from this app", hidden: "Show hidden songs", about: "Barak (\u2068בָּרַךְ\u2069) is a Hebrew word that means to bless, and to kneel. It is the word used in Psalm 103:1.", made: "Made by UPSHIFTS", themes: "Themes", done: "Done", save: "Save", cancel: "Cancel", unknown: "Unknown artist", newest: "Newest", az: "A–Z", byArtist: "By artist", seeAll: "See all", adding: "Adding songs", added: "Added", dup: "Already added", offline: "You're offline. Songs on this phone still play.", badFile: "That file isn't a song this phone can play.", noKeep: "Added for now. This phone has no room to keep it.", lang: "Mudar para português", other: "PT" },
+    noPlay: "This song can't be played right now.", noNet: "No connection. Check your internet and try again.", gone: "This page is no longer available.", song1: "song", songN: "songs", album: "Album", single: "Single", ep: "EP", artist: "Artist", phone: "On this phone", add: "Add songs from this phone", phoneSub: "Only you can hear these. They are never uploaded.", remove: "Remove from this phone", more: "Options for", edit: "Song details", fTitle: "Title", fWho: "Artist", fAlb: "Album", photo: "Choose a photo", artistPic: "Artist photo", artistPicSub: "Used on every song by this artist that has no photo of its own.", noPic: "That photo couldn't be opened.", tag: "Praise & Worship", today: "Today's verse", findT: "Find the songs on your phone", findS: "Allow access to your music and every song appears here by itself. Nothing is uploaded.", findB: "Allow access", looking: "Looking for songs on this phone…", noneT: "No songs on this phone yet", noneS: "Download or copy music to your phone and it will appear here by itself.", hide: "Hide from this app", hidden: "Show hidden songs", about: "Barak (\u2068בָּרַךְ\u2069) is a Hebrew word that means to bless, and to kneel. It is the word used in Psalm 103:1.", made: "Made by UPSHIFTS", themes: "Themes", delete: "Delete", deletePhone: "Delete from phone", deleted: "Deleted", forever: "The file is deleted from your phone. This can't be undone.", saved: "Saved", same: "Leave as it is", editB: "Edit", hideB: "Hide", removeB: "Remove", all1: "Select all", hint: "Hold a song down to edit or delete it.", done: "Done", save: "Save", cancel: "Cancel", unknown: "Unknown artist", newest: "Newest", az: "A–Z", byArtist: "By artist", seeAll: "See all", adding: "Adding songs", added: "Added", dup: "Already added", offline: "You're offline. Songs on this phone still play.", badFile: "That file isn't a song this phone can play.", noKeep: "Added for now. This phone has no room to keep it.", lang: "Mudar para português", other: "PT" },
   pt: { home: "Início", search: "Pesquisar", library: "Biblioteca", am: "Bom dia", pm: "Boa tarde", eve: "Boa noite", recent: "Tocadas recentemente", fresh: "Músicas novas", albums: "Álbuns", artists: "Artistas", songs: "Músicas", all: "Todas as músicas",
     find: "Músicas, artistas ou álbuns", start: "Encontre um louvor", startSub: "Pesquise por música, artista ou álbum.", none: "Nada encontrado para", noneSub: "Verifique a ortografia ou tente o nome do artista.",
     emptyT: "As primeiras músicas estão a chegar", emptyS: "As músicas aparecem aqui assim que forem publicadas.", verse: "Cantai ao Senhor um cântico novo, cantai ao Senhor, toda a terra.", ref: "Salmos 96:1 (Almeida)",
     failT: "Não foi possível carregar a música", failS: "Verifique a ligação à internet e tente novamente.", retry: "Tentar novamente", loading: "A carregar músicas…", libEmpty: "As músicas que ouvir aparecem aqui", libSub: "Guardadas apenas neste telefone.",
     from: "A tocar de", next: "A seguir", play: "Tocar", pause: "Pausar", nextB: "Próxima música", prev: "Música anterior", shuffle: "Aleatório", repeat: "Repetir", close: "Fechar leitor", open: "Abrir leitor", back: "Voltar", seek: "Posição na música",
-    noPlay: "Esta música não pode ser tocada agora.", noNet: "Sem ligação. Verifique a internet e tente novamente.", gone: "Esta página já não está disponível.", song1: "música", songN: "músicas", album: "Álbum", single: "Single", ep: "EP", artist: "Artista", phone: "Neste telefone", add: "Adicionar músicas deste telefone", phoneSub: "Só você as pode ouvir. Nunca são enviadas.", remove: "Remover deste telefone", more: "Opções para", edit: "Detalhes da música", fTitle: "Título", fWho: "Artista", fAlb: "Álbum", photo: "Escolher uma foto", artistPic: "Foto do artista", artistPicSub: "Usada em todas as músicas deste artista que não têm foto própria.", noPic: "Não foi possível abrir essa foto.", tag: "Louvor e Adoração", today: "Versículo de hoje", findT: "Encontrar as músicas do telefone", findS: "Permita o acesso às suas músicas e todas aparecem aqui sozinhas. Nada é enviado.", findB: "Permitir acesso", looking: "À procura de músicas neste telefone…", noneT: "Ainda não há músicas neste telefone", noneS: "Descarregue ou copie músicas para o telefone e elas aparecem aqui sozinhas.", hide: "Ocultar nesta aplicação", hidden: "Mostrar músicas ocultas", about: "Barak (\u2068בָּרַךְ\u2069) é uma palavra hebraica que significa bendizer e ajoelhar-se. É a palavra usada em Salmos 103:1.", made: "Feito por UPSHIFTS", themes: "Temas", done: "Concluir", save: "Guardar", cancel: "Cancelar", unknown: "Artista desconhecido", newest: "Recentes", az: "A–Z", byArtist: "Por artista", seeAll: "Ver todas", adding: "A adicionar músicas", added: "Adicionadas", dup: "Já adicionada", offline: "Está sem ligação. As músicas deste telefone continuam a tocar.", badFile: "Este ficheiro não é uma música que o telefone possa tocar.", noKeep: "Adicionada por agora. Não há espaço para a guardar.", lang: "Switch to English", other: "EN" }
+    noPlay: "Esta música não pode ser tocada agora.", noNet: "Sem ligação. Verifique a internet e tente novamente.", gone: "Esta página já não está disponível.", song1: "música", songN: "músicas", album: "Álbum", single: "Single", ep: "EP", artist: "Artista", phone: "Neste telefone", add: "Adicionar músicas deste telefone", phoneSub: "Só você as pode ouvir. Nunca são enviadas.", remove: "Remover deste telefone", more: "Opções para", edit: "Detalhes da música", fTitle: "Título", fWho: "Artista", fAlb: "Álbum", photo: "Escolher uma foto", artistPic: "Foto do artista", artistPicSub: "Usada em todas as músicas deste artista que não têm foto própria.", noPic: "Não foi possível abrir essa foto.", tag: "Louvor e Adoração", today: "Versículo de hoje", findT: "Encontrar as músicas do telefone", findS: "Permita o acesso às suas músicas e todas aparecem aqui sozinhas. Nada é enviado.", findB: "Permitir acesso", looking: "À procura de músicas neste telefone…", noneT: "Ainda não há músicas neste telefone", noneS: "Descarregue ou copie músicas para o telefone e elas aparecem aqui sozinhas.", hide: "Ocultar nesta aplicação", hidden: "Mostrar músicas ocultas", about: "Barak (\u2068בָּרַךְ\u2069) é uma palavra hebraica que significa bendizer e ajoelhar-se. É a palavra usada em Salmos 103:1.", made: "Feito por UPSHIFTS", themes: "Temas", delete: "Eliminar", deletePhone: "Eliminar do telefone", deleted: "Eliminadas", forever: "O ficheiro é eliminado do telefone. Não é possível desfazer.", saved: "Guardado", same: "Deixar como está", editB: "Editar", hideB: "Ocultar", removeB: "Remover", all1: "Selecionar todas", hint: "Mantenha o dedo numa música para a editar ou eliminar.", done: "Concluir", save: "Guardar", cancel: "Cancelar", unknown: "Artista desconhecido", newest: "Recentes", az: "A–Z", byArtist: "Por artista", seeAll: "Ver todas", adding: "A adicionar músicas", added: "Adicionadas", dup: "Já adicionada", offline: "Está sem ligação. As músicas deste telefone continuam a tocar.", badFile: "Este ficheiro não é uma música que o telefone possa tocar.", noKeep: "Adicionada por agora. Não há espaço para a guardar.", lang: "Switch to English", other: "EN" }
 };
 function read(k, d) { try { var v = JSON.parse(localStorage.getItem("gw." + k)); return v == null ? d : v; } catch (e) { return d; } }
 function save(k, v) { try { localStorage.setItem("gw." + k, JSON.stringify(v)); } catch (e) {} }
@@ -34,6 +34,7 @@ var PATHS = {
   home: "M12 3 3 10.5V21h6.5v-6h5v6H21V10.5z", search: "M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.8 4.7 1.4-1.4-4.8-4.7A7.5 7.5 0 0 0 10.5 3m0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11", library: "M4 4h2v16H4zm5 0h2v16H9zm4.6.6 1.9-.6 5 15.4-1.9.6z",
   play: "M7 4.5v15l12.5-7.5z", pause: "M6.5 4.5h4v15h-4zm7 0h4v15h-4z", next: "M5 4.5v15l10.5-7.5zM16.5 4.5h2.5v15h-2.5z", prev: "M19 4.5v15L8.500 12zM5 4.500h2.500v15H5z",
   shuffle: "M16 4l4.500 3.500L16 11V8.500h-1.700l-6.600 8.500H3v-2h3.700l6.600-8.500H16zM3 6.500h4.700l2 2.600-1.300 1.600-2.700-2.200H3zm10.300 6.800 1.700 2.200H16V13l4.500 3.500L16 20v-2.500h-2.700L12 15z", repeat: "M7 6h10v-2.500l4.500 3.500-4.500 3.500V8H6v4H4V8a2 2 0 0 1 2-2zm10 12H7v2.500L2.500 17 7 13.500V16h11v-4h2v4a2 2 0 0 1-2 2z",
+  edit: "M16.500 3.500 20.500 7.500 8 20H4v-4zM15 7l2 2", bin: "M9 3h6l1 2h4v2H4V5h4zM5.500 8.500h13L17.500 21h-11z", hide: "M12 6c4.500 0 8 3 9.500 6a11 11 0 0 1-3 3.700l3 3-1.400 1.400L4 4l1.400-1.400 3.300 3.300A10 10 0 0 1 12 6m-6.700 1.900 3.200 3.200a3.600 3.600 0 0 0 4.500 4.500l2 2A10 10 0 0 1 12 18c-4.500 0-8-3-9.500-6a11 11 0 0 1 2.800-4.100",
   theme: "M12 3a9 9 0 0 0 0 18c1.300 0 2-.900 2-1.900 0-1.200-1-1.500-1-2.600 0-.900.700-1.500 1.700-1.500H17a4 4 0 0 0 4-4c0-4.500-4-8-9-8M6.800 12.500a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800m3-4a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800m4.600 0a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800m3 4a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800",
   plus: "M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z", more: "M10.500 4h3v3h-3zm0 6.500h3v3h-3zm0 6.500h3v3h-3z", photo: "M9 4h6l1.500 2.500H20a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7.500a1 1 0 0 1 1-1h3.500zm3 4.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9m0 2a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5", close: "M6.400 5 12 10.600 17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400-5.600-5.600L6.400 19 5 17.600l5.600-5.600L5 6.400z",
   down: "M5.400 8 12 14.600 18.600 8 20 9.400l-8 8-8-8z", back: "M15.500 4 17 5.400 10.400 12l6.600 6.600-1.500 1.400-8-8z"
@@ -121,7 +122,7 @@ function scene(k) {
   var el = h("div", { cls: "scene", "aria-hidden": "true" }); el.innerHTML = out; return el; // fixed drawings, no outside text
 }
 function pickTheme() {
-  var dlg = h("dialog", { cls: "sheet", "aria-label": t("themes") }), grid = h("div", { cls: "themes" }), pt = lang === "pt" ? 1 : 0;
+  var grid = h("div", { cls: "themes" }), pt = lang === "pt" ? 1 : 0;
   Object.keys(THEMES).forEach(function (k) {
     var x = THEMES[k], v = x.verse;
     grid.append(h("button", { "aria-pressed": String(k === theme), on: function () {
@@ -129,9 +130,7 @@ function pickTheme() {
       grid.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); this.setAttribute("aria-pressed", "true");
     } }, h("span", { cls: "tp", "data-theme": k, style: "--t1:" + x.tones[1], "aria-hidden": "true" }, h("i", { cls: "p0" }), h("i", { cls: "p1" }), h("i", { cls: "p2" }), h("i", { cls: "p3" }), h("i", { cls: "p5" }), h("i", { cls: "p4" })), h("b", null, x.name[pt]), h("span", { cls: "vs" }, v[5 + pt], h("cite", null, ref(v)))));
   });
-  dlg.append(h("h2", null, t("themes")), grid, h("div", { cls: "two" }, h("button", { cls: "btn", on: function () { dlg.close(); } }, t("done"))));
-  dlg.addEventListener("close", function () { dlg.remove(); }); dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-  document.body.append(dlg); dlg.showModal();
+  sheet(t("themes"), function (dlg) { dlg.append(grid, h("div", { cls: "two" }, h("button", { cls: "btn", on: function () { dlg.close(); } }, t("done")))); });
 }
 function themeBtn() { return h("button", { cls: "lang p", "aria-label": t("themes"), on: pickTheme }, icon("theme")); }
 // The clock and battery icons need to be dark on a light screen and light on a dark one.
@@ -347,7 +346,7 @@ function fill(s, f) { s.title = f.title; s.who = f.who || ""; s.alb = f.alb || "
 function keepLocal(f) { var s = { id: f.id, duration_ms: f.ms, at: f.at, local: true }; blobs[s.id] = { file: f.file, rec: f }; fill(s, f); local.push(s); return s; }
 // ---- the Android app's link to the phone's own music and player ----
 // Only the app offers window.PhoneMusic. Without it (a browser), songs are picked by hand and played by the page.
-var phone = window.PhoneMusic || null, phoneState = phone ? "looking" : null, edits = {}, found = [], heard = { at: 0, time: 0, len: 0 }, sentQueue = null, waiting = null, gone = 0;
+var phone = window.PhoneMusic || null, phoneState = phone ? "looking" : null, edits = {}, found = [], heard = { at: 0, time: 0, len: 0 }, sentQueue = null, waiting = null, gone = 0, phoneDelete = null;
 // Room for the clock at the top and the gesture bar at the bottom, as the phone reports it.
 function edges(e) { if (e) { document.documentElement.style.setProperty("--st", e[0] + "px"); document.documentElement.style.setProperty("--sb", e[1] + "px"); } }
 if (phone) edges(read("edges", null));
@@ -363,7 +362,8 @@ function takeSongs() {
   refresh();
 }
 function onPhone(m) {
-  if (m.type === "songs") { found = m.songs; phoneState = "ready"; takeSongs(); if (waiting) restore(waiting); else if (!queue.length) tell({ do: "state" }); }
+  if (m.type === "songs") { found = m.songs; phoneDelete = m.delete || null; phoneState = "ready"; takeSongs(); if (waiting) restore(waiting); else if (!queue.length) tell({ do: "state" }); }
+  else if (m.type === "deleted") { unpick(); erased(m.ids); }
   else if (m.type === "edges") { save("edges", [m.top, m.bottom]); edges([m.top, m.bottom]); }
   else if (m.type === "denied") { phoneState = "denied"; found = []; takeSongs(); }
   else if (m.type === "art") { found.forEach(function (f) { if (m.art[f.id]) { f.art = m.art[f.id]; if (blobs[f.id]) blobs[f.id].phone = { url: "/__art/" + f.id + "?" + f.ver, color: f.art }; } }); refresh(); }
@@ -439,13 +439,40 @@ function addFiles(files) {
     toast(bad && !n ? t("badFile") : full ? t("noKeep") : n ? t("added") + ": " + count(n) : t("dup"));
   });
 }
-function removeLocal(s) {
-  if (phone) change(s, { hidden: true }); else
-  store("readwrite", function (o) { return o.delete(s.id); }).catch(function () {});
-  if (cur() === s) { ticket++; if (phone) { tell({ do: "stop" }); sentQueue = null; want = false; } else { stop(); au.removeAttribute("src"); au.load(); } queue = []; base = []; pos = -1; } else { var c = cur(); queue = queue.filter(function (x) { return x !== s; }); base = base.filter(function (x) { return x !== s; }); pos = queue.indexOf(c); if (phone && c) resend(); }
-  if (blobs[s.id] && blobs[s.id].url) URL.revokeObjectURL(blobs[s.id].url);
-  if (phone) { takeSongs(); return; }
-  delete blobs[s.id]; local = local.filter(function (x) { return x !== s; }); refresh();
+// Songs leaving the list: the player moves on to the next one that stays.
+function leaveQueue(ids) {
+  function stays(x) { return ids.indexOf(x.id) < 0; }
+  var c = cur(), next = queue.slice(pos + 1).filter(stays)[0]; if (!c) return;
+  queue = queue.filter(stays); base = base.filter(stays);
+  if (stays(c)) { pos = queue.indexOf(c); if (phone) resend(); paintFull(); return; }
+  if (want && next) { pos = queue.indexOf(next); sentQueue = null; open(0); return; }
+  ticket++; want = busy = false; queue = []; base = []; pos = -1; sentQueue = null;
+  if (phone) tell({ do: "stop" }); else { au.pause(); au.removeAttribute("src"); au.load(); }
+  if (location.hash === "#/playing") closeFull(); paintFull(); paint();
+}
+// Out of the app. On the phone the file stays and the song can be shown again; in a browser the app's own copy goes.
+function forget(list) {
+  leaveQueue(list.map(function (s) { return s.id; }));
+  list.forEach(function (s) {
+    if (phone) { change(s, { hidden: true }); return; }
+    store("readwrite", function (o) { return o.delete(s.id); }).catch(function () {});
+    if (blobs[s.id] && blobs[s.id].url) URL.revokeObjectURL(blobs[s.id].url); delete blobs[s.id];
+  });
+  if (phone) takeSongs(); else { local = local.filter(function (x) { return list.indexOf(x) < 0; }); refresh(); }
+}
+// The file itself. Newer Android asks the person before it lets any app delete; on older phones the app asks.
+function erase(list) {
+  var ids = list.map(function (s) { return s.id; }); if (!ids.length) return;
+  if (phoneDelete === "system") { tell({ do: "delete", ids: ids }); return; }
+  sheet(t("delete"), function (dlg) {
+    dlg.append(h("p", null, list.length === 1 ? "“" + list[0].title + "”" : count(list.length)), h("p", { cls: "sub" }, t("forever")),
+      h("div", { cls: "two" }, h("button", { cls: "btn ghost", on: function () { dlg.close(); } }, t("cancel")), h("button", { cls: "btn red", on: function () { dlg.close(); tell({ do: "delete", ids: ids }); } }, t("delete"))));
+  });
+}
+function erased(ids) {
+  leaveQueue(ids); found = found.filter(function (f) { return ids.indexOf(f.id) < 0; });
+  ids.forEach(function (id) { if (edits[id]) { delete edits[id]; store("readwrite", function (o) { return o.delete(id); }).catch(function () {}); } });
+  takeSongs(); toast(t("deleted") + ": " + count(ids.length));
 }
 function showHidden() { found.forEach(function (f) { var e = edits[f.id]; if (e && e.hidden) { e.hidden = false; store("readwrite", function (o) { return o.put(e); }).catch(function () {}); } }); takeSongs(); }
 function addBtn() {
@@ -454,30 +481,73 @@ function addBtn() {
   inp.addEventListener("change", function () { if (inp.files.length) addFiles(inp.files); });
   return h("div", { cls: "add" }, h("button", { cls: "song", on: function () { inp.click(); } }, h("span", { cls: "plus" }, icon("plus")), h("span", { cls: "x" }, h("b", null, t("add")), h("span", { cls: "sub" }, t("phoneSub")))), inp);
 }
-// Details are filled in automatically; this is for the odd one that comes out wrong.
-function editSheet(s) {
-  var photo = null, dlg = h("dialog", { cls: "sheet", "aria-label": t("edit") });
-  function field(k, v) { var i = h("input", { type: "text", autocomplete: "off", maxlength: 200 }); i.value = v || ""; return { el: h("label", null, t(k), i), get: function () { return i.value.trim(); } }; }
-  var a = field("fTitle", s.title), b = field("fWho", s.who), c = field("fAlb", s.alb), pic = h("span", null, art(coverId(s))), inp = h("input", { type: "file", accept: "image/*", hidden: "" });
-  inp.addEventListener("change", function () { shrink(inp.files[0]).then(function (p) { if (!p) return; photo = p; pic.replaceChildren(h("span", { cls: "art" }, h("img", { alt: "", src: URL.createObjectURL(p.blob) }))); }); });
-  dlg.append(h("h2", null, t("edit")), h("button", { cls: "pick", on: function () { inp.click(); } }, pic, h("span", null, t("photo"))), inp, a.el, b.el, c.el,
-    h("div", { cls: "two" }, h("button", { cls: "btn ghost", on: function () { dlg.close(); } }, t("cancel")), h("button", { cls: "btn", on: function () {
-      var d = { title: a.get() || s.title, who: b.get(), alb: c.get() }; if (d.alb !== s.alb) d.aa = ""; if (photo) { d.cover = photo.blob; d.color = photo.color; }
-      change(s, d); dlg.close(); refresh();
-    } }, t("save"))), h("button", { cls: "danger", on: function () { dlg.close(); removeLocal(s); } }, t(phone ? "hide" : "remove")));
-  dlg.addEventListener("close", function () { dlg.remove(); }); dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-  document.body.append(dlg); dlg.showModal();
+// ---- things that open over the screen: the phone's back button closes them first ----
+var overs = [], quiet = 0;
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+function over(close) { overs.push(close); history.pushState({ over: 1 }, ""); }
+function overDone(close) { var i = overs.indexOf(close); if (i >= 0) { overs.splice(i, 1); quiet++; history.back(); } }
+addEventListener("popstate", function () { if (quiet) { quiet--; return; } if (overs.length) overs.pop()(); });
+function sheet(name, fill) {
+  var dlg = h("dialog", { cls: "sheet", "aria-label": name }, h("h2", null, name)); fill(dlg);
+  function shut() { dlg.close(); }
+  dlg.addEventListener("close", function () { dlg.remove(); overDone(shut); }); dlg.addEventListener("cancel", function (e) { e.preventDefault(); shut(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) shut(); });
+  document.body.append(dlg); dlg.showModal(); over(shut);
+}
+// One song: everything about it. Several: the artist, album and photo they share; what is left empty stays as it was.
+function editSheet(list) {
+  var one = list.length === 1 && list[0], photo = null;
+  sheet(one ? t("edit") : t("edit") + ": " + count(list.length), function (dlg) {
+    function field(k, v) { var i = h("input", { type: "text", autocomplete: "off", maxlength: 200, enterkeyhint: "done", placeholder: one ? null : t("same") }); i.value = v || ""; i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); done(); } }); return { el: h("label", null, t(k), i), get: function () { return i.value.trim(); } }; }
+    var a = one && field("fTitle", one.title), b = field("fWho", one && one.who), c = field("fAlb", one && one.alb), pic = h("span", null, art(coverId(list[0]))), inp = h("input", { type: "file", accept: "image/*", hidden: "" });
+    inp.addEventListener("change", function () { shrink(inp.files[0]).then(function (p) { if (!p) { toast(t("noPic")); return; } photo = p; pic.replaceChildren(h("span", { cls: "art" }, h("img", { alt: "", src: URL.createObjectURL(p.blob) }))); }); });
+    function done() {
+      list.forEach(function (s) {
+        var d = {}; if (one) { d.title = a.get() || s.title; d.who = b.get(); d.alb = c.get(); } else { if (b.get()) d.who = b.get(); if (c.get()) d.alb = c.get(); }
+        if (d.alb != null && d.alb !== s.alb) d.aa = ""; if (photo) { d.cover = photo.blob; d.color = photo.color; }
+        change(s, d);
+      });
+      dlg.close(); unpick(); refresh(); toast(t("saved"));
+    }
+    dlg.append(h("button", { cls: "pick", on: function () { inp.click(); } }, pic, h("span", null, t("photo"))), inp); if (a) dlg.append(a.el); dlg.append(b.el, c.el,
+      h("div", { cls: "two" }, h("button", { cls: "btn ghost", on: function () { dlg.close(); } }, t("cancel")), h("button", { cls: "btn", on: done }, t("save"))));
+    if (one) dlg.append(h("div", { cls: "outs" }, h("button", { on: function () { dlg.close(); forget([one]); } }, icon("hide"), t(phone ? "hide" : "remove")), phoneDelete ? h("button", { cls: "no", on: function () { dlg.close(); erase([one]); } }, icon("bin"), t("deletePhone")) : null));
+  });
+}
+
+// ---- holding a song down selects it; more can be tapped after that ----
+var picked = null, held = false;
+function pickOn(s) { held = true; if (phone) tell({ do: "buzz" }); if (!read("held", false)) save("held", true); if (!picked) { picked = []; over(unpickNow); } if (picked.indexOf(s.id) < 0) picked.push(s.id); picks(); }
+function pickTap(s) { var i = picked.indexOf(s.id); if (i < 0) picked.push(s.id); else picked.splice(i, 1); if (picked.length) picks(); else unpick(); }
+function unpickNow() { picked = null; picks(); }
+function unpick() { if (!picked) return; unpickNow(); overDone(unpickNow); }
+function pickedSongs() { return (picked || []).map(function (id) { return byId[id]; }).filter(Boolean); }
+function marks() { document.querySelectorAll("main .own [data-song]").forEach(function (e) { var on = !!picked && picked.indexOf(e.dataset.song) >= 0; e.classList.toggle("sel", on); if (picked) e.setAttribute("aria-pressed", String(on)); else e.removeAttribute("aria-pressed"); }); }
+function picks() {
+  var bar = $("picks"); document.body.classList.toggle("picking", !!picked); bar.hidden = !picked; marks(); if (!picked) return;
+  function act(ic, name, fn, cls) { return h("button", { cls: cls, on: fn }, icon(ic), name); }
+  bar.replaceChildren(h("div", { cls: "ln" }, h("button", { cls: "ic", "aria-label": t("cancel"), on: unpick }, icon("close")), h("b", { role: "status" }, count(picked.length)), h("button", { cls: "all", on: function () { picked = []; document.querySelectorAll("main .own [data-song]").forEach(function (e) { if (picked.indexOf(e.dataset.song) < 0) picked.push(e.dataset.song); }); picks(); } }, t("all1"))),
+    h("div", { cls: "acts3" }, act("edit", t("editB"), function () { editSheet(pickedSongs()); }), act("hide", t(phone ? "hideB" : "removeB"), function () { var l = pickedSongs(); unpick(); forget(l); }), phoneDelete ? act("bin", t("delete"), function () { erase(pickedSongs()); }, "no") : null));
+}
+function holdable(el, s) {
+  var timer, x, y; function off() { clearTimeout(timer); }
+  el.addEventListener("pointerdown", function (e) { held = false; x = e.clientX; y = e.clientY; off(); timer = setTimeout(function () { pickOn(s); }, 450); });
+  el.addEventListener("pointermove", function (e) { if (Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 12) off(); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (k) { el.addEventListener(k, off); });
+  el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  return el;
 }
 
 // ---- views -----------------------------------------------------------------
 var view = $("view"), term = "", sort = read("sort", "byArtist"), libTab = "songs", shown = null;
 function songRow(s, list, from, num) {
-  return h("button", { cls: "song", "data-song": s.id, on: function () { if (cur() === s) toggle(); else start(list, list.indexOf(s), from); } },
+  var row = h("button", { cls: "song", "data-song": s.id, on: function () { if (held) { held = false; return; } if (picked) { if (s.local) pickTap(s); return; } if (cur() === s) toggle(); else start(list, list.indexOf(s), from); } },
     num ? h("span", { cls: "n" }, String(num)) : art(coverId(s)),
     h("span", { cls: "x" }, h("b", { cls: "cut" }, s.title), h("span", { cls: "sub cut" }, by(s))),
     h("span", { cls: "eq", "aria-hidden": "true" }, h("i"), h("i"), h("i")), s.duration_ms ? h("span", { cls: "d" }, clock(s.duration_ms / 1000)) : null);
+  return s.local ? holdable(row, s) : row;
 }
-function list(arr, from, num, all) { return h("div", null, arr.map(function (s, i) { var r = songRow(s, all || arr, from, num && i + 1); return s.local ? h("div", { cls: "own" }, r, h("button", { cls: "ic", "aria-label": t("more") + " " + s.title, on: function () { editSheet(s); } }, icon("more"))) : r; })); }
+function list(arr, from, num, all) { return h("div", null, arr.map(function (s, i) { var r = songRow(s, all || arr, from, num && i + 1); return s.local ? h("div", { cls: "own" }, r, h("button", { cls: "ic", "aria-label": t("more") + " " + s.title, on: function () { editSheet([s]); } }, icon("more"))) : r; })); }
 function card(id, name, sub, go, round) { return h("button", { cls: "card" + (round ? " c" : ""), on: go }, art(id, round && "round"), h("b", { cls: "cut" }, name), h("span", { cls: "sub cut" }, sub)); }
 function shelf(title, cards, verse) { return cards.length ? [h("h2", null, title), verse, h("div", { cls: "row" }, cards)] : []; }
 function brand() { return h("div", { cls: "top brand" }, h("img", { src: "/icon-512.png", alt: "" }), h("div", null, h("b", null, "Barak"), h("span", null, t("tag"))), themeBtn(), langBtn()); }
@@ -529,7 +599,7 @@ function library() {
   } else {
     mine = local.slice(); if (sort !== "newest") mine.sort(az(function (s) { return s.title; }));
     if (sort === "byArtist") mine.sort(az(function (s) { return s.artist && (find(artists, s.artist.id) || {}).name; }));
-    body = h("div", null, phone && access(), addBtn(), mine.length > 1 ? h("div", { cls: "chips sm" }, ["newest", "az", "byArtist"].map(function (k) { return h("button", { "aria-pressed": String(k === sort), on: function () { sort = k; save("sort", k); route(); } }, t(k)); })) : null);
+    body = h("div", null, phone && access(), addBtn(), mine.length > 1 ? h("div", { cls: "chips sm" }, ["newest", "az", "byArtist"].map(function (k) { return h("button", { "aria-pressed": String(k === sort), on: function () { sort = k; save("sort", k); route(); } }, t(k)); })) : null, mine.length && !read("held", false) ? h("p", { cls: "sub" }, t("hint")) : null);
     if (sort === "byArtist") { var groups = []; mine.forEach(function (s) { var id = s.artist ? s.artist.id : "", g = groups[groups.length - 1]; if (!g || g.id !== id) groups.push(g = { id: id, songs: [] }); g.songs.push(s); });
       groups.forEach(function (g) { var a = find(artists, g.id); body.append(a ? h("button", { cls: "grp", on: goTo("#/artist/" + a.id) }, art(a.id, "round"), h("b", { cls: "cut" }, a.name), h("span", { cls: "sub" }, count(g.songs.length))) : h("div", { cls: "grp" }, h("b", null, t("unknown"))), list(g.songs, t("phone"), 0, mine)); });
     } else body.append(list(mine, t("phone")));
@@ -631,6 +701,7 @@ function paint() {
   var s = cur(), n = want ? "pause" : "play";
   document.body.classList.toggle("playing", want && !busy);
   document.querySelectorAll("[data-song]").forEach(function (e) { e.classList.toggle("on", !!s && e.dataset.song === s.id); });
+  if (picked) marks();
   document.querySelectorAll("[data-pp]").forEach(function (e) { setIcon(e, n, t(n)); e.classList.toggle("busy", busy); });
   document.querySelectorAll("[data-shuffle]").forEach(function (e) { e.setAttribute("aria-pressed", String(shuffle)); });
   document.querySelectorAll("[data-repeat]").forEach(function (e) { e.setAttribute("aria-pressed", String(!!repeat)); e.classList.toggle("one", repeat === 2); });
