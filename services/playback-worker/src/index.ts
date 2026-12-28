@@ -52,10 +52,10 @@ const json = (status: number, body: unknown) => new Response(JSON.stringify(body
 
 // The listener app's files live in this repo. Each is pinned to a commit and checked against its
 // SHA-256 before it is served, so nothing but the reviewed file can ever reach a listener.
-const APP_COMMIT = "f820425551a1195769cf78003cf39e18cde09c10";
+const APP_COMMIT = "dfe0e52d4026bc0ebc388a8f7c04ffe50c778e08";
 const FILES: Record<string, [path: string, sha256: string, type: string]> = {
   "/": ["services/listener-web/index.html", "7ae63e6ae449c65453afb715b53857bdceddc8e73504589fe05fb958dd96432f", "text/html; charset=utf-8"],
-  "/app.js": ["services/listener-web/app.js", "827c8f522865574141d2c573df8abd1e1d5dbf72db4665c619dc07f38e03857e", "application/javascript; charset=utf-8"],
+  "/app.js": ["services/listener-web/app.js", "2b46c85e9c7fa667b0c6b80c2fbe576ff177c580b322675afa7ff79f2e2f7a15", "application/javascript; charset=utf-8"],
   "/icon-512.png": ["android/icon-512.png", "437c0856acdc6e0e4d26ce2695bac3844d8c5368585de40d4a98024b78d90a2d", "image/png"],
 };
 const SOURCES = ["https://cdn.jsdelivr.net/gh/Upshifts/gospel-world@", "https://raw.githubusercontent.com/Upshifts/gospel-world/"];
@@ -70,6 +70,7 @@ self.addEventListener("fetch",function(e){var u=new URL(e.request.url);if(e.requ
 e.respondWith(fetch(e.request).then(function(r){if(r.ok){var x=r.clone();e.waitUntil(caches.open(C).then(function(c){return c.put(u.pathname,x)}))}return r}).catch(function(){return caches.match(u.pathname)}))});`;
 // Signing certificates of the Android app. A match lets it open without a browser address bar.
 const ANDROID_CERTS = [
+  "55:C0:A3:2F:3A:56:A9:AF:86:CA:68:85:5C:27:13:17:38:31:88:BB:78:A3:8F:FC:E2:CE:76:EB:1B:F7:4A:6E",
   "A3:6B:45:C9:22:44:89:CB:15:32:71:B5:79:CD:7B:D7:BF:57:0C:21:4B:29:62:59:D1:D4:FB:86:D1:FB:96:75",
 ];
 const ASSETLINKS = [{ relation: ["delegate_permission/common.handle_all_urls"], target: { namespace: "android_app", package_name: "org.upshifts.gospelworld", sha256_cert_fingerprints: ANDROID_CERTS } }];
