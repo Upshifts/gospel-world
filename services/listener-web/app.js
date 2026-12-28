@@ -99,11 +99,11 @@ function measure(file) {
   return new Promise(function (ok, no) { var a = document.createElement("audio"), u = URL.createObjectURL(file); function end(f, v) { URL.revokeObjectURL(u); f(v); } a.preload = "metadata"; a.onloadedmetadata = function () { end(ok, isFinite(a.duration) ? Math.round(a.duration * 1000) : 0); }; a.onerror = function () { end(no); }; a.src = u; });
 }
 function addFiles(files) {
-  var full = false, bad = false, chain = Promise.resolve();
+  var full = false, bad = false, n = 0, now = Date.now(), chain = Promise.resolve();
   [].slice.call(files).forEach(function (file, i) {
     chain = chain.then(function () { return measure(file); }).then(function (ms) {
-      var rec = { id: "phone-" + Date.now() + "-" + i, title: nameOf(file), ms: ms, at: Date.now(), file: file };
-      keepLocal(rec); local.unshift(local.pop());
+      var rec = { id: "phone-" + Date.now() + "-" + i, title: nameOf(file), ms: ms, at: now - i, file: file };
+      keepLocal(rec); local.splice(n++, 0, local.pop());
       return store("readwrite", function (o) { return o.put(rec); }).catch(function () { full = true; });
     }, function () { bad = true; });
   });
