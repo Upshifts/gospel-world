@@ -1,0 +1,46 @@
+name: Android APK (listener app)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android-apk.yml"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install Bubblewrap
+        run: npm install -g @bubblewrap/cli
+      - name: Create a signing key for this build
+        run: |
+          keytool -genkeypair -keystore android.keystore -storetype PKCS12 -alias gospelworld \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "gw-$GITHUB_RUN_ID" -keypass "gw-$GITHUB_RUN_ID" \
+            -dname "CN=GOSPEL WORLD, OU=UPSHIFTS, O=UPSHIFTS, C=MZ"
+      - name: Build the APK
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: gw-${{ github.run_id }}
+          BUBBLEWRAP_KEY_PASSWORD: gw-${{ github.run_id }}
+        run: |
+          bubblewrap init --manifest=https://gospel-world-playback.nnorest08.workers.dev/manifest.json --skipPwaValidation --directory=. || true
+          cp twa-manifest.json twa-manifest.json.keep || true
+          cp twa-manifest.json.keep twa-manifest.json
+          bubblewrap build --skipPwaValidation --skipVersionUpgrade
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gospel-world-apk
+          path: android/app-release-signed.apk
+          if-no-files-found: error

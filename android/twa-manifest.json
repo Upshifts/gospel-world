@@ -1,0 +1,32 @@
+{
+  "packageId": "org.upshifts.gospelworld",
+  "host": "gospel-world-playback.nnorest08.workers.dev",
+  "name": "GOSPEL WORLD",
+  "launcherName": "Gospel World",
+  "display": "standalone",
+  "themeColor": "#0f1115",
+  "navigationColor": "#0f1115",
+  "navigationColorDark": "#0f1115",
+  "navigationDividerColor": "#262b36",
+  "navigationDividerColorDark": "#262b36",
+  "backgroundColor": "#0f1115",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://gospel-world-playback.nnorest08.workers.dev/icon-512.png",
+  "maskableIconUrl": "https://gospel-world-playback.nnorest08.workers.dev/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "orientation": "default",
+  "fallbackType": "customtabs",
+  "features": {},
+  "webManifestUrl": "https://gospel-world-playback.nnorest08.workers.dev/manifest.json",
+  "isChromeOSOnly": false,
+  "generatorApp": "bubblewrap-cli",
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "gospelworld"
+  },
+  "shortcuts": [],
+  "appVersion": "1.0.0"
+}
