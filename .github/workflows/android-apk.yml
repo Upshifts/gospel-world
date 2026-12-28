@@ -45,6 +45,11 @@ jobs:
           }
           EOF
           cat ~/.bubblewrap/config.json
+      - name: Diagnose the SDK setup
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/platforms" 2>&1 || true
+          bubblewrap doctor </dev/null 2>&1 | tail -40 || true
       - name: Build the APK
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: gw-${{ github.run_id }}
