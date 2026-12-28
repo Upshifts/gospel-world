@@ -28,6 +28,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -48,6 +49,8 @@ import java.util.concurrent.Executors
 class MainActivity : ComponentActivity() {
     private val origin = "https://${BuildConfig.HOST}"
     private lateinit var web: WebView
+    private lateinit var frame: FrameLayout
+    private var edges = JSONObject()
     private var page: JavaScriptReplyProxy? = null
     private var link: ListenableFuture<MediaController>? = null
     private var player: MediaController? = null
@@ -76,14 +79,20 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
         web = WebView(this)
         web.setBackgroundColor(getColor(R.color.ink))
-        val frame = FrameLayout(this)
+        frame = FrameLayout(this)
         frame.addView(web, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         setContentView(frame)
+        // The screens run edge to edge and leave the room themselves; only the keyboard pushes them up.
         ViewCompat.setOnApplyWindowInsetsListener(frame) { v, insets ->
-            val i = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
-            v.setPadding(i.left, i.top, i.right, i.bottom)
+            val i = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            val keys = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+            v.setPadding(i.left, 0, i.right, keys)
+            val scale = resources.displayMetrics.density
+            edges = JSONObject().put("type", "edges").put("top", (i.top / scale).toInt()).put("bottom", if (keys > 0) 0 else (i.bottom / scale).toInt())
+            send(edges)
             WindowInsetsCompat.CONSUMED
         }
+        wear(getPreferences(MODE_PRIVATE).getString("bg", "") ?: "", false)
         web.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -109,7 +118,7 @@ class MainActivity : ComponentActivity() {
         })
         if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
             WebViewCompat.addWebMessageListener(web, "PhoneMusic", setOf(origin)) { _, message, _, isMainFrame, reply ->
-                if (isMainFrame) { page = reply; message.data?.let { text -> runCatching { JSONObject(text) }.getOrNull()?.let(::receive) } }
+                if (isMainFrame) { if (page == null || page !== reply) { page = reply; if (edges.length() > 0) send(edges) }; message.data?.let { text -> runCatching { JSONObject(text) }.getOrNull()?.let(::receive) } }
             }
         }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -155,6 +164,13 @@ class MainActivity : ComponentActivity() {
         return WebResourceResponse(type, if (type == "image/png") null else "utf-8", assets.open("web/$name"))
     }
 
+    /** The theme's background behind everything, and clock and battery icons that can be read on it. */
+    private fun wear(bg: String, darkIcons: Boolean) {
+        val colour = if (Regex("^#[0-9a-f]{6}$").matches(bg)) Color.parseColor(bg) else getColor(R.color.ink)
+        frame.setBackgroundColor(colour); web.setBackgroundColor(colour)
+        WindowCompat.getInsetsController(window, frame).apply { isAppearanceLightStatusBars = darkIcons; isAppearanceLightNavigationBars = Color.luminance(colour) > 0.5f }
+    }
+
     private fun send(o: JSONObject) { page?.let { runCatching { it.postMessage(o.toString()) } } }
 
     private fun sendSongs() {
@@ -189,6 +205,11 @@ class MainActivity : ComponentActivity() {
         val what = o.optString("do")
         if (what == "scan") {
             when { Songs.allowed(this) -> sendSongs(); o.optBoolean("ask") -> askForMusic(); else -> send(JSONObject().put("type", "denied")) }
+            return
+        }
+        if (what == "bars") {
+            val bg = o.optString("bg")
+            wear(bg, o.optBoolean("dark")); getPreferences(MODE_PRIVATE).edit().putString("bg", bg).apply()
             return
         }
         val p = player ?: run { if (link?.isDone != true) waiting.addLast(o); return }
