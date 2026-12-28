@@ -17,7 +17,13 @@ def adb(cmd):
     return sh("adb", "shell", cmd)
 
 
+def alive():
+    if "device" not in sh("adb", "get-state").split():
+        print("STOPPED: the emulator itself went away", flush=True); sys.exit(2)
+
+
 def shot(name):
+    alive()
     with open(f"shots/{name}.png", "wb") as f:
         f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
 
@@ -93,6 +99,7 @@ sh("adb", "push", "songs/TEST HYMN FOUR - MIN. FILE NAME.mp3", "/sdcard/Download
 scan()
 sh("adb", "install", "-r", "test.apk", check=True)
 adb("logcat -c")
+live = subprocess.Popen(["adb", "logcat"], stdout=open("shots/live.txt", "w"))
 adb(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
 
 check("asks for the music by itself", bool(wait(r"^Allow$|Allow", 60))); shot("1-first-open")
@@ -126,7 +133,7 @@ check("a new download shows up by itself", bool(wait("(?i)later", 25))); shot("8
 adb(f"am force-stop {PKG}"); adb("svc wifi disable"); adb("svc data disable"); time.sleep(3)
 adb(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
 check("opens without internet", bool(wait("Demo Singer", 40))); shot("9-offline")
-adb(f"pm clear {PKG}"); adb(f"pm grant {PKG} android.permission.READ_MEDIA_AUDIO"); adb(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
+adb(f"pm clear {PKG}"); adb(f"pm grant {PKG} android.permission.READ_MEDIA_AUDIO"); adb(f"pm grant {PKG} android.permission.READ_EXTERNAL_STORAGE"); adb(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
 check("first start without internet", bool(wait("Demo Singer", 40))); shot("10-first-offline")
 log = adb("logcat -d -t 4000")
 open("shots/log.txt", "w").write(log)
