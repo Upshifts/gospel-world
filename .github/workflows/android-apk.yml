@@ -37,8 +37,14 @@ jobs:
           "$SDKM" "platform-tools" "build-tools;34.0.0" "platforms;android-34"
       - name: Point Bubblewrap at the preinstalled JDK and Android SDK
         run: |
+          # Bubblewrap wants an SDK folder that has a bin/ or tools/ directory. Build one that links the runner's packages.
+          SDK="$RUNNER_TEMP/android-sdk"
+          mkdir -p "$SDK/bin"
+          for d in build-tools platforms platform-tools cmdline-tools licenses; do
+            ln -sfn "$ANDROID_HOME/$d" "$SDK/$d"
+          done
           mkdir -p ~/.bubblewrap
-          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
           bubblewrap doctor </dev/null 2>&1 | tail -15 || true
       - name: Diagnose the SDK setup
