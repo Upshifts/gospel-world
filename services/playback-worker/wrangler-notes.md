@@ -6,3 +6,12 @@ Deployed as `gospel-world-playback` on the Cloudflare account. Plain settings: `
 
 Deploy by uploading `src/index.ts` as an ES module with the bindings above. The `workers.dev` address
 must be enabled for the script, or it returns error 1042.
+
+## Listener app
+
+The Worker serves `services/listener-web` (page and script) and the app icon. Each file is pinned to a
+commit and a SHA-256 in `src/index.ts`, and is refused if the hash differs. To release a change: commit
+the app files, update `APP_COMMIT` and the hashes, then redeploy the Worker.
+
+`/.well-known/assetlinks.json` lists the Android signing certificates. The APK workflow makes a new key
+per run, so a new APK shows a browser address bar until its fingerprint is added to `ANDROID_CERTS`.

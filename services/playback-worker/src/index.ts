@@ -1,5 +1,6 @@
 // Listener playback and transcoding links. Holds the Backblaze B2 key as Cloudflare
 // secrets (B2_KEY_ID, B2_APP_KEY). It never stores a key in code.
+//   GET  /, /app.js, /icon-512.png      listener app (services/listener-web), pinned by commit and hash
 //   GET  /health                         storage configuration status
 //   GET  /play?song_id=&country=         licence-checked, 5-minute playback link
 //   POST /job/links                      5-minute upload links for admins running transcodes
@@ -49,10 +50,67 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "content-type, authorization, apikey" };
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
+// The listener app's files live in this repo. Each is pinned to a commit and checked against its
+// SHA-256 before it is served, so nothing but the reviewed file can ever reach a listener.
+const APP_COMMIT = "e2e8c98e785a2163315b9422443f1c74a2fb292c";
+const FILES: Record<string, [path: string, sha256: string, type: string]> = {
+  "/": ["services/listener-web/index.html", "d7f72f4b71bba10651a2afd9f3242c79e7a0e04b14289ac3825453447b9ad4b3", "text/html; charset=utf-8"],
+  "/app.js": ["services/listener-web/app.js", "3d6f9b837e353b5ae9e87388fecdac038a1e2df770b9e717a3b59c9bcb7dcaca", "application/javascript; charset=utf-8"],
+  "/icon-512.png": ["android/icon-512.png", "437c0856acdc6e0e4d26ce2695bac3844d8c5368585de40d4a98024b78d90a2d", "image/png"],
+};
+const SOURCES = ["https://cdn.jsdelivr.net/gh/Upshifts/gospel-world@", "https://raw.githubusercontent.com/Upshifts/gospel-world/"];
+const kept = new Map<string, ArrayBuffer>();
+const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0f1115"/><circle cx="256" cy="256" r="150" fill="#8b7cf6"/><path d="M220 186v140a40 40 0 1 0 24 36V226l80-18v86a40 40 0 1 0 24 36V180z" fill="#fff"/></svg>`;
+const MANIFEST = { name: "GOSPEL WORLD", short_name: "Gospel World", start_url: "/", scope: "/", display: "standalone", background_color: "#0f1115", theme_color: "#0f1115", icons: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }, { src: "/icon.svg", sizes: "any", type: "image/svg+xml" }] };
+// Network first; the saved copy is only used when the phone is offline. Music is never stored.
+const SW = `var C="gw-shell-2",F=["/","/app.js","/icon.svg"];
+self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}))});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.map(function(x){return x===C?0:caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener("fetch",function(e){var u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||F.indexOf(u.pathname)<0)return;
+e.respondWith(fetch(e.request).then(function(r){if(r.ok){var x=r.clone();e.waitUntil(caches.open(C).then(function(c){return c.put(u.pathname,x)}))}return r}).catch(function(){return caches.match(u.pathname)}))});`;
+// Signing certificates of the Android app. A match lets it open without a browser address bar.
+const ANDROID_CERTS = [
+  "A3:6B:45:C9:22:44:89:CB:15:32:71:B5:79:CD:7B:D7:BF:57:0C:21:4B:29:62:59:D1:D4:FB:86:D1:FB:96:75",
+];
+const ASSETLINKS = [{ relation: ["delegate_permission/common.handle_all_urls"], target: { namespace: "android_app", package_name: "org.upshifts.gospelworld", sha256_cert_fingerprints: ANDROID_CERTS } }];
+
+async function appFile(request: Request, env: Env, name: string, waitUntil: (p: Promise<unknown>) => void): Promise<Response> {
+  const [path, sha, type] = FILES[name]!;
+  const headers: Record<string, string> = {
+    "Content-Type": type, "Cache-Control": "no-cache", ETag: '"' + sha + '"', "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": `default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ${env.SUPABASE_URL}; media-src https://${env.B2_ENDPOINT_HOST}; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+  };
+  if ((request.headers.get("if-none-match") ?? "").includes(sha)) return new Response(null, { status: 304, headers });
+  const ready = kept.get(sha);
+  if (ready) return new Response(ready, { headers });
+  const cache = await caches.open("listener-app"), cacheKey = "https://listener-app.internal/" + sha;
+  const hit = await cache.match(cacheKey);
+  if (hit) { const b = await hit.arrayBuffer(); kept.set(sha, b); return new Response(b, { headers }); }
+  for (const base of SOURCES) {
+    const r = await fetch(base + APP_COMMIT + "/" + path).catch(() => null);
+    if (!r?.ok) continue;
+    const b = await r.arrayBuffer();
+    if (hex(await crypto.subtle.digest("SHA-256", b)) !== sha) continue;
+    kept.set(sha, b);
+    waitUntil(cache.put(cacheKey, new Response(b, { headers: { "Cache-Control": "public, max-age=31536000" } })));
+    return new Response(b, { headers });
+  }
+  return new Response("The app is briefly unavailable. Please try again.", { status: 503, headers: { "Retry-After": "10" } });
+}
+const text = (type: string, body: string) => new Response(body, { headers: { "Content-Type": type, "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" } });
+
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+
+    if (request.method === "GET" || request.method === "HEAD") {
+      if (Object.hasOwn(FILES, url.pathname)) return appFile(request, env, url.pathname, (p) => ctx.waitUntil(p));
+      if (url.pathname === "/manifest.json") return text("application/manifest+json", JSON.stringify(MANIFEST));
+      if (url.pathname === "/sw.js") return text("application/javascript; charset=utf-8", SW);
+      if (url.pathname === "/icon.svg") return text("image/svg+xml", ICON);
+      if (url.pathname === "/.well-known/assetlinks.json") return text("application/json", JSON.stringify(ASSETLINKS));
+    }
 
     if (url.pathname === "/health") {
       const ready = Boolean(env.B2_KEY_ID && env.B2_APP_KEY && env.B2_ENDPOINT_HOST && env.B2_REGION);
