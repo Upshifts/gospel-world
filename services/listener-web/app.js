@@ -127,7 +127,7 @@ function pickTheme() {
     grid.append(h("button", { "aria-pressed": String(k === theme), on: function () {
       theme = k; save("theme", k); dress(); route(); paintFull(); paint();
       grid.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); this.setAttribute("aria-pressed", "true");
-    } }, h("span", { cls: "tp", "data-theme": k, style: "--t1:" + x.tones[1], "aria-hidden": "true" }, h("span", { cls: "glow" }), scene(k), h("i", { cls: "p1" }), h("i", { cls: "p2" }), h("i", { cls: "p3" }), h("i", { cls: "p5" }), h("i", { cls: "p4" })), h("b", null, x.name[pt]), h("span", { cls: "vs" }, v[5 + pt], h("cite", null, ref(v)))));
+    } }, h("span", { cls: "tp", "data-theme": k, style: "--t1:" + x.tones[1], "aria-hidden": "true" }, h("i", { cls: "p0" }), h("i", { cls: "p1" }), h("i", { cls: "p2" }), h("i", { cls: "p3" }), h("i", { cls: "p5" }), h("i", { cls: "p4" })), h("b", null, x.name[pt]), h("span", { cls: "vs" }, v[5 + pt], h("cite", null, ref(v)))));
   });
   dlg.append(h("h2", null, t("themes")), grid, h("div", { cls: "two" }, h("button", { cls: "btn", on: function () { dlg.close(); } }, t("done"))));
   dlg.addEventListener("close", function () { dlg.remove(); }); dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
