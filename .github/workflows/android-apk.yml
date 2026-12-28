@@ -56,8 +56,8 @@ jobs:
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: gw-${{ github.run_id }}
           BUBBLEWRAP_KEY_PASSWORD: gw-${{ github.run_id }}
-        # Bubblewrap asks whether to regenerate the project (no checksum file exists). Keep the committed manifest.
-        run: yes n | bubblewrap build --skipPwaValidation --skipVersionUpgrade
+        # Bubblewrap asks whether to generate the Android project (none is committed). Answer yes.
+        run: yes y | bubblewrap build --skipPwaValidation --skipVersionUpgrade
       - uses: actions/upload-artifact@v4
         with:
           name: gospel-world-apk
