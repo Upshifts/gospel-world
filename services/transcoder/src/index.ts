@@ -7,3 +7,10 @@ export {
   type ProcessResult,
   type VariantResult,
 } from "./pipeline.js";
+export {
+  runTranscodeJob,
+  type TranscodeJob,
+  type RecordResult,
+  type RunnerDeps,
+  type JobOutcome,
+} from "./runner.js";
