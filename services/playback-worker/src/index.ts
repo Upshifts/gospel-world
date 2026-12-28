@@ -79,7 +79,7 @@ async function appFile(request: Request, env: Env, name: string, waitUntil: (p: 
   const [path, sha, type] = FILES[name]!;
   const headers: Record<string, string> = {
     "Content-Type": type, "Cache-Control": "no-cache", ETag: '"' + sha + '"', "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
-    "Content-Security-Policy": `default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ${env.SUPABASE_URL}; media-src blob: https://${env.B2_ENDPOINT_HOST}; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+    "Content-Security-Policy": `default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ${env.SUPABASE_URL}; media-src blob: https://${env.B2_ENDPOINT_HOST}; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
   };
   if ((request.headers.get("if-none-match") ?? "").includes(sha)) return new Response(null, { status: 304, headers });
   const ready = kept.get(sha);

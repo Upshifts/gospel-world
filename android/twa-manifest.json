@@ -15,8 +15,8 @@
   "iconUrl": "https://raw.githubusercontent.com/Upshifts/gospel-world/main/android/icon-512.png",
   "maskableIconUrl": "https://raw.githubusercontent.com/Upshifts/gospel-world/main/android/icon-512.png",
   "splashScreenFadeOutDuration": 300,
-  "appVersionName": "1.1.0",
-  "appVersionCode": 2,
+  "appVersionName": "1.2.0",
+  "appVersionCode": 3,
   "orientation": "default",
   "fallbackType": "customtabs",
   "features": {},
@@ -28,5 +28,5 @@
     "alias": "gospelworld"
   },
   "shortcuts": [],
-  "appVersion": "1.1.0"
+  "appVersion": "1.2.0"
 }

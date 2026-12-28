@@ -9,13 +9,13 @@ var TEXT = {
     emptyT: "The first songs are on their way", emptyS: "Songs appear here as soon as they are published.", verse: "O sing unto the Lord a new song: sing unto the Lord, all the earth.", ref: "Psalm 96:1 (KJV)",
     failT: "Can't load the music", failS: "Check your internet connection, then try again.", retry: "Try again", loading: "Loading music…", libEmpty: "Songs you play show up here", libSub: "Kept on this phone only.",
     from: "Playing from", next: "Next up", play: "Play", pause: "Pause", nextB: "Next song", prev: "Previous song", shuffle: "Shuffle", repeat: "Repeat", close: "Close player", open: "Open player", back: "Back", seek: "Position in song",
-    noPlay: "This song can't be played right now.", noNet: "No connection. Check your internet and try again.", gone: "This page is no longer available.", song1: "song", songN: "songs", album: "Album", single: "Single", ep: "EP", artist: "Artist", phone: "On this phone", add: "Add songs from this phone", phoneSub: "Only you can hear these. They are never uploaded.", remove: "Remove", badFile: "That file isn't a song this phone can play.", noKeep: "Added for now. This phone has no room to keep it.", lang: "Mudar para português", other: "PT" },
+    noPlay: "This song can't be played right now.", noNet: "No connection. Check your internet and try again.", gone: "This page is no longer available.", song1: "song", songN: "songs", album: "Album", single: "Single", ep: "EP", artist: "Artist", phone: "On this phone", add: "Add songs from this phone", phoneSub: "Only you can hear these. They are never uploaded.", remove: "Remove from this phone", more: "Options for", edit: "Song details", fTitle: "Title", fWho: "Artist", fAlb: "Album", photo: "Choose a photo", save: "Save", cancel: "Cancel", unknown: "Unknown artist", newest: "Newest", az: "A–Z", byArtist: "By artist", seeAll: "See all", adding: "Adding songs", added: "Added", dup: "Already added", offline: "You're offline. Songs on this phone still play.", badFile: "That file isn't a song this phone can play.", noKeep: "Added for now. This phone has no room to keep it.", lang: "Mudar para português", other: "PT" },
   pt: { home: "Início", search: "Pesquisar", library: "Biblioteca", am: "Bom dia", pm: "Boa tarde", eve: "Boa noite", recent: "Tocadas recentemente", fresh: "Músicas novas", albums: "Álbuns", artists: "Artistas", songs: "Músicas", all: "Todas as músicas",
     find: "Músicas, artistas ou álbuns", start: "Encontre um louvor", startSub: "Pesquise por música, artista ou álbum.", none: "Nada encontrado para", noneSub: "Verifique a ortografia ou tente o nome do artista.",
     emptyT: "As primeiras músicas estão a chegar", emptyS: "As músicas aparecem aqui assim que forem publicadas.", verse: "Cantai ao Senhor um cântico novo, cantai ao Senhor, todos os moradores da terra.", ref: "Salmos 96:1 (Almeida)",
     failT: "Não foi possível carregar a música", failS: "Verifique a ligação à internet e tente novamente.", retry: "Tentar novamente", loading: "A carregar músicas…", libEmpty: "As músicas que ouvir aparecem aqui", libSub: "Guardadas apenas neste telefone.",
     from: "A tocar de", next: "A seguir", play: "Tocar", pause: "Pausar", nextB: "Próxima música", prev: "Música anterior", shuffle: "Aleatório", repeat: "Repetir", close: "Fechar leitor", open: "Abrir leitor", back: "Voltar", seek: "Posição na música",
-    noPlay: "Esta música não pode ser tocada agora.", noNet: "Sem ligação. Verifique a internet e tente novamente.", gone: "Esta página já não está disponível.", song1: "música", songN: "músicas", album: "Álbum", single: "Single", ep: "EP", artist: "Artista", phone: "Neste telefone", add: "Adicionar músicas deste telefone", phoneSub: "Só você as pode ouvir. Nunca são enviadas.", remove: "Remover", badFile: "Este ficheiro não é uma música que o telefone possa tocar.", noKeep: "Adicionada por agora. Não há espaço para a guardar.", lang: "Switch to English", other: "EN" }
+    noPlay: "Esta música não pode ser tocada agora.", noNet: "Sem ligação. Verifique a internet e tente novamente.", gone: "Esta página já não está disponível.", song1: "música", songN: "músicas", album: "Álbum", single: "Single", ep: "EP", artist: "Artista", phone: "Neste telefone", add: "Adicionar músicas deste telefone", phoneSub: "Só você as pode ouvir. Nunca são enviadas.", remove: "Remover deste telefone", more: "Opções para", edit: "Detalhes da música", fTitle: "Título", fWho: "Artista", fAlb: "Álbum", photo: "Escolher uma foto", save: "Guardar", cancel: "Cancelar", unknown: "Artista desconhecido", newest: "Recentes", az: "A–Z", byArtist: "Por artista", seeAll: "Ver todas", adding: "A adicionar músicas", added: "Adicionadas", dup: "Já adicionada", offline: "Está sem ligação. As músicas deste telefone continuam a tocar.", badFile: "Este ficheiro não é uma música que o telefone possa tocar.", noKeep: "Adicionada por agora. Não há espaço para a guardar.", lang: "Switch to English", other: "EN" }
 };
 function read(k, d) { try { var v = JSON.parse(localStorage.getItem("gw." + k)); return v == null ? d : v; } catch (e) { return d; } }
 function save(k, v) { try { localStorage.setItem("gw." + k, JSON.stringify(v)); } catch (e) {} }
@@ -34,7 +34,7 @@ var PATHS = {
   home: "M12 3 3 10.5V21h6.5v-6h5v6H21V10.5z", search: "M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.8 4.7 1.4-1.4-4.8-4.7A7.5 7.5 0 0 0 10.5 3m0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11", library: "M4 4h2v16H4zm5 0h2v16H9zm4.6.6 1.9-.6 5 15.4-1.9.6z",
   play: "M7 4.5v15l12.5-7.5z", pause: "M6.5 4.5h4v15h-4zm7 0h4v15h-4z", next: "M5 4.5v15l10.5-7.5zM16.5 4.5h2.5v15h-2.5z", prev: "M19 4.5v15L8.500 12zM5 4.500h2.500v15H5z",
   shuffle: "M16 4l4.500 3.500L16 11V8.500h-1.700l-6.600 8.500H3v-2h3.700l6.600-8.500H16zM3 6.500h4.700l2 2.600-1.300 1.600-2.700-2.200H3zm10.300 6.800 1.700 2.200H16V13l4.500 3.500L16 20v-2.500h-2.700L12 15z", repeat: "M7 6h10v-2.500l4.500 3.500-4.500 3.500V8H6v4H4V8a2 2 0 0 1 2-2zm10 12H7v2.500L2.500 17 7 13.500V16h11v-4h2v4a2 2 0 0 1-2 2z",
-  plus: "M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z", close: "M6.400 5 12 10.600 17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400-5.600-5.600L6.400 19 5 17.600l5.600-5.600L5 6.400z",
+  plus: "M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z", more: "M10.500 4h3v3h-3zm0 6.500h3v3h-3zm0 6.500h3v3h-3z", close: "M6.400 5 12 10.600 17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400-5.600-5.600L6.400 19 5 17.600l5.600-5.600L5 6.400z",
   down: "M5.400 8 12 14.600 18.600 8 20 9.400l-8 8-8-8z", back: "M15.500 4 17 5.400 10.400 12l6.600 6.600-1.500 1.400-8-8z"
 };
 var NS = "http://www.w3.org/2000/svg";
@@ -45,7 +45,12 @@ function setIcon(btn, n, label) { btn.replaceChildren(icon(n)); if (label) btn.s
 var PANES = [["#5b34d6", "#9d7bff", "#35d3e6", "#ffc45e"], ["#0c6f94", "#35d3e6", "#9d7bff", "#ff8a6b"], ["#8c2f7f", "#e46fb4", "#ffc45e", "#7a5cf0"], ["#176d5f", "#4fd3a5", "#ffe08a", "#2f86d8"], ["#a34420", "#ff9a5a", "#ffd977", "#8f4fd0"], ["#2b3fa8", "#6f8dff", "#7fe3f0", "#f08bc0"]];
 function seed(id) { var n = 2166136261, i; for (i = 0; i < id.length; i++) n = Math.imul(n ^ id.charCodeAt(i), 16777619); return n >>> 0; }
 function rng(n) { return function () { n = (n + 0x6d2b79f5) | 0; var x = Math.imul(n ^ (n >>> 15), 1 | n); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+var covers = {}; // item id -> { url, color }
 function art(id, cls) {
+  if (covers[id]) { var im = h("img", { src: covers[id].url, alt: "" }); im.addEventListener("error", function () { box.replaceWith(glass(id, cls)); }); var box = h("span", { cls: "art" + (cls ? " " + cls : ""), "aria-hidden": "true" }, im); return box; }
+  return glass(id, cls);
+}
+function glass(id, cls) {
   var n = seed(id || "gw"), r = rng(n), pal = PANES[n % PANES.length], cx = 25 + r() * 50, cy = 30 + r() * 45, rays = 9 + Math.floor(r() * 5), off = r() * 6.28, rings = [0, 15 + r() * 6, 36 + r() * 8, 130], out = "", i, j;
   function pt(rad, a) { return (cx + Math.cos(a) * rad).toFixed(1) + " " + (cy + Math.sin(a) * rad).toFixed(1); }
   for (j = 2; j > 0; j--) for (i = 0; i < rays; i++) {
@@ -57,7 +62,7 @@ function art(id, cls) {
   s.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#14121f"/><g stroke="#14121f" stroke-width="1.700">' + out + '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rings[1].toFixed(1) + '" fill="#fff4d6"/></g></svg>';
   return s;
 }
-function tint(id) { return "color-mix(in srgb," + PANES[seed(id) % PANES.length][0] + " 62%,#14121f)"; }
+function tint(id) { if (covers[id]) return "color-mix(in srgb," + covers[id].color + " 55%,#14121f)"; return "color-mix(in srgb," + PANES[seed(id) % PANES.length][0] + " 62%,#14121f)"; }
 
 // ---- catalogue -------------------------------------------------------------
 var songs = [], byId = {}, albums = [], artists = [], state = "loading";
@@ -65,21 +70,166 @@ function load() {
   state = "loading"; route();
   var q = "select=id,title,track_no,disc_no,duration_ms,published_at,artist:artists!songs_primary_artist_id_fkey(id,stage_name),album:albums(id,title,release_type,release_date)&status=eq.published&order=published_at.desc.nullslast&limit=1000";
   fetch(API + "/rest/v1/songs?" + q, { headers: { apikey: KEY } }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (rows) {
-    var al = {}, ar = {}; songs = rows; byId = {}; local.forEach(function (s) { byId[s.id] = s; }); albums = []; artists = [];
-    rows.forEach(function (s) {
-      byId[s.id] = s;
-      if (s.artist) { if (!ar[s.artist.id]) { ar[s.artist.id] = { id: s.artist.id, name: s.artist.stage_name, songs: [] }; artists.push(ar[s.artist.id]); } ar[s.artist.id].songs.push(s); }
-      if (s.album) { if (!al[s.album.id]) { al[s.album.id] = { id: s.album.id, name: s.album.title, type: s.album.release_type, date: s.album.release_date, by: s.artist && s.artist.stage_name, songs: [] }; albums.push(al[s.album.id]); } al[s.album.id].songs.push(s); }
-    });
-    albums.forEach(function (a) { a.songs.sort(function (x, y) { return (x.disc_no || 1) - (y.disc_no || 1) || (x.track_no || 0) - (y.track_no || 0); }); });
+    songs = rows; build();
     state = "ready"; route();
   }).catch(function () { state = "failed"; route(); });
 }
-function by(s) { return s.local ? t("phone") : s.artist ? s.artist.stage_name : ""; }
-function coverId(s) { return s.album ? s.album.id : s.id; }
+// Groups everything, published songs and the listener's own, by artist and album.
+function build() {
+  var al = {}, ar = {}, names = {}; byId = {}; albums = []; artists = [];
+  songs.concat(local).forEach(function (s) {
+    byId[s.id] = s; var c = blobs[s.id], k, who;
+    if (s.local) {
+      who = s.who && leadName(s.who); k = s.who && artistKey(s.who);
+      s.artist = k ? { id: names[k] || "p" + seed(k).toString(36), stage_name: s.who } : null;
+      s.album = s.alb ? { id: "a" + seed((s.aa ? artistKey(s.aa) : k) + "|" + fold(s.alb)).toString(36), title: s.alb, release_type: "album" } : null;
+      if (c && c.cover) { c.art = c.art || { url: URL.createObjectURL(c.cover), color: c.color }; covers[s.id] = c.art; [s.artist, s.album].forEach(function (x) { if (x && !covers[x.id]) covers[x.id] = c.art; }); }
+    } else if (s.artist) { who = s.artist.stage_name; k = artistKey(who); names[k] = names[k] || s.artist.id; }
+    if (s.artist) { if (!ar[s.artist.id]) { ar[s.artist.id] = { id: s.artist.id, name: who, songs: [] }; artists.push(ar[s.artist.id]); } ar[s.artist.id].songs.push(s); }
+    if (s.album) { if (!al[s.album.id]) { al[s.album.id] = { id: s.album.id, name: s.album.title, type: s.album.release_type, date: s.album.release_date, by: s.local ? s.aa || who : by(s), songs: [] }; albums.push(al[s.album.id]); } al[s.album.id].songs.push(s); }
+  });
+  // Spellings differ between files ("SINACH", "Sinach"), so each artist gets the one used most.
+  artists.forEach(function (a) { var n = {}; a.songs.forEach(function (s) { if (!s.local) n[a.name] = Infinity; else { var w = leadName(s.who); n[w] = (n[w] || 0) + 1; } }); Object.keys(n).forEach(function (w) { if (n[w] > n[a.name]) a.name = w; }); });
+  albums.forEach(function (a) { a.songs.sort(function (x, y) { return (x.disc_no || 1) - (y.disc_no || 1) || (x.track_no || 0) - (y.track_no || 0); }); });
+}
+function by(s) { return s.artist ? s.artist.stage_name : s.local ? t("unknown") : ""; }
+function coverId(s) { return covers[s.id] ? s.id : s.album ? s.album.id : s.id; }
 function clock(sec) { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2); }
 function count(n) { return n + " " + t(n === 1 ? "song1" : "songN"); }
 function typeName(a) { return TEXT[lang][a.type] || t("album"); }
+
+// ---- song details: read from inside the file, or worked out from its name ----
+function chars(b) { return String.fromCharCode.apply(null, b); }
+function decode(b, enc) { var s; try { s = new TextDecoder(enc).decode(b); } catch (e) { s = ""; } return s; }
+function slice(file, a, z) { return file.slice(a, z).arrayBuffer().then(function (x) { return new Uint8Array(x); }); }
+function n32(b, i) { return ((b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]) >>> 0; }
+function n7(b, i) { return (b[i] << 21) | (b[i + 1] << 14) | (b[i + 2] << 7) | b[i + 3]; }
+function id3Text(b, enc) {
+  if (enc === 1) return b[0] === 0xfe && b[1] === 0xff ? decode(b.subarray(2), "utf-16be") : decode(b[0] === 0xff && b[1] === 0xfe ? b.subarray(2) : b, "utf-16le");
+  if (enc === 2) return decode(b, "utf-16be");
+  if (enc === 3) return decode(b, "utf-8");
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(b); } catch (e) { return decode(b, "windows-1252"); } // many files mislabel UTF-8
+}
+function unsync(b) { var o = new Uint8Array(b.length), n = 0, i; for (i = 0; i < b.length; i++) { o[n++] = b[i]; if (b[i] === 0xff && b[i + 1] === 0) i++; } return o.subarray(0, n); }
+function readId3(file, head) {
+  var ver = head[3], whole = head[5] & 0x80;
+  return slice(file, 10, 10 + Math.min(n7(head, 6), 24e6)).then(function (b) {
+    var out = {}, i = 0, h2 = ver === 2, names = { TIT2: "title", TT2: "title", TPE1: "who", TP1: "who", TPE2: "aa", TP2: "aa", TALB: "alb", TAL: "alb", TRCK: "no", TRK: "no" };
+    if (whole && ver < 4) b = unsync(b);
+    if (head[5] & 0x40 && !h2) i = ver === 4 ? n7(b, 0) : n32(b, 0) + 4;
+    while (i + (h2 ? 6 : 10) < b.length && b[i]) {
+      var id = chars(b.subarray(i, i + (h2 ? 3 : 4))), size = h2 ? (b[i + 3] << 16) | (b[i + 4] << 8) | b[i + 5] : ver === 4 ? n7(b, i + 4) : n32(b, i + 4), fl = h2 ? 0 : b[i + 9];
+      i += h2 ? 6 : 10; if (!size || i + size > b.length) break;
+      var d = b.subarray(i, i + size); i += size;
+      if (ver === 4) { if (fl & 12) continue; if (fl & 1) d = d.subarray(4); if (fl & 2) d = unsync(d); } else if (fl & 0xc0) continue;
+      if (names[id]) { if (!out[names[id]]) out[names[id]] = id3Text(d.subarray(1), d[0]).split("\0").filter(Boolean).join(", "); }
+      else if (id === "APIC" || id === "PIC") {
+        var p = 1, enc = d[0], mime = "image/jpeg", kind;
+        if (h2) { if (chars(d.subarray(1, 4)) === "PNG") mime = "image/png"; p = 4; } else { while (d[p]) p++; mime = chars(d.subarray(1, p)) || mime; p++; }
+        kind = d[p++];
+        if (enc === 1 || enc === 2) { while (p + 1 < d.length && (d[p] || d[p + 1])) p += 2; p += 2; } else { while (p < d.length && d[p]) p++; p++; }
+        if (p < d.length && mime !== "-->" && (!out.pic || kind === 3)) out.pic = new Blob([d.slice(p)], { type: mime.indexOf("/") > 0 ? mime : "image/jpeg" });
+      }
+    }
+    return out;
+  });
+}
+function readMp4(file) {
+  function top(at) { return at + 16 > file.size ? Promise.resolve(null) : slice(file, at, at + 16).then(function (b) { var n = n32(b, 0), hd = 8; if (n === 1) { n = n32(b, 8) * 4294967296 + n32(b, 12); hd = 16; } if (n === 0) n = file.size - at; if (n < 8) return null; return chars(b.subarray(4, 8)) === "moov" ? slice(file, at + hd, at + Math.min(n, 48e6)) : top(at + n); }); }
+  function box(b, name) { for (var i = 0, n; i + 8 <= b.length; i += n) { n = n32(b, i); if (n < 8) return null; if (chars(b.subarray(i + 4, i + 8)) === name) return b.subarray(i + 8, i + n); } return null; }
+  return top(0).then(function (b) {
+    var out = {}, names = { "\xa9nam": "title", "\xa9ART": "who", aART: "aa", "\xa9alb": "alb" }, i, n;
+    b = b && box(b, "udta"); b = b && box(b, "meta"); b = b && box(b.subarray(4), "ilst"); if (!b) return out;
+    for (i = 0; i + 8 <= b.length; i += n) {
+      n = n32(b, i); if (n < 8) break;
+      var id = chars(b.subarray(i + 4, i + 8)), d = box(b.subarray(i + 8, i + n), "data"); if (!d) continue;
+      if (names[id]) out[names[id]] = decode(d.subarray(8), "utf-8"); else if (id === "trkn") out.no = String((d[10] << 8) | d[11]); else if (id === "covr") out.pic = new Blob([d.slice(8)], { type: d[3] === 14 ? "image/png" : "image/jpeg" });
+    }
+    return out;
+  });
+}
+function readFlac(file) {
+  var out = {}, names = { TITLE: "title", ARTIST: "who", ALBUMARTIST: "aa", ALBUM: "alb", TRACKNUMBER: "no" };
+  function le(b, i) { return b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24); }
+  function next(at) {
+    return slice(file, at, at + 4).then(function (h) {
+      if (h.length < 4) return out; var type = h[0] & 127, n = (h[1] << 16) | (h[2] << 8) | h[3], last = h[0] & 128;
+      return (type === 4 || type === 6 ? slice(file, at + 4, at + 4 + n) : Promise.resolve(null)).then(function (b) {
+        if (b && type === 4) { for (var i = 4 + le(b, 0), c = le(b, i), k; c-- > 0 && i < b.length;) { i += 4; k = le(b, i); var s = decode(b.subarray(i + 4, i + 4 + k), "utf-8"), e = s.indexOf("="), nm = names[s.slice(0, e).toUpperCase()]; i += k; if (nm && !out[nm]) out[nm] = s.slice(e + 1); } }
+        if (b && type === 6) { var m = n32(b, 4), q = 8 + m, dl = n32(b, q); q += 4 + dl + 16; if (!out.pic || n32(b, 0) === 3) out.pic = new Blob([b.slice(q + 4, q + 4 + n32(b, q))], { type: chars(b.subarray(8, 8 + m)) }); }
+        return last ? out : next(at + 4 + n);
+      });
+    });
+  }
+  return next(4);
+}
+function readTags(file) {
+  return slice(file, 0, 12).then(function (h) {
+    if (chars(h.subarray(0, 3)) === "ID3") return readId3(file, h);
+    if (chars(h.subarray(4, 8)) === "ftyp") return readMp4(file);
+    if (chars(h.subarray(0, 4)) === "fLaC") return readFlac(file);
+    return {};
+  }).then(function (o) {
+    if (o.title || file.size < 128) return o;
+    return slice(file, file.size - 128, file.size).then(function (b) { // the old 1990s tag at the end of a file
+      if (chars(b.subarray(0, 3)) !== "TAG") return o;
+      function f(a, z) { return decode(b.subarray(a, z), "windows-1252").split("\0")[0].trim(); }
+      o.title = f(3, 33); o.who = o.who || f(33, 63); o.alb = o.alb || f(63, 93); return o;
+    });
+  }).catch(function () { return {}; });
+}
+var TITLES = "(?:min|minister|mins|pastor|pst|ps|apostle|apst|prophet|prophetess|evang|evangelist|bishop|rev|reverend|dr|sis|sister|bro|brother|mama|papa|dunsin|umfundisi|mfundisi|pr)";
+// Takes out download-site names and labels such as "(Official Video)".
+function tidy(s) {
+  s = String(s || "").replace(/[\0-\x1f]+/g, " ").replace(/(?:https?:\/\/)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|info|tv|fm|ng|co\.za|co\.zw|co\.ke|co\.mz)(?:\.[a-z]{2})?\b/gi, " ")
+    .replace(/[([{][^)\]}]*\b(?:official|video|audio|lyrics?|visuali[sz]er|download|mp3|m4a|hd|4k|\d+\s?kbps)\b[^)\]}]*[)\]}]/gi, " ").replace(/\b(?:official\s+(?:music\s+)?(?:video|audio)|lyrics?\s+video|mp3\s+download|free\s+download|\d+\s?kbps)\b/gi, " ")
+    .replace(/[([{]\s*[)\]}]/g, " ").replace(/\s+/g, " ").replace(/^[\s\-–—|｜_:,.]+|[\s\-–—|｜_:,]+$/g, "");
+  if (s.length > 6 && !/[a-zà-ÿ]/.test(s)) s = s.toLowerCase().replace(/(^|[\s(\-"'.])([a-zà-ÿ])/g, function (m, a, c, i) { return a === "'" && i ? m : a + c.toUpperCase(); }).replace(/ (A|An|The|Of|In|On|To|And|For|De|Da|Do|E|Ft|Feat)(?= )/g, function (m) { return m.toLowerCase(); });
+  return s;
+}
+function unknownName(s) { return !s || /^(?:<?unknown>?(?: artist| album)?|various artists?|artist|album|track ?\d*|audio ?track ?\d*|untitled)$/i.test(s); }
+function leadName(s) { return s.split(/\s*(?:,|;|\/|\(?\b(?:ft|feat|featuring|with)\b\.?)\s*/i)[0].trim() || s; }
+function artistKey(s) { var k = fold(leadName(s)).replace(new RegExp("^(?:" + TITLES + "\\b\\.?\\s*)+(?=\\S)"), "").replace(/[^\p{L}\p{N}]+/gu, ""); return k || fold(s); }
+function guess(name) {
+  var s = name.replace(/\.[a-z0-9]{2,4}$/i, "").replace(/^[0-9a-f]{8}-(?=\S)/, "").replace(/_+/g, " ").replace(/^\s*\d{1,3}\s*[.)-]\s+/, "").replace(/\s*\(\d{1,2}\)\s*$/, "").trim();
+  var parts = s.split(/\s+[-–—]\s+|\s*[|｜]\s*/).map(tidy).filter(function (x) { return x && !/^(?:new sound|live|worship|gospel music|latest)$/i.test(x); }), bar = /[|｜]/.test(s), at = -1, m, known = {};
+  local.forEach(function (x) { if (x.who) known[artistKey(x.who)] = leadName(x.who); }); songs.forEach(function (x) { if (x.artist) known[artistKey(x.artist.stage_name)] = x.artist.stage_name; });
+  if (!parts.length) return { title: tidy(s) || s || "?" };
+  if (parts.length > 1) {
+    parts.forEach(function (p, i) { if (at < 0 && (known[artistKey(p)] || new RegExp("^" + TITLES + "\\b\\.?\\s", "i").test(p))) at = i; });
+    if (at < 0) at = bar ? parts.length - 1 : 0;
+    var who = parts.splice(at, 1)[0]; return { title: parts[0], who: who };
+  }
+  s = parts[0];
+  if ((m = s.match(/^(.{2,}?)\s+by\s+(\S.*)$/i)) && (known[artistKey(m[2])] || new RegExp("^" + TITLES + "\\b", "i").test(m[2]))) return { title: m[1], who: m[2] };
+  if ((m = s.match(new RegExp("^(.{3,}?)\\s+(" + TITLES + "(?:\\.|\\b)\\s*\\S+.*)$", "i"))) && /\./.test(m[2].slice(0, 7)) || m && /^(?:minister|pastor|apostle|prophet|prophetess|evangelist|bishop)\s/i.test(m[2])) return { title: tidy(m[1].replace(/\s+new sound$/i, "")), who: m[2] };
+  var hit = Object.keys(known).filter(function (k) { return k.length > 4; }).map(function (k) { return known[k]; }).filter(function (n) { var a = fold(s), b = fold(n); return a.length > b.length + 2 && (a.slice(-b.length - 1) === " " + b || a.slice(0, b.length + 1) === b + " "); })[0];
+  if (hit) return { title: tidy(fold(s).slice(-hit.length) === fold(hit) ? s.slice(0, -hit.length) : s.slice(hit.length)), who: hit };
+  return { title: s };
+}
+// A small square copy of the photo, so a big library stays light, plus its average colour for the player.
+function shrink(pic) {
+  if (!pic) return Promise.resolve(null);
+  return createImageBitmap(pic).then(function (b) {
+    var side = Math.min(b.width, b.height), n = Math.min(side, 640), c = document.createElement("canvas"), x = c.getContext("2d"); c.width = c.height = n;
+    x.drawImage(b, (b.width - side) / 2, (b.height - side) / 2, side, side, 0, 0, n, n);
+    return new Promise(function (ok) { c.toBlob(ok, "image/jpeg", 0.85); }).then(function (blob) {
+      var d = document.createElement("canvas"), y = d.getContext("2d"), q; d.width = d.height = 1; y.imageSmoothingQuality = "high"; y.drawImage(c, 0, 0, 1, 1); q = y.getImageData(0, 0, 1, 1).data;
+      return blob && { blob: blob, color: "rgb(" + q[0] + "," + q[1] + "," + q[2] + ")" };
+    });
+  }).catch(function () { return null; });
+}
+function details(file, name) {
+  return readTags(file).then(function (g) {
+    var f = guess(name || file.name || "?"), o = { title: tidy(g.title), who: tidy(g.who), alb: tidy(g.alb), aa: tidy(g.aa), no: parseInt(g.no, 10) || 0 };
+    if (unknownName(o.who)) o.who = unknownName(o.aa) ? "" : o.aa;
+    if (unknownName(o.title)) o.title = "";
+    if (!o.title) { o.title = f.title; o.who = o.who || f.who || ""; }
+    else if (!o.who) { var t2 = guess(o.title); o.who = t2.who || f.who || ""; if (t2.who) o.title = t2.title; }
+    if (unknownName(o.alb)) o.alb = ""; if (unknownName(o.aa)) o.aa = "";
+    return shrink(g.pic).then(function (p) { o.cover = p && p.blob; o.color = p && p.color; return o; });
+  }).catch(function () { return { title: tidy((name || file.name || "?").replace(/\.[a-z0-9]{2,4}$/i, "")) || "?", who: "", alb: "", aa: "", no: 0 }; });
+}
 
 // ---- the listener's own files: kept in this browser only, never uploaded ----
 var local = [], blobs = {};
@@ -91,46 +241,79 @@ function store(mode, fn) {
     o.onsuccess = function () { var x = o.result.transaction("songs", mode), q = fn(x.objectStore("songs")); x.oncomplete = function () { o.result.close(); ok(q.result); }; x.onerror = x.onabort = function () { o.result.close(); no(x.error); }; };
   });
 }
-function keepLocal(f) { var s = { id: f.id, title: f.title, duration_ms: f.ms, local: true }; blobs[s.id] = { file: f.file }; byId[s.id] = s; local.push(s); return s; }
+function fill(s, f) { s.title = f.title; s.who = f.who || ""; s.alb = f.alb || ""; s.aa = f.aa || ""; s.track_no = f.no || 0; blobs[s.id].cover = f.cover; blobs[s.id].color = f.color; blobs[s.id].art = null; delete covers[s.id]; }
+function keepLocal(f) { var s = { id: f.id, duration_ms: f.ms, at: f.at, local: true }; blobs[s.id] = { file: f.file, rec: f }; fill(s, f); local.push(s); return s; }
 function localUrl(id) { var b = blobs[id]; return b && (b.url = b.url || URL.createObjectURL(b.file)); }
-function loadLocal() { return store("readonly", function (o) { return o.getAll(); }).then(function (a) { a.sort(function (x, y) { return y.at - x.at; }).forEach(keepLocal); if (a.length) route(); }).catch(function () {}); }
-function nameOf(f) { return f.name.replace(/\.[a-z0-9]{2,4}$/i, "").replace(/^[0-9a-f]{8}-/i, "").replace(/_+/g, " ").replace(/\s+/g, " ").trim() || "?"; }
+function loadLocal() {
+  return store("readonly", function (o) { return o.getAll(); }).then(function (a) {
+    a.sort(function (x, y) { return y.at - x.at; }).forEach(keepLocal); if (!a.length) return; build(); route();
+    // Songs added before the app could read details get theirs now.
+    var old = a.filter(function (f) { return f.v !== 2; }), chain = Promise.resolve();
+    old.forEach(function (f) { chain = chain.then(function () { return details(f.file, f.file.name || f.title); }).then(function (d) { return change(byId[f.id], d); }); });
+    if (old.length) return chain.then(function () { refresh(); });
+  }).catch(function () {});
+}
+function change(s, d) { if (!s) return; var f = Object.assign(blobs[s.id].rec, d, { v: 2 }); fill(s, f); return store("readwrite", function (o) { return o.put(f); }).catch(function () { toast(t("noKeep")); }); }
+function refresh() { covers = {}; build(); route(); paintFull(); paint(); }
 function measure(file) {
   return new Promise(function (ok, no) { var a = document.createElement("audio"), u = URL.createObjectURL(file); function end(f, v) { URL.revokeObjectURL(u); f(v); } a.preload = "metadata"; a.onloadedmetadata = function () { end(ok, isFinite(a.duration) ? Math.round(a.duration * 1000) : 0); }; a.onerror = function () { end(no); }; a.src = u; });
 }
 function addFiles(files) {
-  var full = false, bad = false, n = 0, now = Date.now(), chain = Promise.resolve();
+  var full = false, bad = 0, dup = 0, n = 0, now = Date.now(), chain = Promise.resolve(), total = files.length;
   [].slice.call(files).forEach(function (file, i) {
-    chain = chain.then(function () { return measure(file); }).then(function (ms) {
-      var rec = { id: "phone-" + Date.now() + "-" + i, title: nameOf(file), ms: ms, at: now - i, file: file };
-      keepLocal(rec); local.splice(n++, 0, local.pop());
-      return store("readwrite", function (o) { return o.put(rec); }).catch(function () { full = true; });
-    }, function () { bad = true; });
+    chain = chain.then(function () {
+      if (total > 1) toast(t("adding") + ": " + (i + 1) + " / " + total);
+      if (local.some(function (s) { var f = blobs[s.id].file; return f.size === file.size && (f.name || "") === file.name; })) { dup++; return; }
+      return measure(file).then(function (ms) {
+        return details(file).then(function (d) {
+          var rec = Object.assign({ id: "phone-" + now + "-" + i, ms: ms, at: now - i, file: file, v: 2 }, d);
+          keepLocal(rec); local.splice(n++, 0, local.pop());
+          return store("readwrite", function (o) { return o.put(rec); }).catch(function () { full = true; });
+        });
+      }, function () { bad++; });
+    });
   });
-  chain.then(function () { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); route(); if (bad) toast(t("badFile")); else if (full) toast(t("noKeep")); });
+  chain.then(function () {
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+    refresh();
+    toast(bad && !n ? t("badFile") : full ? t("noKeep") : n ? t("added") + ": " + count(n) : t("dup"));
+  });
 }
 function removeLocal(s) {
   store("readwrite", function (o) { return o.delete(s.id); }).catch(function () {});
   if (cur() === s) { ticket++; stop(); au.removeAttribute("src"); au.load(); queue = []; base = []; pos = -1; } else { var c = cur(); queue = queue.filter(function (x) { return x !== s; }); base = base.filter(function (x) { return x !== s; }); pos = queue.indexOf(c); }
   if (blobs[s.id] && blobs[s.id].url) URL.revokeObjectURL(blobs[s.id].url);
-  delete blobs[s.id]; delete byId[s.id]; local = local.filter(function (x) { return x !== s; }); paintFull(); route();
+  delete blobs[s.id]; local = local.filter(function (x) { return x !== s; }); refresh();
 }
 function addBtn() {
   var inp = h("input", { type: "file", accept: "audio/*,.mp3,.m4a", multiple: "", hidden: "" });
   inp.addEventListener("change", function () { if (inp.files.length) addFiles(inp.files); });
   return h("div", { cls: "add" }, h("button", { cls: "song", on: function () { inp.click(); } }, h("span", { cls: "plus" }, icon("plus")), h("span", { cls: "x" }, h("b", null, t("add")), h("span", { cls: "sub" }, t("phoneSub")))), inp);
 }
-function localList() { return h("div", null, local.map(function (s) { return h("div", { cls: "own" }, songRow(s, local, t("phone")), h("button", { cls: "ic", "aria-label": t("remove") + ": " + s.title, on: function () { removeLocal(s); } }, icon("close"))); })); }
+// Details are filled in automatically; this is for the odd one that comes out wrong.
+function editSheet(s) {
+  var photo = null, dlg = h("dialog", { cls: "sheet", "aria-label": t("edit") });
+  function field(k, v) { var i = h("input", { type: "text", autocomplete: "off", maxlength: 200 }); i.value = v || ""; return { el: h("label", null, t(k), i), get: function () { return i.value.trim(); } }; }
+  var a = field("fTitle", s.title), b = field("fWho", s.who), c = field("fAlb", s.alb), pic = h("span", null, art(coverId(s))), inp = h("input", { type: "file", accept: "image/*", hidden: "" });
+  inp.addEventListener("change", function () { shrink(inp.files[0]).then(function (p) { if (!p) return; photo = p; pic.replaceChildren(h("span", { cls: "art" }, h("img", { alt: "", src: URL.createObjectURL(p.blob) }))); }); });
+  dlg.append(h("h2", null, t("edit")), h("button", { cls: "pick", on: function () { inp.click(); } }, pic, h("span", null, t("photo"))), inp, a.el, b.el, c.el,
+    h("div", { cls: "two" }, h("button", { cls: "btn ghost", on: function () { dlg.close(); } }, t("cancel")), h("button", { cls: "btn", on: function () {
+      var d = { title: a.get() || s.title, who: b.get(), alb: c.get() }; if (d.alb !== s.alb) d.aa = ""; if (photo) { d.cover = photo.blob; d.color = photo.color; }
+      change(s, d); dlg.close(); refresh();
+    } }, t("save"))), h("button", { cls: "danger", on: function () { dlg.close(); removeLocal(s); } }, t("remove")));
+  dlg.addEventListener("close", function () { dlg.remove(); }); dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  document.body.append(dlg); dlg.showModal();
+}
 
 // ---- views -----------------------------------------------------------------
-var view = $("view"), term = "", libTab = "songs", shown = null;
+var view = $("view"), term = "", sort = read("sort", "byArtist"), libTab = "songs", shown = null;
 function songRow(s, list, from, num) {
   return h("button", { cls: "song", "data-song": s.id, on: function () { if (cur() === s) toggle(); else start(list, list.indexOf(s), from); } },
     num ? h("span", { cls: "n" }, String(num)) : art(coverId(s)),
     h("span", { cls: "x" }, h("b", { cls: "cut" }, s.title), h("span", { cls: "sub cut" }, by(s))),
     h("span", { cls: "eq", "aria-hidden": "true" }, h("i"), h("i"), h("i")), s.duration_ms ? h("span", { cls: "d" }, clock(s.duration_ms / 1000)) : null);
 }
-function list(arr, from, num) { return h("div", null, arr.map(function (s, i) { return songRow(s, arr, from, num && i + 1); })); }
+function list(arr, from, num, all) { return h("div", null, arr.map(function (s, i) { var r = songRow(s, all || arr, from, num && i + 1); return s.local ? h("div", { cls: "own" }, r, h("button", { cls: "ic", "aria-label": t("more") + " " + s.title, on: function () { editSheet(s); } }, icon("more"))) : r; })); }
 function card(id, name, sub, go, round) { return h("button", { cls: "card" + (round ? " c" : ""), on: go }, art(id, round && "round"), h("b", { cls: "cut" }, name), h("span", { cls: "sub cut" }, sub)); }
 function shelf(title, cards) { return cards.length ? [h("h2", null, title), h("div", { cls: "row" }, cards)] : []; }
 function goTo(p) { return function () { location.hash = p; }; }
@@ -146,11 +329,16 @@ function blocked() {
 }
 function home() {
   var hr = new Date().getHours(), top = [h("div", { cls: "glow" }), h("div", { cls: "top" }, h("h1", null, t(hr < 12 ? "am" : hr < 18 ? "pm" : "eve")), langBtn())], b = blocked();
-  if (local.length) top.push(h("h2", { style: "margin-top:6px" }, t("phone")), localList(), addBtn());
-  if (b) return top.concat(local.length && state === "ready" ? [] : b, local.length ? [] : addBtn());
+  if (b && !local.length) return top.concat(b, state === "loading" ? [] : addBtn());
+  if (state === "failed") top.push(h("p", { cls: "sub" }, t("offline")));
   var rec = recents().slice(0, 6), fresh = songs.slice(0, 12);
   if (rec.length) top.push(h("div", { cls: "quick" }, rec.map(function (s) { return h("button", { on: function () { start(rec, rec.indexOf(s), t("recent")); } }, art(coverId(s)), h("span", null, s.title)); })));
-  return top.concat(shelf(t("fresh"), fresh.map(function (s) { return card(coverId(s), s.title, by(s), function () { start(fresh, fresh.indexOf(s), t("fresh")); }); })), shelf(t("albums"), albumCards(albums.slice(0, 20))), shelf(t("artists"), artistCards(artists.slice(0, 20))), h("h2", null, t("all")), list(songs.slice(0, 50), t("all")));
+  if (fresh.length) top = top.concat(shelf(t("fresh"), fresh.map(function (s) { return card(coverId(s), s.title, by(s), function () { start(fresh, fresh.indexOf(s), t("fresh")); }); })));
+  top = top.concat(shelf(t("artists"), artistCards(artists.slice(0, 20))), shelf(t("albums"), albumCards(albums.slice(0, 20))));
+  if (local.length) top.push(h("div", { cls: "hd" }, h("h2", null, t("phone")), local.length > 6 ? h("button", { cls: "sub", on: function () { libTab = "songs"; location.hash = "#/library"; } }, t("seeAll")) : null), list(local.slice(0, 6), t("phone"), 0, local));
+  top.push(addBtn());
+  if (songs.length) top.push(h("h2", null, t("all")), list(songs.slice(0, 50), t("all")));
+  return top;
 }
 function fold(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
 function results() {
@@ -167,11 +355,18 @@ function search() {
   return [h("div", { cls: "field" }, h("label", null, icon("search"), inp)), out];
 }
 function library() {
-  var body = libTab === "songs" ? null : blocked(), rec;
-  if (!body) {
-    if (libTab === "albums") body = h("div", { cls: "row", style: "flex-wrap:wrap" }, albumCards(albums));
-    else if (libTab === "artists") body = h("div", { cls: "row", style: "flex-wrap:wrap" }, artistCards(artists));
-    else { rec = recents().filter(function (s) { return !s.local; }); body = h("div", null, addBtn(), localList(), rec.length ? h("div", null, h("p", { cls: "sub" }, t("recent")), list(rec, t("recent"))) : local.length ? null : note(t("libEmpty"), t("libSub"))); }
+  var body, rec, mine, az = function (k) { return function (x, y) { return (k(x) || "\uffff").localeCompare(k(y) || "\uffff", lang, { sensitivity: "base", numeric: true }); }; };
+  if (libTab !== "songs") {
+    body = libTab === "albums" ? albums : artists;
+    body = body.length ? h("div", { cls: "row", style: "flex-wrap:wrap" }, (libTab === "albums" ? albumCards : artistCards)(body.slice().sort(az(function (x) { return x.name; })))) : blocked() || h("div");
+  } else {
+    mine = local.slice(); if (sort !== "newest") mine.sort(az(function (s) { return s.title; }));
+    if (sort === "byArtist") mine.sort(az(function (s) { return s.artist && (find(artists, s.artist.id) || {}).name; }));
+    body = h("div", null, addBtn(), mine.length > 1 ? h("div", { cls: "chips sm" }, ["newest", "az", "byArtist"].map(function (k) { return h("button", { "aria-pressed": String(k === sort), on: function () { sort = k; save("sort", k); route(); } }, t(k)); })) : null);
+    if (sort === "byArtist") { var groups = []; mine.forEach(function (s) { var id = s.artist ? s.artist.id : "", g = groups[groups.length - 1]; if (!g || g.id !== id) groups.push(g = { id: id, songs: [] }); g.songs.push(s); });
+      groups.forEach(function (g) { var a = find(artists, g.id); body.append(a ? h("button", { cls: "grp", on: goTo("#/artist/" + a.id) }, art(a.id, "round"), h("b", { cls: "cut" }, a.name), h("span", { cls: "sub" }, count(g.songs.length))) : h("div", { cls: "grp" }, h("b", null, t("unknown"))), list(g.songs, t("phone"), 0, mine)); });
+    } else body.append(list(mine, t("phone")));
+    rec = recents().filter(function (s) { return !s.local; }); if (rec.length) body.append(h("h2", null, t("recent")), list(rec, t("recent"))); else if (!mine.length) body.append(note(t("libEmpty"), t("libSub")));
   }
   return [h("div", { cls: "top" }, h("h1", null, t("library")), langBtn()), h("div", { cls: "chips" }, ["songs", "albums", "artists"].map(function (k) { return h("button", { "aria-pressed": String(k === libTab), on: function () { libTab = k; route(); } }, t(k)); })), body];
 }
@@ -252,7 +447,7 @@ au.addEventListener("error", function () { if (!au.getAttribute("src")) return; 
 ["timeupdate", "loadedmetadata", "durationchange"].forEach(function (e) { au.addEventListener(e, tick); });
 function meta(s) {
   if (!("mediaSession" in navigator)) return;
-  navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: by(s), album: s.album ? s.album.title : "", artwork: [{ src: "/icon.svg", sizes: "512x512", type: "image/svg+xml" }] });
+  navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: by(s), album: s.album ? s.album.title : "", artwork: covers[coverId(s)] ? [{ src: covers[coverId(s)].url, sizes: "512x512", type: "image/jpeg" }] : [{ src: "/icon.svg", sizes: "512x512", type: "image/svg+xml" }] });
   var acts = { play: function () { if (!want) toggle(); }, pause: function () { if (want) toggle(); }, nexttrack: function () { step(1); }, previoustrack: function () { step(-1); }, seekto: function (e) { seek(e.seekTime); } };
   Object.keys(acts).forEach(function (k) { try { navigator.mediaSession.setActionHandler(k, acts[k]); } catch (e) {} });
 }
