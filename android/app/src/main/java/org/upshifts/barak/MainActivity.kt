@@ -1,0 +1,261 @@
+package org.upshifts.barak
+
+import android.annotation.SuppressLint
+import android.content.ComponentName
+import android.content.Intent
+import android.database.ContentObserver
+import android.graphics.Color
+import android.net.Uri
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.provider.MediaStore
+import android.provider.Settings
+import android.view.ViewGroup
+import android.webkit.ServiceWorkerClient
+import android.webkit.ServiceWorkerController
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.session.MediaController
+import androidx.media3.session.SessionToken
+import androidx.webkit.JavaScriptReplyProxy
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
+import com.google.common.util.concurrent.ListenableFuture
+import org.json.JSONArray
+import org.json.JSONObject
+import java.util.concurrent.Executors
+
+/** Shows the app's screens and lets them, and only them, use the phone's music and player. */
+class MainActivity : ComponentActivity() {
+    private val origin = "https://${BuildConfig.HOST}"
+    private lateinit var web: WebView
+    private var page: JavaScriptReplyProxy? = null
+    private var link: ListenableFuture<MediaController>? = null
+    private var player: MediaController? = null
+    private val waiting = ArrayDeque<JSONObject>()
+    private val main = Handler(Looper.getMainLooper())
+    private val worker = Executors.newSingleThreadExecutor()
+    @Volatile private var scan = 0
+    @Volatile private var offline = false
+    private var picking: ValueCallback<Array<Uri>>? = null
+
+    private val askMusic = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) sendSongs() else send(JSONObject().put("type", "denied"))
+    }
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        picking?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(it.resultCode, it.data)); picking = null
+    }
+    private val rescan = Runnable { if (Songs.allowed(this)) sendSongs() }
+    // New downloads and deleted files show up by themselves.
+    private val watcher = object : ContentObserver(main) {
+        override fun onChange(self: Boolean) { main.removeCallbacks(rescan); main.postDelayed(rescan, 1500) }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(saved: Bundle?) {
+        super.onCreate(saved)
+        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
+        web = WebView(this)
+        web.setBackgroundColor(getColor(R.color.ink))
+        val frame = FrameLayout(this)
+        frame.addView(web, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        setContentView(frame)
+        ViewCompat.setOnApplyWindowInsetsListener(frame) { v, insets ->
+            val i = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
+            v.setPadding(i.left, i.top, i.right, i.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+        web.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            mediaPlaybackRequiresUserGesture = false
+            allowFileAccess = false
+            allowContentAccess = false
+        }
+        web.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(v: WebView, r: WebResourceRequest) = local(r)
+            override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean = r.url.scheme != "https" || r.url.host != BuildConfig.HOST
+            override fun onReceivedError(v: WebView, r: WebResourceRequest, e: WebResourceError) {
+                if (r.isForMainFrame && !offline) { offline = true; v.post { v.loadUrl("$origin/") } }
+            }
+        }
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onShowFileChooser(v: WebView, done: ValueCallback<Array<Uri>>, p: FileChooserParams): Boolean {
+                picking?.onReceiveValue(null); picking = done
+                return runCatching { pickPhoto.launch(p.createIntent()) }.onFailure { picking = null }.isSuccess
+            }
+        }
+        ServiceWorkerController.getInstance().setServiceWorkerClient(object : ServiceWorkerClient() {
+            override fun shouldInterceptRequest(r: WebResourceRequest) = local(r)
+        })
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+            WebViewCompat.addWebMessageListener(web, "PhoneMusic", setOf(origin)) { _, message, _, isMainFrame, reply ->
+                if (isMainFrame) { page = reply; message.data?.let { text -> runCatching { JSONObject(text) }.getOrNull()?.let(::receive) } }
+            }
+        }
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() { if (web.canGoBack()) web.goBack() else moveTaskToBack(true) }
+        })
+        contentResolver.registerContentObserver(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, true, watcher)
+        link = MediaController.Builder(this, SessionToken(this, ComponentName(this, PlayerService::class.java))).buildAsync().also { f ->
+            f.addListener({
+                player = runCatching { f.get() }.getOrNull()?.also { it.addListener(events) }
+                while (waiting.isNotEmpty()) receive(waiting.removeFirst())
+            }, mainExecutor)
+        }
+        web.loadUrl("$origin/")
+    }
+
+    override fun onDestroy() {
+        contentResolver.unregisterContentObserver(watcher)
+        main.removeCallbacksAndMessages(null)
+        scan++
+        worker.shutdown()
+        link?.let { MediaController.releaseFuture(it) }
+        page = null
+        web.destroy()
+        super.onDestroy()
+    }
+
+    /** Song photos, and the built-in copy of the screens when there is no internet on the first start. */
+    private fun local(r: WebResourceRequest): WebResourceResponse? {
+        if (r.url.host != BuildConfig.HOST) return null
+        val path = r.url.path ?: return null
+        if (path.startsWith("/__art/")) {
+            val file = Songs.artFile(this, path.removePrefix("/__art/"))
+            return if (file != null && file.exists()) WebResourceResponse("image/jpeg", null, file.inputStream())
+            else WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), "".byteInputStream())
+        }
+        if (!offline) return null
+        val (name, type) = when (path) {
+            "/" -> "index.html" to "text/html"
+            "/app.js" -> "app.js" to "application/javascript"
+            "/icon-512.png" -> "icon-512.png" to "image/png"
+            else -> return null
+        }
+        return WebResourceResponse(type, if (type == "image/png") null else "utf-8", assets.open("web/$name"))
+    }
+
+    private fun send(o: JSONObject) { page?.let { runCatching { it.postMessage(o.toString()) } } }
+
+    private fun sendSongs() {
+        val mine = ++scan
+        val app = applicationContext
+        worker.execute {
+            val songs = runCatching { Songs.list(app) }.getOrElse { JSONArray() }
+            main.post { if (mine == scan) send(JSONObject().put("type", "songs").put("songs", songs)) }
+            Songs.readArt(app, songs, { mine != scan }) { art -> main.post { send(JSONObject().put("type", "art").put("art", art)) } }
+        }
+    }
+
+    private fun askForMusic() {
+        val asked = getPreferences(MODE_PRIVATE)
+        // After two refusals Android no longer shows its question, so the only way left is the app's settings page.
+        if (asked.getBoolean("asked", false) && !shouldShowRequestPermissionRationale(Songs.permission)) {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+            send(JSONObject().put("type", "denied"))
+        } else {
+            asked.edit().putBoolean("asked", true).apply()
+            askMusic.launch(Songs.permission)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (page != null && Songs.allowed(this)) { main.removeCallbacks(rescan); main.post(rescan) }
+        state()
+    }
+
+    private fun receive(o: JSONObject) {
+        val what = o.optString("do")
+        if (what == "scan") {
+            when { Songs.allowed(this) -> sendSongs(); o.optBoolean("ask") -> askForMusic(); else -> send(JSONObject().put("type", "denied")) }
+            return
+        }
+        val p = player ?: run { if (link?.isDone != true) waiting.addLast(o); return }
+        when (what) {
+            "queue" -> {
+                p.repeatMode = repeat(o.optInt("repeat"))
+                p.setMediaItems(items(o), o.getInt("index"), o.optLong("time"))
+                p.prepare(); p.play()
+            }
+            "around" -> { // a new order for the queue, without interrupting the song that is playing
+                val all = items(o); val at = o.getInt("index")
+                if (at !in all.indices || p.currentMediaItem?.mediaId != all[at].mediaId) return
+                val now = p.currentMediaItemIndex
+                if (now + 1 < p.mediaItemCount) p.removeMediaItems(now + 1, p.mediaItemCount)
+                if (now > 0) p.removeMediaItems(0, now)
+                p.addMediaItems(all.subList(at + 1, all.size))
+                p.addMediaItems(0, all.subList(0, at))
+            }
+            "jump" -> {
+                val at = o.getInt("index")
+                if (at >= p.mediaItemCount) { send(JSONObject().put("type", "empty")); return }
+                p.seekTo(at, o.optLong("time")); p.prepare(); p.play()
+            }
+            "play" -> if (p.mediaItemCount == 0) send(JSONObject().put("type", "empty")) else { p.prepare(); p.play() }
+            "pause" -> p.pause()
+            "seek" -> p.seekTo(o.optLong("time"))
+            "repeat" -> p.repeatMode = repeat(o.optInt("repeat"))
+            "stop" -> { p.stop(); p.clearMediaItems() }
+            "state" -> if (p.mediaItemCount > 0) state(everything = true)
+        }
+    }
+
+    private fun repeat(n: Int) = when (n) { 1 -> Player.REPEAT_MODE_ALL; 2 -> Player.REPEAT_MODE_ONE; else -> Player.REPEAT_MODE_OFF }
+
+    private fun items(o: JSONObject): List<MediaItem> {
+        val a = o.getJSONArray("items")
+        val icon = Uri.parse("android.resource://$packageName/${R.drawable.icon_layer}")
+        return (0 until a.length()).map { i ->
+            val s = a.getJSONObject(i); val id = s.getString("id")
+            val art = Songs.artFile(this, id)?.takeIf { it.exists() }?.let(Uri::fromFile) ?: icon
+            MediaItem.Builder().setMediaId(id).setMediaMetadata(
+                MediaMetadata.Builder().setTitle(s.optString("title")).setArtist(s.optString("who"))
+                    .setAlbumTitle(s.optString("alb").ifEmpty { null }).setArtworkUri(art).build()
+            ).build()
+        }
+    }
+
+    private val events = object : Player.Listener {
+        override fun onEvents(p: Player, e: Player.Events) {
+            if (e.containsAny(Player.EVENT_PLAY_WHEN_READY_CHANGED, Player.EVENT_PLAYBACK_STATE_CHANGED, Player.EVENT_MEDIA_ITEM_TRANSITION,
+                    Player.EVENT_POSITION_DISCONTINUITY, Player.EVENT_TIMELINE_CHANGED, Player.EVENT_IS_PLAYING_CHANGED)) state()
+        }
+        override fun onPlayerError(error: PlaybackException) =
+            state(error = if (error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED) "net" else "song")
+    }
+
+    private fun state(everything: Boolean = false, error: String? = null) {
+        val p = player ?: return
+        val id = p.currentMediaItem?.mediaId ?: return
+        val o = JSONObject().put("type", "state").put("index", p.currentMediaItemIndex).put("id", id)
+            .put("playing", p.playWhenReady && error == null).put("busy", p.playWhenReady && p.playbackState == Player.STATE_BUFFERING)
+            .put("time", p.currentPosition).put("len", p.duration.takeIf { it != C.TIME_UNSET } ?: 0L)
+        if (error != null) o.put("error", error)
+        if (everything) {
+            o.put("ids", JSONArray((0 until p.mediaItemCount).map { p.getMediaItemAt(it).mediaId }))
+            o.put("repeat", when (p.repeatMode) { Player.REPEAT_MODE_ALL -> 1; Player.REPEAT_MODE_ONE -> 2; else -> 0 })
+        }
+        send(o)
+    }
+}

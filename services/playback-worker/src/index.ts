@@ -52,18 +52,18 @@ const json = (status: number, body: unknown) => new Response(JSON.stringify(body
 
 // The listener app's files live in this repo. Each is pinned to a commit and checked against its
 // SHA-256 before it is served, so nothing but the reviewed file can ever reach a listener.
-const APP_COMMIT = "cbd25965578b03c6b311b70c31f5b4a02b026157";
+const APP_COMMIT = "b8bbe3f8ba337ec59cdd614ade89cdb97c20f35c";
 const FILES: Record<string, [path: string, sha256: string, type: string]> = {
-  "/": ["services/listener-web/index.html", "036aec3daead2882360c2e4d231cae45752f5cb01259652c42ecdc67317b7ea2", "text/html; charset=utf-8"],
-  "/app.js": ["services/listener-web/app.js", "85bfbb71de2c42fd24219a495c443aa5c9bae0395659893475c1977fd509b509", "application/javascript; charset=utf-8"],
-  "/icon-512.png": ["android/icon-512.png", "437c0856acdc6e0e4d26ce2695bac3844d8c5368585de40d4a98024b78d90a2d", "image/png"],
+  "/": ["services/listener-web/index.html", "5c762c7adc530d6211e9329bf800c79f985b3fc2fe13e3d3bc20f42e7e47e08c", "text/html; charset=utf-8"],
+  "/app.js": ["services/listener-web/app.js", "c32e494c6dc7b6ba742f92aa7b1c306746c1071df11a22862295b4d655f59751", "application/javascript; charset=utf-8"],
+  "/icon-512.png": ["services/listener-web/icon-512.png", "7ff922130eb8d5f5bb95b8c459f08f7e6daafb8ea001001bd2f6eecc78dfa536", "image/png"],
+  "/icon-full.png": ["services/listener-web/icon-full.png", "77ed85eb1cd9789290d4d2f9ad9e4aac005d19e0a32c66bcdf788951bd3c7ae8", "image/png"],
 };
 const SOURCES = ["https://cdn.jsdelivr.net/gh/Upshifts/gospel-world@", "https://raw.githubusercontent.com/Upshifts/gospel-world/"];
 const kept = new Map<string, ArrayBuffer>();
-const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0f1115"/><circle cx="256" cy="256" r="150" fill="#8b7cf6"/><path d="M220 186v140a40 40 0 1 0 24 36V226l80-18v86a40 40 0 1 0 24 36V180z" fill="#fff"/></svg>`;
-const MANIFEST = { name: "GOSPEL WORLD", short_name: "Gospel World", start_url: "/", scope: "/", display: "standalone", background_color: "#0f1115", theme_color: "#0f1115", icons: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }, { src: "/icon.svg", sizes: "any", type: "image/svg+xml" }] };
+const MANIFEST = { id: "/", name: "Barak: Praise & Worship", short_name: "Barak", start_url: "/", scope: "/", display: "standalone", background_color: "#06041a", theme_color: "#06041a", icons: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }, { src: "/icon-full.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] };
 // Network first; the saved copy is only used when the phone is offline. Music is never stored.
-const SW = `var C="gw-shell-2",F=["/","/app.js","/icon.svg"];
+const SW = `var C="barak-shell-1",F=["/","/app.js","/icon-512.png"];
 self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.map(function(x){return x===C?0:caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener("fetch",function(e){var u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||F.indexOf(u.pathname)<0)return;
@@ -109,7 +109,6 @@ export default {
       if (Object.hasOwn(FILES, url.pathname)) return appFile(request, env, url.pathname, (p) => ctx.waitUntil(p));
       if (url.pathname === "/manifest.json") return text("application/manifest+json", JSON.stringify(MANIFEST));
       if (url.pathname === "/sw.js") return text("application/javascript; charset=utf-8", SW);
-      if (url.pathname === "/icon.svg") return text("image/svg+xml", ICON);
       if (url.pathname === "/.well-known/assetlinks.json") return text("application/json", JSON.stringify(ASSETLINKS));
     }
 

@@ -13,6 +13,6 @@ The Worker serves `services/listener-web` (page and script) and the app icon. Ea
 commit and a SHA-256 in `src/index.ts`, and is refused if the hash differs. To release a change: commit
 the app files, update `APP_COMMIT` and the hashes, then redeploy the Worker.
 
-`/.well-known/assetlinks.json` lists the Android signing certificates. The APK workflow signs
-with a throwaway key; released APKs are then re-signed with the permanent key (the first fingerprint in
+`/.well-known/assetlinks.json` lists the Android signing certificates. They matter only to
+versions 1.x, which opened the site in the browser. Version 2 is a native app. Released APKs are signed with the permanent key (the first fingerprint in
 `ANDROID_CERTS`), which is never stored in this repo.
