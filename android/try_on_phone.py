@@ -42,7 +42,7 @@ def clear_messages():
 
 def spot(xml, words):
     for node in re.findall(r"<node [^>]*>", xml):
-        label = " ".join(re.findall(r'(?:text|content-desc)="([^"]*)"', node))
+        label = " ".join(re.findall(r'(?:text|content-desc)="([^"]*)"', node)).strip()
         if re.search(words, label):
             x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node).groups())
             if x2 > x1 and y2 > y1:
