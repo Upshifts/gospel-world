@@ -63,10 +63,10 @@ const json = (status: number, body: unknown) => new Response(JSON.stringify(body
 
 // The listener app's files live in this repo. Each is pinned to a commit and checked against its
 // SHA-256 before it is served, so nothing but the reviewed file can ever reach a listener.
-const APP_COMMIT = "3e75e75d2d58a6bb6f50fd843155b61ba6965650";
+const APP_COMMIT = "436f469f7fd669f9ba097c5abc8e85f71b5b7834";
 const FILES: Record<string, [path: string, sha256: string, type: string]> = {
   "/": ["services/listener-web/index.html", "7b9046a8e2fbf8bf4fe5c4de8f5b094e05ce773932622bf00bc8a39cdfe0ea4d", "text/html; charset=utf-8"],
-  "/app.js": ["services/listener-web/app.js", "7956f74f56f6596ca037798243dea79ecf0224627a638301b04eac1fc056e4e2", "application/javascript; charset=utf-8"],
+  "/app.js": ["services/listener-web/app.js", "3eb383e9eb17696f52eb360ca35a0b1aa48a44d8c40505a636330ff9b1393052", "application/javascript; charset=utf-8"],
   "/studio": ["services/studio-web/studio.html", "ac426a3492ef3f3762f220a33f1014d783c2ac4fe12ba483f6e9ad4e0c52b220", "text/html; charset=utf-8"],
   "/studio.js": ["services/studio-web/studio.js", "34143ef1672f638de0ad4bb2fe7f183a51f728d8f4f77b936f1950a10b49b606", "application/javascript; charset=utf-8"],
   "/icon-512.png": ["services/listener-web/icon-512.png", "7ff922130eb8d5f5bb95b8c459f08f7e6daafb8ea001001bd2f6eecc78dfa536", "image/png"],
