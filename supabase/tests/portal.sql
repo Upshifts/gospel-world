@@ -24,7 +24,7 @@ begin
   inv := public.admin_create_invite(repeat('b', 64), 'artist', 'New@Test.invalid', 'Tendai M', 'ZW');
   perform public.admin_create_invite(repeat('c', 64), 'artist', 'new@test.invalid', 'Tendai M', 'ZW');
   begin perform public.admin_create_invite(repeat('d', 64), 'password', '', '', null, null, adm); fails := fails || 'P06 admin password link; '; exception when others then passes := passes + 1; end;
-  begin perform public.admin_create_invite(repeat('e', 64), 'artist', 'a19@test.invalid', 'Dup', 'ZW'); fails := fails || 'P07 invite for existing account; '; exception when others then passes := passes + 1; end;
+  begin perform public.admin_create_invite(repeat('e', 64), 'artist', 'adm9@test.invalid', 'Dup', 'ZW'); fails := fails || 'P07 invite for a staff account; '; exception when others then passes := passes + 1; end;
   reset role;
   select count(*) into cnt from public.portal_invites where expires_at > now(); if cnt = 1 then passes := passes + 1; else fails := fails || 'P08 old link still works; '; end if;
   perform set_config('request.jwt.claims', '{"role":"service_role"}', true);
