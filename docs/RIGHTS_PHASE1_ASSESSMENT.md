@@ -82,6 +82,7 @@ Recordings and compositions are checked separately and limited to MZ, ZW, ZA, NG
 **How people join:** they ask at `/studio`; a rights admin approves and sends a one-time private link. No email service is needed.
 **Security:** invitation codes are stored only as hashes and expire in 7 days; uploads go to private storage and the real file type is checked on the server; an artist sees only their own songs and a label only the artists it manages; nobody can approve their own song without the admin role; a new artist's name stays hidden until their first song is approved; a report never blocks a song until an admin decides.
 **Tests:** portal and review rules 43, licence engine 42, rights and access 48, audio 11, all passing on a clean database; the whole journey from request to approval and withdrawal walked through in a browser against that database.
+The same journey was then run on the live service with a marked test artist, whose test song was withdrawn.
 **Not in this phase:** plays, statements and payments (Phase 6), offline downloads (Phase 5), the formal claims procedure (Phase 8), cover pictures.
 **Legal dependencies:** a lawyer should review the declaration text (version 2026-12) and write the agreement that labels and royalty artists must sign.
 **Accepted when:** no song is published without a signed declaration, the papers its answers require, and four checks confirmed by a named admin.
