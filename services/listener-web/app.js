@@ -563,6 +563,7 @@ function blocked() {
   if (state === "failed") return note(t("failT"), t("failS"), h("div", null, h("button", { cls: "btn", on: load }, t("retry")), line("2 Tim", "2:9")));
   if (!songs.length) return note(t("emptyT"), t("emptyS"), h("blockquote", null, t("verse"), h("cite", null, t("ref"))));
 }
+function own(a) { return a.songs.some(function (s) { return s.local; }); } // artists with songs on this phone come first
 // One shelf for each country the artists come from, biggest first.
 function countries() {
   var m = {}, out = []; if (!songs.length) return out;
@@ -578,11 +579,11 @@ function home() {
   if (state === "failed" && !phone) top.push(h("p", { cls: "sub" }, t("offline")), line("2 Tim", "2:9"));
   var rec = recents().slice(0, 6), heard = {}, fresh = songs.filter(function (s) { var k = s.artist ? s.artist.id : s.id; return heard[k] ? 0 : heard[k] = 1; }).slice(0, 12); // one from each artist, newest first
   if (rec.length) top.push(h("div", { cls: "quick" }, rec.map(function (s) { return h("button", { on: function () { start(rec, rec.indexOf(s), t("recent")); } }, art(coverId(s)), h("span", null, s.title)); })));
+  if (local.length) top.push(h("div", { cls: "hd" }, h("h2", null, t("phone")), local.length > 6 ? h("button", { cls: "sub", on: function () { libTab = "songs"; location.hash = "#/library"; } }, t("seeAll")) : null), line("Ps", "100:1"), list(local.slice(0, 6), t("phone"), 0, local));
   top = top.concat(shelf(t("fathers"), albumCards(albums.filter(function (a) { return a.type === "compilation"; })), line("Ps", "145:4")));
   if (fresh.length) top = top.concat(shelf(t("fresh"), fresh.map(function (s) { return card(coverId(s), s.title, by(s), function () { start(fresh, fresh.indexOf(s), t("fresh")); }); }), line("Ps", "33:3")));
   countries().forEach(function (c) { top = top.concat(shelf(c.name, c.songs.slice(0, 12).map(function (s) { return card(coverId(s), s.title, by(s), function () { start(c.songs, c.songs.indexOf(s), c.name); }); }))); });
-  top = top.concat(shelf(t("artists"), artistCards(artists.slice(0, 20)), line("Ps", "68:25")), shelf(t("albums"), albumCards(albums.filter(function (a) { return a.type !== "compilation"; }).slice(0, 20)), line("Ps", "150:4")));
-  if (local.length) top.push(h("div", { cls: "hd" }, h("h2", null, t("phone")), local.length > 6 ? h("button", { cls: "sub", on: function () { libTab = "songs"; location.hash = "#/library"; } }, t("seeAll")) : null), line("Ps", "100:1"), list(local.slice(0, 6), t("phone"), 0, local));
+  top = top.concat(shelf(t("artists"), artistCards(artists.filter(own).concat(artists.filter(function (a) { return !own(a); })).slice(0, 20)), line("Ps", "68:25")), shelf(t("albums"), albumCards(albums.filter(function (a) { return a.type !== "compilation"; }).slice(0, 20)), line("Ps", "150:4")));
   top.push(addBtn() || "");
   if (songs.length) top.push(h("h2", null, t("all")), list(songs.slice(0, 300), t("all")));
   return top;
