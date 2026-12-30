@@ -2,7 +2,8 @@
 // secrets (B2_KEY_ID, B2_APP_KEY). It never stores a key in code.
 //   GET  /, /app.js, /icon-512.png      listener app (services/listener-web), pinned by commit and hash
 //   GET  /health                         storage configuration status
-//   GET  /play?song_id=&country=         licence-checked, 5-minute playback link
+//   GET  /catalogue                      songs cleared for the listener's country
+//   GET  /play?song_id=                  licence-checked, 5-minute playback link
 //   POST /job/links                      5-minute upload links for admins running transcodes
 
 const enc = new TextEncoder();
@@ -45,6 +46,15 @@ async function presign(env: Env, method: "GET" | "PUT", key: string, seconds: nu
   k = await hmac(k, region); k = await hmac(k, "s3"); k = await hmac(k, "aws4_request");
   return "https://" + host + path + "?" + query + "&X-Amz-Signature=" + hex(await hmac(k, toSign));
 }
+
+// Where the listener is, as measured by Cloudflare. Nothing the app sends can change it.
+// Tor and unknown addresses have no country, so only worldwide music plays there.
+const countryOf = (request: Request): string => {
+  const c = (request as Request & { cf?: { country?: string } }).cf?.country ?? "";
+  return /^[A-Z]{2}$/.test(c) && c !== "XX" && c !== "T1" ? c : "";
+};
+const PUBLISHABLE = "sb_publishable_w31EyRObAzu-qrtzmCEPdQ_wsYQTOwB"; // safe in clients
+const CATALOGUE = "select=id,title,track_no,disc_no,duration_ms,published_at,artist:artists!songs_primary_artist_id_fkey(id,stage_name,country_code),album:albums(id,title,release_type,release_date)&order=published_at.desc.nullslast,id&limit=1000";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "content-type, authorization, apikey" };
@@ -117,9 +127,16 @@ export default {
       return json(200, { ok: true, storage_configured: ready });
     }
 
+    if (url.pathname === "/catalogue" && request.method === "GET") {
+      const country = countryOf(request);
+      const r = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/catalogue?" + "p_country=" + (country || "ZZ") + "&" + CATALOGUE, { headers: { apikey: PUBLISHABLE } });
+      if (!r.ok) return json(502, { error: "catalogue unavailable" });
+      return new Response(r.body, { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "private, max-age=60", "X-Listener-Country": country || "unknown" } });
+    }
+
     if (url.pathname === "/play" && request.method === "GET") {
       const songId = url.searchParams.get("song_id") ?? "";
-      const country = url.searchParams.get("country") ?? "";
+      const country = countryOf(request);
       if (!UUID.test(songId)) return json(400, { error: "song_id must be a UUID" });
       const qs = new URLSearchParams({ song_id: songId });
       if (country) qs.set("country", country);

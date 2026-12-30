@@ -16,6 +16,7 @@ declare
   s1 uuid; s2 uuid; s_draft uuid;
   lic1 uuid; lic2 uuid; lic_art uuid; lic_bad uuid;
   cnt int; val text;
+  ag1 uuid; ag2 uuid; hold uuid; rec uuid; comp uuid; sp uuid; k int;
   passes int := 0;
   fails text := '';
 begin
@@ -78,6 +79,33 @@ begin
      set status = 'verified', verified_by = c_admin, verified_at = now()
    where id = lic2;
 
+  -- Audio is cleared through the registry (0011, 0012): both the recording and the composition.
+  insert into public.rights_holders (kind, legal_name, artist_id) values ('person', 'Artist One', a1) returning id into hold;
+  for k in 1..2 loop
+    insert into public.recordings (title) values ('Rec ' || k) returning id into rec;
+    insert into public.compositions (title) values ('Comp ' || k) returning id into comp;
+    insert into public.recording_compositions (recording_id, composition_id) values (rec, comp);
+    update public.songs set recording_id = rec where id = case k when 1 then s1 else s2 end;
+    insert into public.ownership_splits (recording_id, right_type, rights_holder_id, share_percent) values (rec, 'master', hold, 100), (rec, 'performer', hold, 100);
+    insert into public.ownership_splits (composition_id, right_type, rights_holder_id, share_percent) values (comp, 'composition', hold, 100);
+    for sp in select id from public.ownership_splits where recording_id = rec or composition_id = comp loop
+      insert into public.rights_evidence (ownership_split_id, kind, summary, source_url) values (sp, 'ownership_declaration', 'Test declaration', 'https://example.test');
+      update public.ownership_splits set status = 'verified', verified_by = c_admin where id = sp;
+    end loop;
+    insert into public.licence_agreements (reference, licensor_id, agreement_type, financial_model, worldwide, starts_on)
+      values ('TEST-' || k, hold, 'direct_artist', 'none', k = 2, current_date - 1) returning id into lic_bad;
+    insert into public.rights_evidence (agreement_id, kind, summary, source_url) values (lic_bad, 'signed_agreement', 'Test agreement', 'https://example.test');
+    if k = 1 then
+      ag1 := lic_bad;
+      insert into public.licence_territories (agreement_id, country_code) values (ag1, 'MZ'), (ag1, 'ZW'), (ag1, 'ZA');
+    else ag2 := lic_bad; end if;
+    update public.licence_agreements set status = 'verified', verified_by = c_admin where id = lic_bad;
+    insert into public.track_rights (agreement_id, recording_id, right_type, streaming, reproduction, status, verified_by)
+      values (lic_bad, rec, 'master', true, true, 'verified', c_admin), (lic_bad, rec, 'performer', true, true, 'verified', c_admin);
+    insert into public.track_rights (agreement_id, composition_id, right_type, streaming, reproduction, status, verified_by)
+      values (lic_bad, comp, 'composition', true, true, 'verified', c_admin);
+  end loop;
+
   update public.songs set status = 'published', published_at = now() where id = s1;
   update public.songs set status = 'published', published_at = now() where id = s2;
   passes := passes + 1; -- T02: publish succeeds with a verified licence
@@ -94,12 +122,12 @@ begin
   if not public.can_stream(s1, 'MZ', 'offline') then passes := passes + 1;
   else fails := fails || 'T04 offline allowed without offline_allowed; '; end if;
 
-  update public.music_licences set offline_allowed = true where id = lic1;
+  update public.track_rights set offline_download = true where agreement_id = ag1;
   if public.can_stream(s1, 'MZ', 'offline') then passes := passes + 1;
   else fails := fails || 'T04b offline should be allowed once granted; '; end if;
 
   -- Excluded territory overrides inclusion
-  update public.music_licences set excluded_territories = '{ZW}' where id = lic1;
+  update public.licence_territories set allowed = false where agreement_id = ag1 and country_code = 'ZW';
   if not public.can_stream(s1, 'ZW', 'stream') then passes := passes + 1;
   else fails := fails || 'T05 excluded territory still allowed; '; end if;
 
@@ -249,7 +277,7 @@ begin
   -- T23: revocation takes a song down at once
   -- ---------------------------------------------------------------------
   perform set_config('request.jwt.claims', '{"role":"service_role"}', true);
-  update public.music_licences set status = 'revoked' where id = lic2;
+  update public.licence_agreements set status = 'terminated' where id = ag2;
   select status into val from public.songs where id = s2;
   if val = 'taken_down' then passes := passes + 1;
   else fails := fails || 'T23 revoked licence did not take song down (status ' || val || '); '; end if;

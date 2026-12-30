@@ -1,0 +1,69 @@
+# Barak rights, licensing and royalties
+## Phase 1: assessment of the existing app, and architecture proposal
+30 December 2026. This follows the "Global Music Rights, Licensing & Royalty Management" brief.
+
+## 1. What exists today
+
+| Area | State | Decision |
+|---|---|---|
+| Listener app | Web app served by a Cloudflare Worker, shown inside a native Android app that also plays the phone's own songs | Keep |
+| Database | Supabase Postgres, 31 tables, row-level security on all of them | Extend |
+| Sign-in | Supabase Auth. Roles: listener, artist, moderator, admin. Listening needs no account | Keep |
+| Audio | Private Backblaze B2 bucket. The Worker issues 5-minute links after a rights check | Keep |
+| Uploads | Artist upload to a private quarantine bucket, then a transcoder | Keep; review queue screens come in Phase 4 |
+| Audit log | `admin_audit_log`, append-only | Reuse as `audit_logs` |
+| Takedowns | `copyright_reports`, `takedown_actions` (no screens) | Reuse as takedown requests |
+| Listening counts | `stream_events` table exists, nothing writes to it | Phase 6 |
+| Downloads | `downloads` table exists, no download feature | Phase 5 |
+| Royalties, donations, fund | Nothing | Phases 6 and 7 |
+
+## 2. Problems found
+
+1. **One licence per song.** The recording and the composition were not separate, so a song could be published with only half the permission it needs. *Fixed in Phases 2 and 3.*
+2. **The country came from the app.** `/play?country=` trusted whatever was sent. *Fixed: Cloudflare measures it.*
+3. **The catalogue ignored territory.** Songs were listed where they could not play. *Fixed.*
+4. **A licence could be marked verified with no proof attached.** *Fixed: the database refuses.*
+5. **`admin_publish_song` could never succeed** because it did not set the publication time. *Fixed.*
+6. **Nothing ran the daily expiry sweep.** *Fixed: scheduled 00:10 UTC. The engine also checks dates at the moment of play.*
+7. **No listening events are recorded.** Royalties cannot be calculated until this is built and protected from abuse (Phase 6).
+
+## 3. Architecture
+
+- **Two assets.** `recordings` (master and performers) and `compositions` (words and music). `songs` stays as the track a listener sees, and points to one recording. A medley has several compositions.
+- **Owners.** `rights_holders`, `ownership_splits` (claimed, verified, rejected), `contributors`.
+- **Permission.** `licence_agreements` (who, when, terms), `licence_territories` (where), `track_rights` (which asset, which uses).
+- **Proof.** `rights_evidence`, private and permanent.
+- **One decision.** `evaluate_track(song, country, purpose, time)` returns APPROVED, PENDING_VERIFICATION, RESTRICTED_BY_TERRITORY, EXPIRED, DISPUTED or REJECTED, with the reason for each right. Publishing, the catalogue and playback all call it.
+
+### Names in the brief and where they live
+| Brief | Table |
+|---|---|
+| tracks | `songs` |
+| audit_logs | `admin_audit_log` |
+| takedown_requests | `copyright_reports` with `takedown_actions` |
+| all other rights names | same name |
+| royalty_*, donations, grants, sponsorships, music_rights_fund | Phases 6 and 7 |
+
+## 4. Legal dependencies that code cannot settle
+- A legal entity to sign agreements (`PROJECT_OWNER_NAME=TBD-legal-entity`).
+- A lawyer's review of the agreement templates, the takedown procedure and the public-domain reasoning.
+- For any song still in copyright: licences from the collecting societies or publishers in each country. Nonprofit status does not remove this.
+- Tax and withholding rules before any royalty is paid (Phase 6).
+- Rules for receiving donations in each country (Phase 7).
+
+---
+
+# Phase 2: rights registry
+**Files:** `supabase/migrations/0011_rights_registry.sql`, `supabase/tests/licence_engine.sql`.
+**Security:** only rights admins can write. An artist can read the recording, ownership and permission rows of their own songs. Agreements, money terms and evidence are for rights admins only. Anonymous users can read none of it. Every change is in the audit log.
+**Accepted when:** nothing can be verified without evidence; verified ownership can never pass 100% in any country; every agreement states its own financial model; the person who decides is the person recorded.
+
+# Phase 3: licence engine and territories
+**Files:** `0012_licence_engine.sql`, `0013_catalogue_unknown_country.sql`, `services/playback-worker/src/index.ts`, `services/listener-web/app.js`.
+**Security:** the listener's country is measured by Cloudflare. A VPN can still make a listener appear elsewhere; this is the usual industry limit. Titles of published songs are readable through the public API from any country; the audio is not.
+**Changed behaviour:** `music_licences` now governs artwork and lyrics only. `admin_add_licence` was removed because it bypassed the separate-asset rule. No licences existed, so nothing was migrated.
+**Tests:** licence engine 42, rights and access 48, audio pipeline 11, all passing on a clean database built from the migrations.
+**Accepted when:** a song plays only where every required right is approved; it stops the day after a licence ends; an open dispute pauses it everywhere; a permission to stream is never treated as a permission to download.
+
+## Public-domain songs
+Recordings and compositions are checked separately and limited to MZ, ZW, ZA, NG, GB and US, the countries that were checked. Ghana and all others stay closed until checked. The check was made by Claude at the owner's request. It is research, not legal advice, and a lawyer has not reviewed it.
