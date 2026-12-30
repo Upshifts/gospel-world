@@ -7,6 +7,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.database.ContentObserver
 import android.graphics.Color
+import android.net.ConnectivityManager
+import android.net.Network
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -152,8 +154,12 @@ class MainActivity : ComponentActivity() {
                 while (waiting.isNotEmpty()) receive(waiting.removeFirst())
             }, mainExecutor)
         }
+        Offline.start(this)
+        Offline.tell = { send(it) }
+        getSystemService(ConnectivityManager::class.java).registerDefaultNetworkCallback(online)
         web.loadUrl("$origin/")
     }
+    private val online = object : ConnectivityManager.NetworkCallback() { override fun onAvailable(n: Network) { main.postDelayed({ Offline.check() }, 3000) } }
 
     /** The screens are drawn by the phone's own WebView. A very old one would only show a blank page, so say so and offer the update. */
     private fun tooOld(): Boolean {
@@ -177,6 +183,8 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         if (!::web.isInitialized) { worker.shutdown(); super.onDestroy(); return }
         contentResolver.unregisterContentObserver(watcher)
+        Offline.tell = null
+        runCatching { getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(online) }
         main.removeCallbacksAndMessages(null)
         scan++
         worker.shutdown()
@@ -257,8 +265,11 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         if (!::web.isInitialized) return
         if (page != null && Songs.allowed(this)) { main.removeCallbacks(rescan); main.post(rescan) }
+        Offline.check()
         state()
     }
+
+    private fun ids(o: JSONObject) = o.getJSONArray("ids").let { a -> (0 until minOf(a.length(), 1000)).map { a.getString(it) }.filter(Songs.PUBLISHED_ID::matches) }
 
     private fun receive(o: JSONObject) {
         val what = o.optString("do")
@@ -272,6 +283,17 @@ class MainActivity : ComponentActivity() {
             return
         }
         if (what == "buzz") { web.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); return }
+        when (what) {
+            "offline" -> { send(Offline.view()); return }
+            "join" -> { Offline.join(o); return }
+            "keep" -> { Offline.keep(ids(o)); return }
+            "unkeep" -> { Offline.drop(ids(o)); return }
+            "stopkeep" -> { Offline.stopGetting(); return }
+            "checkkept" -> { Offline.check(true); return }
+            "phones" -> { Offline.phones(); return }
+            "dropphone" -> { Offline.removePhone(o.getString("id")); return }
+            "leave" -> { Offline.leave(if (o.has("password")) o.getString("password") else null); return }
+        }
         if (what == "delete") {
             val a = o.getJSONArray("ids")
             delete((0 until minOf(a.length(), 1000)).map { a.getString(it) }.filter { Songs.uri(it) != null })

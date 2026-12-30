@@ -264,14 +264,16 @@ create or replace function private.on_upgrade_invite()
 returns trigger language plpgsql security definer set search_path = ''
 as $$
 begin
-  if private.has_role(new.user_id, 'artist') then return null; end if;
+  -- A new password also signs out every phone, in case someone else was using the account.
   perform public.offline_drop_phone(new.user_id, null);
+  delete from auth.sessions where user_id = new.user_id;
+  if new.upgrade_kind is null or private.has_role(new.user_id, 'artist') then return null; end if;
   perform public.portal_finish_invite(new.id, new.user_id);
   return null;
 end;
 $$;
 create trigger upgrade_listener after update of used_at on public.portal_invites
-  for each row when (new.used_at is not null and new.upgrade_kind is not null) execute function private.on_upgrade_invite();
+  for each row when (new.used_at is not null and new.kind = 'password') execute function private.on_upgrade_invite();
 
 create or replace function public.portal_finish_invite(p_invite uuid, p_user uuid)
 returns void language plpgsql security definer set search_path = ''

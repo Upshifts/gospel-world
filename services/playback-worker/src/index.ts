@@ -55,7 +55,7 @@ const countryOf = (request: Request): string => {
   return /^[A-Z]{2}$/.test(c) && c !== "XX" && c !== "T1" ? c : "";
 };
 const PUBLISHABLE = "sb_publishable_w31EyRObAzu-qrtzmCEPdQ_wsYQTOwB"; // safe in clients
-const CATALOGUE = "select=id,title,track_no,disc_no,duration_ms,published_at,artist:artists!songs_primary_artist_id_fkey(id,stage_name,country_code),album:albums(id,title,release_type,release_date)&order=published_at.desc.nullslast,id&limit=1000";
+const CATALOGUE = "select=id,title,track_no,disc_no,duration_ms,published_at,keepable,artist:artists!songs_primary_artist_id_fkey(id,stage_name,country_code),album:albums(id,title,release_type,release_date)&order=published_at.desc.nullslast,id&limit=1000";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "content-type, authorization, apikey" };

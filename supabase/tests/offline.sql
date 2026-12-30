@@ -107,8 +107,9 @@ begin
   reset role;
   if public.offline_check(d4, 'MZ', array[s])->>'error' = 'signin' then passes := passes + 1; else fails := fails || 'O27; '; end if;
   if (select kind || ',' || upgrade_kind from public.portal_invites where id = x) = 'password,artist' then passes := passes + 1; else fails := fails || 'O28; '; end if;
+  insert into auth.sessions (id, user_id, created_at, updated_at) values (gen_random_uuid(), u2, now(), now());
   update public.portal_invites set used_at = now() where id = x;
-  if exists (select 1 from public.artists where owner_profile_id = u2 and stage_name = 'Now An Artist') and exists (select 1 from public.user_roles where user_id = u2 and role = 'artist') then passes := passes + 1; else fails := fails || 'O29; '; end if;
+  if exists (select 1 from public.artists where owner_profile_id = u2 and stage_name = 'Now An Artist') and not exists (select 1 from auth.sessions where user_id = u2) and exists (select 1 from public.user_roles where user_id = u2 and role = 'artist') then passes := passes + 1; else fails := fails || 'O29; '; end if;
   raise exception 'RESULT: % passed; FAILURES: %', passes, coalesce(nullif(fails, ''), 'none');
 end
 $$;

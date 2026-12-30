@@ -4,13 +4,15 @@ var API = "https://fhtijxozsodkajlsndov.supabase.co", KEY = "sb_publishable_w31E
 
 // ---- language -------------------------------------------------------------
 var TEXT = {
-  en: { home: "Home", search: "Search", library: "Library", am: "Good morning", pm: "Good afternoon", eve: "Good evening", recent: "Recently played", fresh: "New songs", albums: "Albums", artists: "Artists", songs: "Songs", all: "All songs",
+  en: { keep: "Keep offline", keepAll: "Keep all offline", kept: "Kept offline", offTab: "Offline", offT: "Listen without internet", offS: "Tap the arrow on a song or album to keep it here for when you have no internet.", offKept: "Kept on this phone", until: "Plays without internet until", renews: "It renews by itself when you are online.", keepAsk: "Songs to keep:", about1: "about", wifi: "Use Wi-Fi if your data is limited.", getting: "Saving songs", stopIt: "Stop", stCheck: "Connect to the internet to renew", stPaused: "Not available where you are now, or being checked", stEnded: "Its time has ended. Connect to renew", account: "Account", accS: "Keeping songs offline needs a free account. Listening online never does.", accWhy: "We keep your name, email, and which songs your phones hold. The people who own the songs set limits, and this is how we respect them.", signUp: "Create account", signIn: "Sign in", haveAcc: "I already have an account", noAcc: "I need an account", name: "Name", email: "Email", pw: "Password", pwS: "At least 10 characters", forgot: "Forgot your password? Ask Barak for a new password link.", signOut: "Sign out", signOutS: "Songs kept offline are removed from this phone.", phones: "Your phones", thisPhone: "This phone", lastSeen: "Last used", dropP: "Remove", delAcc: "Delete account", delAccS: "Your account and every song kept offline are deleted. This can't be undone. Type your password to confirm.", wait: "Please wait…",
+    er_net: "No connection. Check your internet and try again.", er_server: "Something went wrong. Please try again.", er_signin: "You were signed out on this phone. Sign in again to keep songs offline.", er_creds: "That email or password is not right.", er_exists: "This email already has an account. Sign in instead.", er_password: "Choose a password of at least 10 characters that is hard to guess.", er_email: "Check the email address.", er_name: "Write your name.", er_busy: "Too many tries. Wait a while, then try again.", er_territory: "This song can't be kept offline in your country.", er_not_allowed: "The owner has not allowed this song to be kept offline.", er_phones: "This song is already kept on as many phones as its owner allows.", er_full: "This phone holds the most songs it can. Remove some first.", er_space: "There is not enough room on this phone.", er_artist: "This account shares music on Barak. Ask Barak to close it.", home: "Home", search: "Search", library: "Library", am: "Good morning", pm: "Good afternoon", eve: "Good evening", recent: "Recently played", fresh: "New songs", albums: "Albums", artists: "Artists", songs: "Songs", all: "All songs",
     find: "Songs, artists or albums", start: "Find something to sing to", startSub: "Search by song, artist or album.", none: "Nothing found for", noneSub: "Check the spelling, or try the artist's name.",
     emptyT: "The first songs are on their way", emptyS: "Songs appear here as soon as they are published.", verse: "O sing unto the Lord a new song: sing unto the Lord, all the earth.", ref: "Psalm 96:1 (KJV)",
     failT: "Can't load the music", failS: "Check your internet connection, then try again.", retry: "Try again", loading: "Loading music…", libEmpty: "Songs you play show up here", libSub: "Kept on this phone only.",
     from: "Playing from", next: "Next up", play: "Play", pause: "Pause", nextB: "Next song", prev: "Previous song", shuffle: "Shuffle", repeat: "Repeat", close: "Close player", open: "Open player", back: "Back", seek: "Position in song",
     noPlay: "This song can't be played right now.", noNet: "No connection. Check your internet and try again.", gone: "This page is no longer available.", song1: "song", songN: "songs", forArtists: "For artists and labels", album: "Album", compilation: "Collection", fathers: "Songs of Our Fathers", oldRec: "Recorded before 1926 and free for everyone to share. Recordings preserved by the Library of Congress (National Jukebox) and the Internet Archive.", single: "Single", ep: "EP", artist: "Artist", phone: "On this phone", add: "Add songs from this phone", phoneSub: "Only you can hear these. They are never uploaded.", remove: "Remove from this phone", more: "Options for", edit: "Song details", fTitle: "Title", fWho: "Artist", fAlb: "Album", photo: "Choose a photo", artistPic: "Artist photo", artistPicSub: "Used on every song by this artist that has no photo of its own.", noPic: "That photo couldn't be opened.", tag: "Praise & Worship", today: "Today's verse", findT: "Find the songs on your phone", findS: "Allow access to your music and every song appears here by itself. Nothing is uploaded.", findB: "Allow access", looking: "Looking for songs on this phone…", noneT: "No songs on this phone yet", noneS: "Download or copy music to your phone and it will appear here by itself.", hide: "Hide from this app", hidden: "Show hidden songs", about: "Barak (\u2068בָּרַךְ\u2069) is a Hebrew word that means to bless, and to kneel. It is the word used in Psalm 103:1.", made: "Made by UPSHIFTS", themes: "Themes", delete: "Delete", deletePhone: "Delete from phone", deleted: "Deleted", forever: "The file is deleted from your phone. This can't be undone.", saved: "Saved", same: "Leave as it is", editB: "Edit", hideB: "Hide", removeB: "Remove", all1: "Select all", hint: "Hold a song down to edit or delete it.", done: "Done", save: "Save", cancel: "Cancel", unknown: "Unknown artist", newest: "Newest", az: "A–Z", byArtist: "By artist", seeAll: "See all", adding: "Adding songs", added: "Added", dup: "Already added", offline: "You're offline. Songs on this phone still play.", badFile: "That file isn't a song this phone can play.", noKeep: "Added for now. This phone has no room to keep it.", lang: "Mudar para português", other: "PT" },
-  pt: { home: "Início", search: "Pesquisar", library: "Biblioteca", am: "Bom dia", pm: "Boa tarde", eve: "Boa noite", recent: "Tocadas recentemente", fresh: "Músicas novas", albums: "Álbuns", artists: "Artistas", songs: "Músicas", all: "Todas as músicas",
+  pt: { keep: "Guardar offline", keepAll: "Guardar tudo offline", kept: "Guardada offline", offTab: "Offline", offT: "Ouvir sem internet", offS: "Toque na seta de uma música ou álbum para a guardar aqui, para quando não tiver internet.", offKept: "Guardadas neste telefone", until: "Toca sem internet até", renews: "Renova-se sozinha quando estiver ligado.", keepAsk: "Músicas a guardar:", about1: "cerca de", wifi: "Use Wi-Fi se os seus dados forem limitados.", getting: "A guardar músicas", stopIt: "Parar", stCheck: "Ligue-se à internet para renovar", stPaused: "Não disponível onde está agora, ou em verificação", stEnded: "O prazo terminou. Ligue-se para renovar", account: "Conta", accS: "Para guardar músicas offline precisa de uma conta gratuita. Para ouvir online, nunca.", accWhy: "Guardamos o seu nome, e-mail e que músicas estão nos seus telefones. Os donos das músicas definem limites, e é assim que os respeitamos.", signUp: "Criar conta", signIn: "Iniciar sessão", haveAcc: "Já tenho conta", noAcc: "Preciso de uma conta", name: "Nome", email: "E-mail", pw: "Palavra-passe", pwS: "Pelo menos 10 caracteres", forgot: "Esqueceu a palavra-passe? Peça ao Barak um novo link.", signOut: "Terminar sessão", signOutS: "As músicas guardadas offline são removidas deste telefone.", phones: "Os seus telefones", thisPhone: "Este telefone", lastSeen: "Usado em", dropP: "Remover", delAcc: "Eliminar conta", delAccS: "A sua conta e todas as músicas guardadas offline são eliminadas. Não é possível desfazer. Escreva a palavra-passe para confirmar.", wait: "Aguarde…",
+    er_net: "Sem ligação. Verifique a internet e tente novamente.", er_server: "Algo correu mal. Tente novamente.", er_signin: "A sessão terminou neste telefone. Inicie sessão para guardar músicas offline.", er_creds: "O e-mail ou a palavra-passe não está certo.", er_exists: "Este e-mail já tem conta. Inicie sessão.", er_password: "Escolha uma palavra-passe com pelo menos 10 caracteres, difícil de adivinhar.", er_email: "Verifique o endereço de e-mail.", er_name: "Escreva o seu nome.", er_busy: "Demasiadas tentativas. Aguarde um pouco e tente novamente.", er_territory: "Esta música não pode ser guardada offline no seu país.", er_not_allowed: "O dono não permitiu guardar esta música offline.", er_phones: "Esta música já está guardada em tantos telefones quantos o dono permite.", er_full: "Este telefone já tem o máximo de músicas. Remova algumas primeiro.", er_space: "Não há espaço suficiente neste telefone.", er_artist: "Esta conta partilha música no Barak. Peça ao Barak para a fechar.", home: "Início", search: "Pesquisar", library: "Biblioteca", am: "Bom dia", pm: "Boa tarde", eve: "Boa noite", recent: "Tocadas recentemente", fresh: "Músicas novas", albums: "Álbuns", artists: "Artistas", songs: "Músicas", all: "Todas as músicas",
     find: "Músicas, artistas ou álbuns", start: "Encontre um louvor", startSub: "Pesquise por música, artista ou álbum.", none: "Nada encontrado para", noneSub: "Verifique a ortografia ou tente o nome do artista.",
     emptyT: "As primeiras músicas estão a chegar", emptyS: "As músicas aparecem aqui assim que forem publicadas.", verse: "Cantai ao Senhor um cântico novo, cantai ao Senhor, toda a terra.", ref: "Salmos 96:1 (Almeida)",
     failT: "Não foi possível carregar a música", failS: "Verifique a ligação à internet e tente novamente.", retry: "Tentar novamente", loading: "A carregar músicas…", libEmpty: "As músicas que ouvir aparecem aqui", libSub: "Guardadas apenas neste telefone.",
@@ -37,6 +39,7 @@ var PATHS = {
   edit: "M16.500 3.500 20.500 7.500 8 20H4v-4zM15 7l2 2", bin: "M9 3h6l1 2h4v2H4V5h4zM5.500 8.500h13L17.500 21h-11z", hide: "M12 6c4.500 0 8 3 9.500 6a11 11 0 0 1-3 3.700l3 3-1.400 1.400L4 4l1.400-1.400 3.300 3.300A10 10 0 0 1 12 6m-6.700 1.900 3.200 3.200a3.600 3.600 0 0 0 4.500 4.500l2 2A10 10 0 0 1 12 18c-4.500 0-8-3-9.500-6a11 11 0 0 1 2.800-4.100",
   theme: "M12 3a9 9 0 0 0 0 18c1.300 0 2-.900 2-1.900 0-1.200-1-1.500-1-2.600 0-.900.700-1.500 1.700-1.500H17a4 4 0 0 0 4-4c0-4.500-4-8-9-8M6.800 12.500a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800m3-4a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800m4.600 0a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800m3 4a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800",
   plus: "M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z", more: "M10.500 4h3v3h-3zm0 6.500h3v3h-3zm0 6.500h3v3h-3z", photo: "M9 4h6l1.500 2.500H20a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7.500a1 1 0 0 1 1-1h3.500zm3 4.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9m0 2a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5", close: "M6.400 5 12 10.600 17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400-5.600-5.600L6.400 19 5 17.600l5.600-5.600L5 6.400z",
+  keep: "M11 3h2v9l3.500-3.500 1.400 1.400L12 15.900 6.100 9.900l1.400-1.400L11 12zM4 18h16v2H4z", kept: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m-1.600 14.600-4.500-4.500 1.500-1.500 3 3 6.200-6.200 1.500 1.500z", user: "M12 3a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9M3.500 21c0-4.500 3.800-7 8.500-7s8.500 2.500 8.500 7z",
   down: "M5.400 8 12 14.600 18.600 8 20 9.400l-8 8-8-8z", back: "M15.500 4 17 5.400 10.400 12l6.600 6.600-1.500 1.400-8-8z"
 };
 var NS = "http://www.w3.org/2000/svg";
@@ -158,14 +161,19 @@ function plain(id, cls) {
 function tint(id) { if (covers[id]) return "color-mix(in srgb," + covers[id].color + " 55%,var(--deep))"; return "color-mix(in srgb," + THEMES[theme].tones[seed(id) % THEMES[theme].tones.length] + " 80%,var(--deep))"; }
 
 // ---- catalogue -------------------------------------------------------------
-var songs = [], byId = {}, albums = [], artists = [], state = "loading";
+var songs = [], byId = {}, albums = [], artists = [], state = "loading", away = false;
+addEventListener("online", function () { if (away || state === "failed") load(); });
 function load() {
   state = "loading"; route();
   // The server works out the country and returns only songs cleared for it.
   fetch("/catalogue").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (rows) {
-    songs = rows; covers = {}; build();
+    songs = rows; away = false; covers = {}; build(); hold();
     state = "ready"; route(); if (waiting) restore(waiting);
-  }).catch(function () { state = "failed"; route(); });
+  }).catch(function () {
+    // Without internet, the songs kept on this phone are the catalogue.
+    var rows = phone ? read("kept", []) : []; if (kept) rows = rows.filter(function (s) { return keptBy[s.id]; });
+    if (rows.length) { songs = rows; away = true; covers = {}; build(); state = "ready"; route(); if (waiting) restore(waiting); } else { state = "failed"; route(); }
+  });
 }
 // Groups everything, published songs and the listener's own, by artist and album.
 function build() {
@@ -375,7 +383,9 @@ function onPhone(m) {
     if (m.index !== pos) { pos = m.index; paintFull(); remember(s); }
     want = m.playing; busy = m.busy; heard = { at: Date.now(), time: m.time / 1000, len: m.len / 1000 }; paint();
     if (m.error) toast(m.error === "net" ? t("noNet") : t("noPlay"));
-  } else if (m.type === "empty") { sentQueue = null; open(clockNow()); }
+  } else if (m.type === "offline") onKept(m);
+  else if (m.type === "phones") onPhones(m);
+  else if (m.type === "empty") { sentQueue = null; open(clockNow()); }
 }
 // After the screen was closed while music kept playing, pick the queue up where the phone's player is.
 function restore(m) {
@@ -516,6 +526,92 @@ function editSheet(list) {
   });
 }
 
+// ---- songs kept for listening without internet (Android app only) -----------
+var kept = null, keptBy = {}, wanted = null, accForm = null, phonesBox = null; // kept: what the phone says it holds; it holds the files and decides what plays
+function hold() { if (!kept) return; var old = {}; read("kept", []).forEach(function (s) { old[s.id] = s; }); save("kept", kept.songs.map(function (k) { var s = byId[k.id]; return s && !s.local ? { id: s.id, title: s.title, track_no: s.track_no, disc_no: s.disc_no, duration_ms: s.duration_ms, keepable: s.keepable, published_at: s.published_at, artist: s.artist, album: s.album } : old[k.id]; }).filter(Boolean)); }
+function onKept(m) {
+  var before = kept && JSON.stringify([kept.songs, kept.user]), first = !kept; kept = m; keptBy = {}; m.songs.forEach(function (k) { keptBy[k.id] = k; });
+  if (state === "ready") { hold(); if (away) { songs = songs.filter(function (s) { return keptBy[s.id]; }); covers = {}; build(); } }
+  if (leaving && leaving === accForm) { if (!m.user) { leaving = null; accForm.close(); } else if (m.error) { accForm.say(t("er_" + m.error)); m.error = null; } }
+  else if (accForm && (m.error || m.user)) { if (m.user) { var ids = wanted; wanted = null; accForm.close(); if (ids) askKeep(ids); } else { accForm.say(t("er_" + m.error)); m.error = null; } }
+  if (m.error) toast(t("er_" + m.error) || t("er_server"));
+  if (first || before !== JSON.stringify([m.songs, m.user])) { route(); }
+  keepMarks();
+}
+function canKeep(s) { return !!(kept && !s.local && (s.keepable || keptBy[s.id])); }
+function isGetting(id) { return kept.getting[id] != null; }
+function keepMarks() {
+  if (!kept) return;
+  document.querySelectorAll("[data-keep]").forEach(function (b) {
+    var ids = b.dataset.keep.split(","), left = ids.filter(function (i) { return !keptBy[i]; }), going = ids.filter(isGetting);
+    setIcon(b, left.length ? "keep" : "kept", t(!left.length ? "kept" : ids.length > 1 ? "keepAll" : "keep")); b.classList.toggle("on", !left.length); b.classList.toggle("going", !!going.length);
+  });
+  document.querySelectorAll("main [data-song]").forEach(function (e) { e.classList.toggle("kpt", !!(kept && keptBy[e.dataset.song])); });
+  var g = $("going"), n = kept ? Object.keys(kept.getting) : []; if (g) { g.hidden = !n.length; if (n.length) g.firstChild.textContent = t("getting") + ": " + n.length + (kept.getting[n[0]] ? " · " + kept.getting[n[0]] + "%" : ""); }
+}
+function keepBtn(list) {
+  list = list.filter(canKeep); if (!list.length) return null;
+  return h("button", { cls: "ic", "data-keep": list.map(function (s) { return s.id; }).join(","), on: function () {
+    var left = list.filter(function (s) { return !keptBy[s.id]; }).map(function (s) { return s.id; });
+    if (left.some(isGetting)) { tell({ do: "stopkeep" }); return; }
+    if (!left.length) dropSheet(list); else if (!kept.user) { wanted = left; joinSheet(); } else askKeep(left);
+  } }, icon("keep"));
+}
+function mb(list) { return t("about1") + " " + Math.max(1, Math.round(list.reduce(function (n, id) { return n + ((byId[id] || {}).duration_ms || 0); }, 0) * 0.0123 / 1000)) + " MB"; }
+function askKeep(ids) {
+  if (ids.length === 1) { tell({ do: "keep", ids: ids }); return; }
+  sheet(t("keepAll"), function (dlg) { dlg.append(h("p", null, t("keepAsk") + " " + ids.length + ", " + mb(ids) + ". " + t("wifi")), two(t("cancel"), t("keepAll"), dlg, function () { dlg.close(); tell({ do: "keep", ids: ids }); })); });
+}
+function two(no, yes, dlg, go, red) { return h("div", { cls: "two" }, h("button", { cls: "btn ghost", type: "button", on: function () { dlg.close(); } }, no), h("button", { cls: "btn" + (red ? " red" : ""), type: "button", on: go }, yes)); }
+function day(ms) { return new Date(ms).toLocaleDateString(lang === "pt" ? "pt-PT" : "en-GB", { day: "numeric", month: "long" }); }
+function keptLine(k) { return k.state === "ok" ? t("until") + " " + day(k.until) : t(k.state === "paused" ? "stPaused" : k.state === "ended" ? "stEnded" : "stCheck"); }
+function dropSheet(list) {
+  var ids = list.map(function (s) { return s.id; });
+  sheet(list.length === 1 ? list[0].title : t("kept"), function (dlg) { dlg.append(h("p", null, list.length === 1 ? keptLine(keptBy[ids[0]]) + ". " + t("renews") : count(list.length)), two(t("done"), t("dropP"), dlg, function () { dlg.close(); tell({ do: "unkeep", ids: ids }); }, true)); });
+}
+function form(dlg, fields, yes, go) {
+  var f = h("form", { novalidate: "" }), bad = h("p", { cls: "no", role: "alert" }), ok = h("button", { cls: "btn", type: "submit" }, yes), box = {};
+  fields.forEach(function (x) { box[x[0]] = h("input", x[2]); f.append(h("label", null, x[1], box[x[0]])); });
+  f.append(bad, h("div", { cls: "two" }, h("button", { cls: "btn ghost", type: "button", on: function () { dlg.close(); } }, t("cancel")), ok));
+  f.addEventListener("submit", function (e) { e.preventDefault(); if (ok.disabled) return; var o = {}; for (var k in box) o[k] = box[k].value; bad.textContent = ""; ok.disabled = true; ok.textContent = t("wait"); go(o); });
+  accForm = { close: function () { accForm = null; dlg.close(); }, say: function (m) { bad.textContent = m; ok.disabled = false; ok.textContent = yes; } };
+  dlg.addEventListener("close", function () { accForm = null; });
+  return f;
+}
+function joinSheet() {
+  var fresh = true;
+  sheet(t("offT"), function (dlg) {
+    var box = h("div");
+    dlg.addEventListener("close", function () { if (!kept.user) wanted = null; });
+    (function draw() {
+      box.replaceChildren(h("p", null, t("accS")), form(dlg, [fresh && ["name", t("name"), { type: "text", autocomplete: "name", maxlength: 80 }], ["email", t("email"), { type: "email", autocomplete: "username", inputmode: "email", maxlength: 254 }], ["password", t("pw") + (fresh ? " · " + t("pwS") : ""), { type: "password", autocomplete: fresh ? "new-password" : "current-password", maxlength: 72 }]].filter(Boolean), t(fresh ? "signUp" : "signIn"), function (o) {
+        var e = fresh && !o.name.trim() ? "er_name" : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email.trim()) ? "er_email" : fresh && o.password.length < 10 ? "er_password" : null; if (e) { accForm.say(t(e)); return; }
+        tell({ do: "join", new: fresh, name: o.name || "", email: o.email.trim(), password: o.password });
+      }), h("button", { cls: "more", type: "button", on: function () { fresh = !fresh; draw(); } }, t(fresh ? "haveAcc" : "noAcc")), h("p", { cls: "sub" }, t(fresh ? "accWhy" : "forgot")));
+    })();
+    dlg.append(box);
+  });
+}
+function accountSheet() {
+  sheet(t("account"), function (dlg) {
+    phonesBox = h("div", null, h("p", { cls: "sub" }, t("wait"))); tell({ do: "phones" });
+    dlg.append(h("p", null, h("b", null, kept.user.name), h("br"), kept.user.email), h("h2", null, t("phones")), phonesBox, h("div", { cls: "outs" }, h("button", { on: function () { dlg.close(); sheet(t("signOut"), function (d) { d.append(h("p", null, t("signOutS")), two(t("cancel"), t("signOut"), d, function () { d.close(); tell({ do: "leave" }); }, true)); }); } }, t("signOut")),
+      h("button", { cls: "no", on: function () { dlg.close(); sheet(t("delAcc"), function (d) { d.append(h("p", null, t("delAccS")), form(d, [["password", t("pw"), { type: "password", autocomplete: "current-password", maxlength: 72 }]], t("delAcc"), function (o) { leaving = accForm; tell({ do: "leave", password: o.password }); })); }); } }, t("delAcc"))));
+    dlg.addEventListener("close", function () { phonesBox = null; });
+  });
+}
+var leaving = null;
+function onPhones(m) {
+  if (!phonesBox) return;
+  phonesBox.replaceChildren.apply(phonesBox, m.phones.map(function (p) { return h("div", { cls: "ln" }, h("span", { style: "flex:1" }, h("b", null, p.name), h("br"), h("span", { cls: "sub" }, p.here ? t("thisPhone") : t("lastSeen") + " " + day(Date.parse(p.seen)))), p.here ? null : h("button", { cls: "all", on: function () { this.disabled = true; tell({ do: "dropphone", id: p.id }); } }, t("dropP"))); }));
+}
+function offlineTab() {
+  var mine = kept.songs.map(function (k) { return byId[k.id]; }).filter(Boolean).sort(function (a, b) { return a.title.localeCompare(b.title, lang); }), size = Math.round(kept.songs.reduce(function (n, k) { return n + k.size; }, 0) / 1e6);
+  var acc = h("button", { cls: "song", on: function () { if (kept.user) accountSheet(); else joinSheet(); } }, h("span", { cls: "plus" }, icon("user")), h("span", { cls: "x" }, h("b", { cls: "cut" }, kept.user ? kept.user.name : t("signUp") + " / " + t("signIn")), h("span", { cls: "sub cut" }, kept.user ? kept.user.email : t("offT"))));
+  var stuck = kept.songs.filter(function (k) { return k.state !== "ok"; });
+  return h("div", null, h("div", { cls: "add" }, acc), mine.length ? [h("div", { cls: "hd" }, h("h2", null, t("offKept")), h("span", { cls: "sub" }, count(mine.length) + " · " + size + " MB")), stuck.length ? h("p", { cls: "sub" }, count(stuck.length) + ": " + keptLine(stuck[0])) : "", h("div", null, mine.map(function (s) { return h("div", { cls: "own" }, songRow(s, mine, t("offKept")), h("button", { cls: "ic", "aria-label": t("more") + " " + s.title, on: function () { dropSheet([s]); } }, icon("more"))); }))] : note(t("offT"), t("offS")));
+}
+
 // ---- holding a song down selects it; more can be tapped after that ----
 var picked = null, held = false;
 function pickOn(s) { held = true; if (phone) tell({ do: "buzz" }); if (!read("held", false)) save("held", true); if (!picked) { picked = []; over(unpickNow); } if (picked.indexOf(s.id) < 0) picked.push(s.id); picks(); }
@@ -576,7 +672,7 @@ function home() {
   if (ask) { top.push(ask); if (!songs.length) return top; }
   else if (phone && !local.length && !songs.length) return top.concat(note(t("noneT"), t("noneS")), addBtn() || []);
   else if (b && !local.length) return top.concat(b, state === "loading" ? [] : addBtn() || []);
-  if (state === "failed" && !phone) top.push(h("p", { cls: "sub" }, t("offline")), line("2 Tim", "2:9"));
+  if (state === "failed" && !phone || away) top.push(h("p", { cls: "sub" }, t("offline")), line("2 Tim", "2:9"));
   var rec = recents().slice(0, 6), heard = {}, fresh = songs.filter(function (s) { var k = s.artist ? s.artist.id : s.id; return heard[k] ? 0 : heard[k] = 1; }).slice(0, 12); // one from each artist, newest first
   if (rec.length) top.push(h("div", { cls: "quick" }, rec.map(function (s) { return h("button", { on: function () { start(rec, rec.indexOf(s), t("recent")); } }, art(coverId(s)), h("span", null, s.title)); })));
   if (local.length) top.push(h("div", { cls: "hd" }, h("h2", null, t("phone")), local.length > 6 ? h("button", { cls: "sub", on: function () { libTab = "songs"; location.hash = "#/library"; } }, t("seeAll")) : null), line("Ps", "100:1"), list(local.slice(0, 6), t("phone"), 0, local));
@@ -604,10 +700,12 @@ function search() {
 }
 function library() {
   var body, rec, mine, az = function (k) { return function (x, y) { return (k(x) || "\uffff").localeCompare(k(y) || "\uffff", lang, { sensitivity: "base", numeric: true }); }; };
-  if (libTab !== "songs") {
+  if (libTab === "offline" && !kept) libTab = "songs";
+  if (libTab === "albums" || libTab === "artists") {
     body = libTab === "albums" ? albums : artists;
     body = body.length ? h("div", { cls: "row", style: "flex-wrap:wrap" }, (libTab === "albums" ? albumCards : artistCards)(body.slice().sort(az(function (x) { return x.name; })))) : blocked() || h("div");
-  } else {
+  } else if (libTab === "offline") body = offlineTab();
+  else {
     mine = local.slice(); if (sort !== "newest") mine.sort(az(function (s) { return s.title; }));
     if (sort === "byArtist") mine.sort(az(function (s) { return s.artist && (find(artists, s.artist.id) || {}).name; }));
     body = h("div", null, phone && access(), addBtn(), mine.length > 1 ? h("div", { cls: "chips sm" }, ["newest", "az", "byArtist"].map(function (k) { return h("button", { "aria-pressed": String(k === sort), on: function () { sort = k; save("sort", k); route(); } }, t(k)); })) : null, mine.length && !read("held", false) ? h("p", { cls: "sub" }, t("hint")) : null);
@@ -616,7 +714,7 @@ function library() {
     } else body.append(list(mine, t("phone")));
     rec = recents().filter(function (s) { return !s.local; }); if (rec.length) body.append(h("h2", null, t("recent")), list(rec, t("recent"))); else if (!mine.length && !(phone && access())) body.append(phone ? note(t("noneT"), t("noneS")) : note(t("libEmpty"), t("libSub")));
   }
-  return [h("div", { cls: "top" }, h("h1", null, t("library")), h("span", { style: "display:flex;gap:8px" }, themeBtn(), langBtn())), line("Col", "3:16"), h("div", { cls: "chips" }, ["songs", "albums", "artists"].map(function (k) { return h("button", { "aria-pressed": String(k === libTab), on: function () { libTab = k; route(); } }, t(k)); })), body, h("footer", null, h("p", null, t("about")), h("p", null, h("a", { href: "/studio", style: "color:inherit;font-weight:700;display:inline-block;padding:12px" }, t("forArtists"))), line("Ps", "103:1"), h("b", null, t("made")))];
+  return [h("div", { cls: "top" }, h("h1", null, t("library")), h("span", { style: "display:flex;gap:8px" }, themeBtn(), langBtn())), line("Col", "3:16"), h("div", { cls: "chips" }, ["songs", "albums", "artists"].concat(kept ? "offline" : []).map(function (k) { return h("button", { "aria-pressed": String(k === libTab), on: function () { libTab = k; route(); } }, t(k === "offline" ? "offTab" : k)); })), kept ? h("p", { cls: "going", id: "going", hidden: "" }, h("span"), h("button", { cls: "more", on: function () { tell({ do: "stopkeep" }); } }, t("stopIt"))) : null, body, h("footer", null, h("p", null, t("about")), h("p", null, h("a", { href: "/studio", style: "color:inherit;font-weight:700;display:inline-block;padding:12px" }, t("forArtists"))), line("Ps", "103:1"), h("b", null, t("made")))];
 }
 function collection(x, isArtist) {
   if (!x) return [h("div", { cls: "top" }, backBtn()), blocked() || h("div", { cls: "empty" }, h("p", null, t("gone")))];
@@ -625,7 +723,7 @@ function collection(x, isArtist) {
   if (isArtist) { pick = h("input", { type: "file", accept: "image/*", hidden: "" }); pick.addEventListener("change", function () { if (pick.files[0]) setArtistPic(x.name, pick.files[0]); }); photo = h("div", { cls: "add" }, h("button", { cls: "song", on: function () { pick.click(); } }, h("span", { cls: "plus" }, icon("photo")), h("span", { cls: "x" }, h("b", null, t("artistPic")), h("span", { cls: "sub" }, t("artistPicSub")))), pick); }
   var big = h("button", { cls: "big", id: "pagePlay", on: function () { if (cur() && queueKey === x.id) toggle(); else start(x.songs, shuffle ? Math.floor(Math.random() * x.songs.length) : 0, x.name, x.id); } });
   return [bg, h("div", { cls: "top" }, backBtn()), h("div", { cls: "hero" }, art(x.id, isArtist && "round"), h("div", null, h("h1", null, x.name), h("p", { cls: "sub" }, (isArtist ? [t("artist")] : [typeName(x), x.by, x.date && x.date.slice(0, 4)]).concat(count(x.songs.length)).filter(Boolean).join(" · ")))),
-    h("div", { cls: "acts" }, big, h("button", { cls: "ic", "data-shuffle": "", "aria-label": t("shuffle"), on: flipShuffle }, icon("shuffle"))), (function (v) { return h("p", { cls: "vs mid" }, words(v), h("cite", null, ref(v))); })(verseOf(x.id, isArtist ? null : verseOf(x.id))), list(x.songs, x.name, !isArtist), x.type === "compilation" ? h("p", { cls: "sub", style: "margin-top:18px" }, t("oldRec")) : ""].concat(shelf(t("albums"), albumCards(mine)), photo || []);
+    h("div", { cls: "acts" }, big, h("button", { cls: "ic", "data-shuffle": "", "aria-label": t("shuffle"), on: flipShuffle }, icon("shuffle")), keepBtn(x.songs)), (function (v) { return h("p", { cls: "vs mid" }, words(v), h("cite", null, ref(v))); })(verseOf(x.id, isArtist ? null : verseOf(x.id))), list(x.songs, x.name, !isArtist), x.type === "compilation" ? h("p", { cls: "sub", style: "margin-top:18px" }, t("oldRec")) : ""].concat(shelf(t("albums"), albumCards(mine)), photo || []);
 }
 function backBtn() { return h("button", { cls: "ic", style: "margin-left:-12px", "aria-label": t("back"), on: function () { if (moved) history.back(); else location.hash = "#/"; } }, icon("back")); }
 var moved = false, scrolls = {};
@@ -643,7 +741,7 @@ function draw(p) {
   if (shown && !same) scrolls[shown] = lastY;
   view.replaceChildren.apply(view, m ? collection(find(m[1] === "album" ? albums : artists, m[2]), m[1] === "artist") : tab === "search" ? search() : tab === "library" ? library() : home());
   $("nav").replaceChildren.apply($("nav"), ["home", "search", "library"].map(function (k) { return h("a", { href: k === "home" ? "#/" : "#/" + k, "aria-current": k === tab ? "page" : null }, icon(k), t(k)); }));
-  shown = p; scrollTo(0, y); paint();
+  shown = p; scrollTo(0, y); paint(); keepMarks();
 }
 var lastY = 0; addEventListener("scroll", function () { if (location.hash !== "#/playing") lastY = scrollY; bars(); }, { passive: true });
 addEventListener("hashchange", function () { moved = true; route(); });
@@ -736,12 +834,13 @@ function paintFull() {
   r.addEventListener("change", function () { dragging = false; seek(+r.value); });
   dragging = false; full.setAttribute("aria-label", s.title);
   full.replaceChildren(h("div", { cls: "pl" },
-    h("div", { cls: "head" }, h("button", { cls: "ic", "aria-label": t("close"), on: closeFull }, icon("down")), h("div", null, h("span", { cls: "sub" }, t("from")), h("br"), h("span", { cls: "cut" }, fromName)), h("span", { cls: "ic" })),
+    h("div", { cls: "head" }, h("button", { cls: "ic", "aria-label": t("close"), on: closeFull }, icon("down")), h("div", null, h("span", { cls: "sub" }, t("from")), h("br"), h("span", { cls: "cut" }, fromName)), keepBtn([s]) || h("span", { cls: "ic" })),
     art(coverId(s)), h("div", { cls: "ttl" }, h("b", { cls: "cut" }, s.title), s.artist ? h("button", { cls: "cut", on: function () { location.replace("#/artist/" + s.artist.id); } }, by(s)) : h("span", { cls: "sub" }, by(s))),
     r, h("div", { cls: "tm" }, h("span", { id: "t0" }, "0:00"), h("span", { id: "t1" }, "0:00")),
     h("div", { cls: "ctl" }, h("button", { cls: "ic", "data-shuffle": "", "aria-label": t("shuffle"), on: flipShuffle }, icon("shuffle")), h("button", { cls: "ic", "aria-label": t("prev"), on: function () { step(-1); } }, icon("prev")), h("button", { cls: "big", "data-pp": "", on: toggle }), h("button", { cls: "ic", "aria-label": t("nextB"), on: function () { step(1); } }, icon("next")), h("button", { cls: "ic", "data-repeat": "", "aria-label": t("repeat"), on: function () { repeat = (repeat + 1) % 3; save("repeat", repeat); if (phone) tell({ do: "repeat", repeat: repeat }); paint(); } }, icon("repeat"))),
     (function (v) { return h("p", { cls: "vs mid" }, words(v), h("cite", null, ref(v))); })(verseOf(s.id, covers[coverId(s)] ? null : verseOf(coverId(s)))),
     upcoming.length ? h("div", { cls: "up-next" }, h("h2", null, t("next")), upcoming.map(function (x, i) { var at = pos + 1 + i; return h("button", { cls: "song", on: function () { pos = at; retried = false; open(0); full.scrollTop = 0; } }, art(coverId(x)), h("span", { cls: "x" }, h("b", { cls: "cut" }, x.title), h("span", { cls: "sub cut" }, by(x)))); })) : null));
+  keepMarks();
 }
 function closeFull() { if (moved) history.back(); else location.hash = "#/"; }
 addEventListener("keydown", function (e) { if (e.key === "Escape" && location.hash === "#/playing") closeFull(); });
@@ -752,6 +851,7 @@ var opened = loadLocal();
 if (phone) {
   phone.onmessage = function (e) { onPhone(JSON.parse(e.data)); };
   setInterval(function () { if (want && !busy && !document.hidden) tick(); }, 500);
+  tell({ do: "offline" });
   opened.then(function () { tell({ do: "scan", ask: !read("asked", false) }); save("asked", true); });
 }
 })();

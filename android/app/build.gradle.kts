@@ -11,9 +11,10 @@ android {
         applicationId = "org.upshifts.gospelworld"
         minSdk = 24
         targetSdk = 36
-        versionCode = 10
-        versionName = "2.4.0"
+        versionCode = 11
+        versionName = "2.5.0"
         buildConfigField("String", "HOST", "\"gospel-world-playback.nnorest08.workers.dev\"")
+        buildConfigField("String", "API", "\"https://fhtijxozsodkajlsndov.supabase.co\"")
     }
     buildFeatures { buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
