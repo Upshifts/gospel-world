@@ -86,3 +86,27 @@ The same journey was then run on the live service with a marked test artist, who
 **Not in this phase:** plays, statements and payments (Phase 6), offline downloads (Phase 5), the formal claims procedure (Phase 8), cover pictures.
 **Legal dependencies:** a lawyer should review the declaration text (version 2026-12) and write the agreement that labels and royalty artists must sign.
 **Accepted when:** no song is published without a signed declaration, the papers its answers require, and four checks confirmed by a named admin.
+
+## Phase 5: offline listening
+
+**What it does.** In the Android app a listener with a free account can keep a published song on the phone and play it without internet. Listening online still needs no account.
+
+| Rule in the specification | How it is met |
+|---|---|
+| Encrypted, app-managed files, no MP3 export | Each song is encrypted (AES-128, counter mode) with its own random key in the app's private storage. The keys, the account and unsent plays are in one file sealed (AES-256-GCM) by a key held in Android's key store. Android backup does not carry the key, so a copied file is useless elsewhere. |
+| Explicit offline permission | `evaluate_track(song, country, 'offline')` must be APPROVED: master, performer and composition rights all verified with offline permission. The button is only shown where that holds. |
+| Expiry, phone limit, check-in | Defaults in `offline_settings` (30 days, 2 phones per song, check-in every 7 days, 3 phones per account, 500 songs per phone). Any limit in `offline_download_permissions` replaces the default, the strictest of a song's permissions wins, and no licence outlives its agreement. |
+| Periodic validation, remote revocation | The phone checks in when opened, when internet returns and after songs. Expired, withdrawn or rejected songs are deleted from the phone; disputed songs and songs outside their territory are paused. A phone that never connects stops playing them at the check-in limit. |
+| Account verification | A password account, plus a random secret per phone (only its hash is stored). **The email address itself is not verified**, because no email service is connected; accounts are marked `email_checked: false`. |
+| Territory | The country is taken from the network by Barak's server and signed for the offline service. Requests that go around that server have no country and are refused. |
+| Event queue and synchronisation | Real playing time is recorded on the phone and sent at the next connection, each with its own id so it is stored once. |
+| Keeping is not a play | Keeping writes only a `downloads` row. A play is an `offline_plays` row, valid only if a licence covered it, it lasted 30 seconds, is no longer than the song, does not overlap another play and is not in the future. Others are kept with the reason they do not count. |
+| Separate fees | `downloads.fee_applies` marks downloads whose agreement asks for a separate fee. No amount is assumed. |
+
+**Files.** `supabase/migrations/0016_offline.sql`, `supabase/tests/offline.sql`, `supabase/functions/offline/`, `services/playback-worker/src/index.ts` (`/offline`), `services/listener-web/` (offline screens), `services/studio-web/studio.js` (help a listener), `android/.../Offline.kt`, `PlayerService.kt`, `MainActivity.kt`, `android/try_on_phone.py`.
+
+**Security notes.** Password tries and sign-ups are limited per address and per email, storing only hashes. Using a password or invitation link signs out every phone and session of that account, so nobody can wait inside an account opened with an artist's email. Limits of the design: a rooted phone, or someone recording the speaker, can still copy a song; a VPN can change the country.
+
+**Acceptance.** 29 database checks for this phase (173 in all); the live service tried with throwaway accounts, faked countries, a forged signature and a removed phone; emulator tests keep a song, play it without internet, confirm the file is not an MP3, and delete the account.
+
+**Outstanding.** The 30-second threshold and the default limits are working values, to be replaced by what each agreement says. A privacy notice reviewed by a lawyer is needed before a public launch, because listener accounts hold names and emails. Offline plays are not yet used in any royalty calculation (Phase 6).
