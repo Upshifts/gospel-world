@@ -5,6 +5,7 @@
 //   GET  /health                         storage configuration status
 //   GET  /catalogue                      songs cleared for the listener's country
 //   GET  /play?song_id=                  licence-checked, 5-minute playback link
+//   POST /offline                        the phone's offline account and licences, with its country signed here
 //   POST /job/links                      5-minute upload links for admins running transcodes
 
 const enc = new TextEncoder();
@@ -24,6 +25,8 @@ interface Env {
   B2_BUCKET: string;
   SUPABASE_URL: string;
 }
+
+const sealFrom = async (env: Env, said: string) => { if (!env.B2_APP_KEY) throw new Error("no key"); return hex(await hmac(await hmac(env.B2_APP_KEY, "barak-from"), said)); };
 
 // AWS Signature Version 4, query-string form, for Backblaze's S3-compatible API.
 async function presign(env: Env, method: "GET" | "PUT", key: string, seconds: number): Promise<string> {
@@ -147,6 +150,20 @@ export default {
       if (!r.ok) return json(r.status, await r.json().catch(() => ({ error: "not available" })));
       const { key } = (await r.json()) as { key: string };
       return json(200, { url: await presign(env, "GET", key, 300), expires_in: 300 });
+    }
+
+    // The offline service cannot see where a phone is, so this server tells it, signed, and confirms its own signature when asked.
+    if (url.pathname === "/offline" && request.method === "POST") {
+      const body = await request.arrayBuffer();
+      if (body.byteLength > 400_000) return json(413, { error: "size" });
+      const said = `${countryOf(request) || ""}|${request.headers.get("cf-connecting-ip") || "unknown"}|${Date.now() + 60_000}`;
+      const r = await fetch(env.SUPABASE_URL + "/functions/v1/offline", { method: "POST", headers: { "Content-Type": "application/json", "X-Barak-From": said + "|" + (await sealFrom(env, said)) }, body });
+      return new Response(r.body, { status: r.status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+    }
+    if (url.pathname === "/offline/from" && request.method === "POST") {
+      const said = (await request.text()).slice(0, 200), at = said.lastIndexOf("|"), what = said.slice(0, at);
+      const [a, b] = await Promise.all([sha256hex(said.slice(at + 1)), sealFrom(env, what).then(sha256hex)]);
+      return json(200, { ok: a === b && Number(what.split("|")[2]) > Date.now() });
     }
 
     if (url.pathname === "/job/links" && request.method === "POST") {

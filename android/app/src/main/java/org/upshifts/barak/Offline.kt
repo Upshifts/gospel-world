@@ -116,7 +116,7 @@ object Offline {
     private fun ask(action: String, o: JSONObject = JSONObject()): JSONObject {
         o.put("action", action)
         state.optJSONObject("phone")?.let { if (action != "signup" && action != "login") o.put("device", it.getString("device")).put("secret", it.getString("secret")) }
-        val c = try { (URL("${BuildConfig.API}/functions/v1/offline").openConnection() as HttpURLConnection).apply {
+        val c = try { (URL("https://${BuildConfig.HOST}/offline").openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"; doOutput = true; connectTimeout = 15_000; readTimeout = 30_000
             setRequestProperty("Content-Type", "application/json"); outputStream.use { it.write(o.toString().toByteArray()) }
         } } catch (e: IOException) { throw No("net") }

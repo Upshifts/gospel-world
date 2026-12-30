@@ -2,11 +2,13 @@
 // POST { action, ... }. The phone proves itself with "device" and "secret"; only the secret's hash is stored.
 //   nobody signed in:  signup, login
 //   a phone:           issue, check, phones, remove_phone, signout, delete_account
-// The country is the one the network reports for the request. Nothing the phone says can change it.
+// Phones reach this through Barak's own server, which signs the country and address it sees. Without that
+// signature the country is unknown and no song is given out. Nothing the phone says can change it.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!, SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const PUBLIC = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? Deno.env.get("SUPABASE_ANON_KEY")!;
+const GATEWAY = "https://gospel-world-playback.nnorest08.workers.dev";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -30,24 +32,30 @@ Deno.serve(async (req: Request) => {
 
 async function run(action: string, b: Record<string, unknown>, req: Request): Promise<unknown> {
   const db = client(SERVICE);
-  const c = (req.headers.get("cf-ipcountry") ?? "").toUpperCase(), country = /^[A-Z]{2}$/.test(c) && c !== "XX" && c !== "T1" ? c : null;
+  let country: string | null = null, ip = req.headers.get("cf-connecting-ip") ?? "unknown";
+  const said = req.headers.get("x-barak-from") ?? "";
+  if (/^[A-Z]{0,2}\|[^|]{3,60}\|\d{13}\|[0-9a-f]{64}$/.test(said)) {
+    const r = await fetch(GATEWAY + "/offline/from", { method: "POST", body: said }).then((x) => x.json()).catch(() => null);
+    if (r?.ok === true) { country = said.split("|")[0] || null; ip = said.split("|")[1]!; }
+  }
   const call = async (name: string, args: Record<string, unknown>) => { const { data, error } = await db.rpc(name, args); if (error) throw new Error(name + ": " + error.message); return data; };
 
   if (action === "signup" || action === "login") {
-    const email = text(b.email, 254).toLowerCase(), password = typeof b.password === "string" ? b.password : "", ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0]!.trim() || "unknown";
+    const email = text(b.email, 254).toLowerCase(), password = typeof b.password === "string" ? b.password : "";
     if (!EMAIL.test(email)) throw new Stop(400, "email");
     let user: string;
     if (action === "signup") {
       const name = text(b.name, 80);
       if (!name) throw new Stop(400, "name");
       if (password.length < 10 || password.length > 72) throw new Stop(400, "password");
-      if (!await call("offline_attempt", { p_key: await sha(SERVICE.slice(-24) + "|ip|" + ip), p_kind: "signup", p_max: 5 })) throw new Stop(429, "busy");
+      // Whole neighbourhoods can share one address on mobile networks, so the limit per address is generous.
+      if (!await call("offline_attempt", { p_key: await sha(SERVICE.slice(-24) + "|ip|" + ip), p_kind: "signup", p_max: 40 })) throw new Stop(429, "busy");
       // Marked as usable without a letter to the address. It gives access to nothing but this listener's own songs.
       const { data, error } = await db.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { display_name: name, email_checked: false } });
       if (error || !data.user) throw new Stop(400, /already|exists/i.test(error?.message ?? "") ? "exists" : "password");
       user = data.user.id;
     } else {
-      if (!await call("offline_attempt", { p_key: await sha(SERVICE.slice(-24) + "|ip|" + ip), p_kind: "login", p_max: 20 }) ||
+      if (!await call("offline_attempt", { p_key: await sha(SERVICE.slice(-24) + "|ip|" + ip), p_kind: "login", p_max: 60 }) ||
           !await call("offline_attempt", { p_key: await sha(SERVICE.slice(-24) + "|mail|" + email), p_kind: "login", p_max: 8 })) throw new Stop(429, "busy");
       const asker = client(PUBLIC), { data, error } = await asker.auth.signInWithPassword({ email, password });
       if (error || !data.user) throw new Stop(400, "creds");
