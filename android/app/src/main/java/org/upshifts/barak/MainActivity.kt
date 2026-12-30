@@ -118,7 +118,12 @@ class MainActivity : ComponentActivity() {
         }
         web.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(v: WebView, r: WebResourceRequest) = local(r)
-            override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean = r.url.scheme != "https" || r.url.host != BuildConfig.HOST
+            // Barak's own pages open here. Any other secure link a person taps opens in their browser.
+            override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean {
+                if (r.url.scheme == "https" && r.url.host == BuildConfig.HOST) return false
+                if (r.url.scheme == "https" && r.isForMainFrame) runCatching { startActivity(Intent(Intent.ACTION_VIEW, r.url)) }
+                return true
+            }
             override fun onReceivedError(v: WebView, r: WebResourceRequest, e: WebResourceError) {
                 if (r.isForMainFrame && !offline) { offline = true; v.post { v.loadUrl("$origin/") } }
             }

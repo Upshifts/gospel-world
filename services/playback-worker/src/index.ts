@@ -1,6 +1,7 @@
 // Listener playback and transcoding links. Holds the Backblaze B2 key as Cloudflare
 // secrets (B2_KEY_ID, B2_APP_KEY). It never stores a key in code.
 //   GET  /, /app.js, /icon-512.png      listener app (services/listener-web), pinned by commit and hash
+//   GET  /studio, /studio.js            pages for artists, labels and rights admins (services/studio-web)
 //   GET  /health                         storage configuration status
 //   GET  /catalogue                      songs cleared for the listener's country
 //   GET  /play?song_id=                  licence-checked, 5-minute playback link
@@ -66,6 +67,8 @@ const APP_COMMIT = "3e75e75d2d58a6bb6f50fd843155b61ba6965650";
 const FILES: Record<string, [path: string, sha256: string, type: string]> = {
   "/": ["services/listener-web/index.html", "7b9046a8e2fbf8bf4fe5c4de8f5b094e05ce773932622bf00bc8a39cdfe0ea4d", "text/html; charset=utf-8"],
   "/app.js": ["services/listener-web/app.js", "7956f74f56f6596ca037798243dea79ecf0224627a638301b04eac1fc056e4e2", "application/javascript; charset=utf-8"],
+  "/studio": ["services/studio-web/studio.html", "ac426a3492ef3f3762f220a33f1014d783c2ac4fe12ba483f6e9ad4e0c52b220", "text/html; charset=utf-8"],
+  "/studio.js": ["services/studio-web/studio.js", "34143ef1672f638de0ad4bb2fe7f183a51f728d8f4f77b936f1950a10b49b606", "application/javascript; charset=utf-8"],
   "/icon-512.png": ["services/listener-web/icon-512.png", "7ff922130eb8d5f5bb95b8c459f08f7e6daafb8ea001001bd2f6eecc78dfa536", "image/png"],
   "/icon-full.png": ["services/listener-web/icon-full.png", "77ed85eb1cd9789290d4d2f9ad9e4aac005d19e0a32c66bcdf788951bd3c7ae8", "image/png"],
 };

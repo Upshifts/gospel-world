@@ -74,3 +74,14 @@ Recordings and compositions are checked separately and limited to MZ, ZW, ZA, NG
 - South Africa: Sol Plaatje's 1923 "Nkosi Sikelel' iAfrika" is marked public domain on Wikimedia Commons; the download was refused by the site's rate limit.
 - Mozambique and Zimbabwe: no recording found that is clearly free. Later archive recordings (Hugh Tracey / ILAM) are not cleared.
 - British hymns whose tune could not be identified from the record.
+
+---
+
+# Phase 4: artist and label portals
+**Files:** `services/studio-web/`, `supabase/functions/portal/`, `supabase/migrations/0015_portals.sql`, `supabase/tests/portal.sql`, plus a link in the listener app and an Android change that opens outside links in the browser.
+**How people join:** they ask at `/studio`; a rights admin approves and sends a one-time private link. No email service is needed.
+**Security:** invitation codes are stored only as hashes and expire in 7 days; uploads go to private storage and the real file type is checked on the server; an artist sees only their own songs and a label only the artists it manages; nobody can approve their own song without the admin role; a new artist's name stays hidden until their first song is approved; a report never blocks a song until an admin decides.
+**Tests:** portal and review rules 43, licence engine 42, rights and access 48, audio 11, all passing on a clean database; the whole journey from request to approval and withdrawal walked through in a browser against that database.
+**Not in this phase:** plays, statements and payments (Phase 6), offline downloads (Phase 5), the formal claims procedure (Phase 8), cover pictures.
+**Legal dependencies:** a lawyer should review the declaration text (version 2026-12) and write the agreement that labels and royalty artists must sign.
+**Accepted when:** no song is published without a signed declaration, the papers its answers require, and four checks confirmed by a named admin.
