@@ -67,3 +67,10 @@
 
 ## Public-domain songs
 Recordings and compositions are checked separately and limited to MZ, ZW, ZA, NG, GB and US, the countries that were checked. Ghana and all others stay closed until checked. The check was made by Claude at the owner's request. It is research, not legal advice, and a lawyer has not reviewed it.
+
+**Published 30 December 2026 (112 songs):** Spirituals 29, Old Hymns: America 54, Old Hymns: Britain 29. Sources: Library of Congress National Jukebox and the Internet Archive.
+**Not published:**
+- Nigeria: Rev. J. J. Ransome-Kuti's 1922 Yoruba hymns are old enough, but no openly available copy of the audio was found.
+- South Africa: Sol Plaatje's 1923 "Nkosi Sikelel' iAfrika" is marked public domain on Wikimedia Commons; the download was refused by the site's rate limit.
+- Mozambique and Zimbabwe: no recording found that is clearly free. Later archive recordings (Hugh Tracey / ILAM) are not cleared.
+- British hymns whose tune could not be identified from the record.
