@@ -117,7 +117,7 @@ for name in ("Morning", "Sinai", "New Jerusalem"):
     tap("^Themes"); ok = tap("^" + name); time.sleep(1)
     if name == "Sinai": shot("2-themes")
     tap("^Done"); time.sleep(1); shot("2-" + name.replace(" ", "-")); check("theme: " + name, bool(ok))
-tap("^Search"); tap("^Songs, artists or albums$|artists or albums"); adb("input text balm"); time.sleep(3); adb("input keyevent 111"); time.sleep(1); shot("3-search")
+tap("^Search"); tap("Fisk Jubilee Singers"); time.sleep(1); shot("3-artist")
 tap("There Is a Balm in Gilead"); time.sleep(7)
 ok, what = playing(); check("plays a published song", ok and "Balm" in (what or ""), what); shot("3-published")
 adb("cmd media_session dispatch pause")
