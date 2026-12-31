@@ -138,3 +138,27 @@ A month can be closed from the 8th of the next month, so phones that were offlin
 **Acceptance.** 39 database checks against figures worked out by hand (212 in all), a whole quarter walked through in a browser as owner and as artist, and the live service tried with changed, reused, hurried and forged tickets.
 
 **Outstanding.** No paying agreement exists yet, so nothing is owed. The legal entity, the agreement template, tax withholding rules for each country and society tariffs all need professional advice before the first payment. `revenue_share` needs a written definition of the income it is taken from.
+
+## Phase 7: donations and the Music Rights Fund
+
+**Three pots in each currency.** General money, money given for a named purpose, and the Music Rights Fund. Royalties can only be promised from the Fund.
+
+| Rule in the specification | How it is met |
+|---|---|
+| Donations, church gifts, sponsorships, grants | `donations` holds every amount received, by kind of giver. Grants and sponsorships are written promises in `funding_agreements` (kind `grant` or `sponsorship`) and count only when money arrives. |
+| Restricted is never treated as unrestricted | The giver's condition is fixed when recorded, and a written agreement's condition overrides what is typed. A gift with a purpose can only be spent by naming that gift, up to what is left of it. A gift for artists goes to the Fund and can never move to general money. |
+| Yearly budget for the Fund | `fund_budgets`: the most general money that may move to the Fund in a year. No budget, no move. |
+| No promises beyond the money | A month's fund cannot be set above what is free, and a month cannot be closed if everything it adds is more than the Fund holds. A positive correction is checked too. |
+| Minimum guarantees funded and recorded | The guaranteed amount must be put aside in the Fund before any month of that agreement can be closed. It is then used only for that agreement. |
+| Running costs apart from rights liabilities | `operating_expenses` cannot touch the Fund. Unpaid and paid royalties are shown separately. |
+| Auditable | Gifts, spending and moves cannot be edited or deleted. A bounced gift or failed payment gets an opposite record with the reason. Gift numbers have no gaps. Every action is in the audit log. |
+
+An earned royalty is taken from the Fund when its month closes, not when it is paid, so money already owed cannot be promised twice.
+
+**Files.** `supabase/migrations/0018_music_rights_fund.sql`, `supabase/tests/funds.sql`, `services/studio-web/studio.js`.
+
+**Security notes.** Only rights admins can read or write any of this. Donor names are kept only if given; no emails, phone numbers or card or bank details are stored.
+
+**Acceptance.** 27 database checks (239 in all), including attempts to overspend, to use a restricted gift for something else, to record a gift twice, and to promise more than the Fund holds; the pages walked through in a browser in both languages.
+
+**Outstanding.** Barak does not collect donations: that needs a registered organisation, a bank or payment account in its name, and rules on fundraising in each country. A donation number here is a bookkeeping number, not a tax receipt. If royalties are earned in one currency and paid in another, the difference in exchange rate on the payment day is not yet recorded as a gain or loss; an accountant should say how it should be.

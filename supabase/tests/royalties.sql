@@ -47,6 +47,8 @@ begin
   insert into public.stream_events (ticket, song_id, country_code, started_at, listened_ms, qualified, reason, session_hash) values (gen_random_uuid(), s1, 'MZ', '2026-01-10', 9000, false, 'too short', repeat('b', 64));
 
   perform set_config('request.jwt.claims', json_build_object('sub', adm, 'role', 'authenticated')::text, true); set local role authenticated;
+  perform public.admin_fund_add('donation', '{"day":"2026-01-02","type":"foundation","who":"Test Trust","currency":"USD","amount":20000,"restriction":"music_rights","method":"Bank","reference":"R-1"}');
+  perform public.admin_fund_add('reserve', jsonb_build_object('day', '2026-01-02', 'currency', 'USD', 'amount', 600, 'agreement', a6, 'note', 'Guarantee for ROY-6'));
   -- nothing can be closed until every contract has its terms, money and payee
   r := public.admin_royalty_month('2026-01-01');
   if (select count(*) from jsonb_array_elements(r->'problems') p where p->>'code' = 'terms') = 6 and r->>'plays' = '10' and r->'refused'->>'too short' = '1' then passes := passes + 1; else fails := fails || 'Y01 ' || r::text; end if;
