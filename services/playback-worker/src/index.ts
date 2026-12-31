@@ -6,6 +6,7 @@
 //   GET  /catalogue                      songs cleared for the listener's country
 //   GET  /play?song_id=                  licence-checked, 5-minute playback link
 //   POST /offline                        the phone's offline account and licences, with its country signed here
+//   POST /heard                          { ticket, ms }: a play that was listened to
 //   POST /job/links                      5-minute upload links for admins running transcodes
 
 const enc = new TextEncoder();
@@ -149,7 +150,9 @@ export default {
       const r = await fetch(env.SUPABASE_URL + "/functions/v1/play-key?" + qs.toString());
       if (!r.ok) return json(r.status, await r.json().catch(() => ({ error: "not available" })));
       const { key } = (await r.json()) as { key: string };
-      return json(200, { url: await presign(env, "GET", key, 300), expires_in: 300 });
+      // One ticket for one play, saying what was opened, where and when. Without it no play is counted.
+      const said = `${country}|${songId.toLowerCase()}|${crypto.randomUUID()}|${Date.now()}`;
+      return json(200, { url: await presign(env, "GET", key, 300), expires_in: 300, ticket: said + "|" + (await sealFrom(env, "play|" + said)) });
     }
 
     // The offline service cannot see where a phone is, so this server tells it, signed, and confirms its own signature when asked.
@@ -160,8 +163,21 @@ export default {
       const r = await fetch(env.SUPABASE_URL + "/functions/v1/offline", { method: "POST", headers: { "Content-Type": "application/json", "X-Barak-From": said + "|" + (await sealFrom(env, said)) }, body });
       return new Response(r.body, { status: r.status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
     }
+    // A play that was really listened to. The ticket proves the song and the start; the database decides if it counts.
+    if (url.pathname === "/heard" && request.method === "POST") {
+      const b = (await request.json().catch(() => null)) as { ticket?: unknown; ms?: unknown } | null, ms = Math.round(Number(b?.ms));
+      const m = /^(([A-Z]{0,2})\|([0-9a-f-]{36})\|([0-9a-f-]{36})\|(\d{13}))\|([0-9a-f]{64})$/.exec(String(b?.ticket ?? ""));
+      if (!m || !(ms >= 0 && ms < 86_400_000)) return json(400, { error: "ticket" });
+      const [a, c] = await Promise.all([sha256hex(m[6]!), sealFrom(env, "play|" + m[1]).then(sha256hex)]);
+      if (a !== c) return json(400, { error: "ticket" });
+      // Tells repeats apart for a day. The address itself is never stored.
+      const who = await sealFrom(env, ["who", new Date().toISOString().slice(0, 10), request.headers.get("cf-connecting-ip") ?? "", request.headers.get("user-agent") ?? ""].join("|"));
+      const said = `${m[2]}|-|${Date.now() + 60_000}|${m[3]}|${m[4]}|${m[5]}|${ms}|${who}`;
+      const r = await fetch(env.SUPABASE_URL + "/functions/v1/heard", { method: "POST", headers: { "X-Barak-From": said + "|" + (await sealFrom(env, said)) } });
+      return json(r.ok ? 200 : 503, r.ok ? { ok: true } : { error: "later" });
+    }
     if (url.pathname === "/offline/from" && request.method === "POST") {
-      const said = (await request.text()).slice(0, 200), at = said.lastIndexOf("|"), what = said.slice(0, at);
+      const said = (await request.text()).slice(0, 400), at = said.lastIndexOf("|"), what = said.slice(0, at);
       const [a, b] = await Promise.all([sha256hex(said.slice(at + 1)), sealFrom(env, what).then(sha256hex)]);
       return json(200, { ok: a === b && Number(what.split("|")[2]) > Date.now() });
     }

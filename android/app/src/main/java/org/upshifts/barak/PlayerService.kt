@@ -29,7 +29,7 @@ class PlayerService : MediaSessionService() {
         super.onCreate()
         Offline.start(this)
         val plain = DefaultDataSource.Factory(this)
-        val sources = DataSource.Factory { SongSource(plain.createDataSource()) { id, kept -> if (kept) fromKept.add(id) else fromKept.remove(id) } }
+        val sources = DataSource.Factory { SongSource(plain.createDataSource()) { id, ticket -> if (ticket == null) fromKept.add(id) else { fromKept.remove(id); Heard.opened(id, ticket) } } }
         val player = ExoPlayer.Builder(this)
             .setMediaSourceFactory(DefaultMediaSourceFactory(this).setDataSourceFactory(sources))
             .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
@@ -42,7 +42,7 @@ class PlayerService : MediaSessionService() {
                 if (state == Player.STATE_ENDED) { heard(playing); player.pause(); player.seekTo(0, 0) }
             }
             override fun onPlayerError(error: PlaybackException) { heard(player.currentMediaItem?.mediaId); player.pause() }
-            // Only time really spent playing is counted, and only for songs read from the kept copy.
+            // Only time really spent playing is counted.
             override fun onIsPlayingChanged(on: Boolean) {
                 val now = SystemClock.elapsedRealtime()
                 if (on) { if (listened == 0L && since == 0L) started = System.currentTimeMillis(); since = now }
@@ -65,7 +65,7 @@ class PlayerService : MediaSessionService() {
     private var listened = 0L
     private fun heard(id: String?) {
         if (since > 0) { listened += SystemClock.elapsedRealtime() - since; since = 0 }
-        if (id != null && id in fromKept) Offline.played(id, started, listened, true)
+        if (id != null) { if (id in fromKept) Offline.played(id, started, listened, true) else Heard.played(id, listened) }
         listened = 0
         Offline.check()
     }

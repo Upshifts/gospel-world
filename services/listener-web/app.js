@@ -755,6 +755,18 @@ function start(arr, i, from, key) { base = arr.slice(); var s = arr[i]; queue = 
 function flipShuffle() { shuffle = !shuffle; save("shuffle", shuffle); var s = cur(); if (s) { queue = shuffle ? mix(base, s) : base.slice(); pos = queue.indexOf(s); if (phone) resend(); paintFull(); } paint(); }
 function toast(m) { var e = $("toast"); e.textContent = m; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { e.hidden = true; }, 4500); }
 function resend() { sentQueue = queue; tell({ do: "around", items: queue.map(item), index: pos }); }
+// Counting plays for the people who own the songs. Only time really spent listening, and only for songs from Barak.
+var play1 = null; // { id, ticket, ms, since }
+function hear(on) { if (!play1) return; var now = performance.now(); if (on) { if (play1.since == null) play1.since = now; } else if (play1.since != null) { play1.ms += now - play1.since; play1.since = null; } }
+function heardIt() {
+  hear(false); var x = play1; play1 = null; if (!x || !x.ticket || x.ms < 5000) return;
+  var b = JSON.stringify({ ticket: x.ticket, ms: Math.round(x.ms) });
+  try { if (navigator.sendBeacon && navigator.sendBeacon("/heard", b)) return; } catch (e) {}
+  fetch("/heard", { method: "POST", body: b, keepalive: true }).catch(function () {});
+}
+["pause", "waiting", "ended", "error", "emptied"].forEach(function (e) { au.addEventListener(e, function () { hear(false); }); });
+au.addEventListener("playing", function () { hear(true); });
+addEventListener("pagehide", heardIt);
 // Links from /play last five minutes, so a fresh one is fetched whenever an old one stops working.
 function open(at) {
   var s = cur(), me = ++ticket; if (!s) return;
@@ -764,6 +776,7 @@ function open(at) {
     return;
   }
   want = true; busy = true; au.pause(); paintFull(); paint(); meta(s);
+  if (!at || !play1 || play1.id !== s.id) { heardIt(); play1 = s.local ? null : { id: s.id, ticket: null, ms: 0, since: null }; }
   function ready(url, until) {
     linkAt = until; au.src = url; if (at) au.addEventListener("loadedmetadata", function () { if (me === ticket) au.currentTime = at; }, { once: true });
     if (want) go(); else { busy = false; paint(); }
@@ -773,6 +786,7 @@ function open(at) {
   fetch("/play?song_id=" + encodeURIComponent(s.id)).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); }).then(function (r) {
     if (me !== ticket) return;
     if (!r.ok || !r.d.url) { stop(t("noPlay")); return; }
+    if (play1 && !play1.ticket) play1.ticket = r.d.ticket;
     ready(r.d.url, Date.now());
   }).catch(function () { if (me === ticket) stop(t("noNet")); });
 }
@@ -790,7 +804,7 @@ function step(d, auto) {
   if (d < 0 && clockNow() > 3) { seek(0); return; }
   if (auto && repeat === 2) { retried = false; open(0); return; }
   var n = pos + d;
-  if (n >= queue.length) { if (!repeat && auto) { pos = 0; ticket++; au.removeAttribute("src"); au.load(); stop(); paintFull(); return; } n = 0; }
+  if (n >= queue.length) { if (!repeat && auto) { heardIt(); pos = 0; ticket++; au.removeAttribute("src"); au.load(); stop(); paintFull(); return; } n = 0; }
   if (n < 0) n = queue.length - 1;
   pos = n; retried = false; open(0);
 }

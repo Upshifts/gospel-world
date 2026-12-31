@@ -201,12 +201,13 @@ object Offline {
     }
 
     /** The same licence-checked, five-minute link that streaming uses. */
-    fun link(id: String): String {
+    fun link(id: String): String = opened(id).getString("url")
+    fun opened(id: String): JSONObject {
         val c = URL("https://${BuildConfig.HOST}/play?song_id=$id").openConnection() as HttpURLConnection
         c.connectTimeout = 10_000; c.readTimeout = 10_000
         try {
             if (c.responseCode != 200) throw IOException("not available")
-            return JSONObject(c.inputStream.bufferedReader().readText()).getString("url")
+            return JSONObject(c.inputStream.bufferedReader().readText())
         } finally { c.disconnect() }
     }
 
@@ -296,7 +297,7 @@ object Offline {
 
 /** Reads "barak://song/<id>" from the kept copy when there is a current one, and from the internet otherwise. */
 @OptIn(UnstableApi::class)
-class SongSource(private val other: DataSource, private val onOpen: (String, Boolean) -> Unit) : DataSource {
+class SongSource(private val other: DataSource, private val onOpen: (String, String?) -> Unit) : DataSource {
     private var kept: Offline.Opened? = null
     private var left = 0L
     private var at: Uri? = null
@@ -307,8 +308,12 @@ class SongSource(private val other: DataSource, private val onOpen: (String, Boo
         if (spec.uri.scheme != "barak") return other.open(spec)
         val id = spec.uri.lastPathSegment ?: throw IOException("song")
         val k = Offline.openAt(id, spec.position)
-        onOpen(id, k != null)
-        if (k == null) return other.open(spec.withUri(Uri.parse(Offline.link(id))))
+        if (k == null) {
+            val o = Offline.opened(id)
+            onOpen(id, o.optString("ticket"))
+            return other.open(spec.withUri(Uri.parse(o.getString("url"))))
+        }
+        onOpen(id, null)
         kept = k; at = spec.uri
         left = if (spec.length == C.LENGTH_UNSET.toLong()) k.left else minOf(spec.length, k.left)
         return left

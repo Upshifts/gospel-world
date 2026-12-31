@@ -11,8 +11,8 @@ android {
         applicationId = "org.upshifts.gospelworld"
         minSdk = 24
         targetSdk = 36
-        versionCode = 11
-        versionName = "2.5.0"
+        versionCode = 12
+        versionName = "2.6.0"
         buildConfigField("String", "HOST", "\"gospel-world-playback.nnorest08.workers.dev\"")
     }
     buildFeatures { buildConfig = true }
