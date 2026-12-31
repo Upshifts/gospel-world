@@ -110,3 +110,31 @@ The same journey was then run on the live service with a marked test artist, who
 **Acceptance.** 29 database checks for this phase (173 in all); the live service tried with throwaway accounts, faked countries, a forged signature and a removed phone; emulator tests keep a song, play it without internet, confirm the file is not an MP3, and delete the account.
 
 **Outstanding.** The 30-second threshold and the default limits are working values, to be replaced by what each agreement says. A privacy notice reviewed by a lawyer is needed before a public launch, because listener accounts hold names and emails. Offline plays are not yet used in any royalty calculation (Phase 6).
+
+## Phase 6: counted plays, royalties, statements
+
+**Counting comes first.** Online plays were not counted before this phase. Now every song link carries a ticket signed by Barak's server, naming the song, the country and the start time. A finished play is reported with its ticket. It counts once, and only if at least 30 seconds were heard, the time really passed, it is no longer than the song, and the same phone has not repeated it more than 20 times that day. Other plays are kept with the reason. No address or account is stored, only a code that changes every day. Offline plays keep their Phase 5 rules.
+
+**From plays to money**
+
+| Rule in the specification | How it is met |
+|---|---|
+| Every contract has its own model; no universal rate | `royalty_terms`, entered from the signed agreement with a note of where it says so, versioned by month. No default figure exists anywhere. A month cannot be closed while a paying agreement has no terms. |
+| Pool formula | fund × (track's plays ÷ all plays in the fund) × agreed percentage, separately for recording, performance and song writing |
+| Yearly fees, guarantees, income shares, per-play and society fees, offline copy fees | Yearly amounts in twelfths from the agreement's own day; guarantees topped up once, when the contract year ends, and only if funding is named; income shares from a recorded figure and source |
+| Do not promise more than is funded | A fund exists only as an amount with its source. Amounts are cut, never rounded up, so lines cannot exceed it. |
+| Do not pay the same entitlement twice | Unique records per month and right; a month closes once; each play is marked with the month that used it; promising more than 100% of a right blocks the month; a payment reference can be used once per person |
+| Currency, tax, minimums, carry-forward | Rate with date and source (within 45 days of month end); withholding needs a stated rule; unpaid balances carry into the next statement |
+| Corrections and audit | Closed months, statements, lines and payments cannot be edited or deleted, even by the server. Mistakes are fixed by a visible correction or reversal. Every action is in the audit log with the person's name. |
+| Disputes | Money for a disputed song is held until the claim is settled |
+| Artists see only their own | `portal_royalties()` and `royalty_statement()` check the owner; tables are readable by rights admins only |
+
+A month can be closed from the 8th of the next month, so phones that were offline can report. A play that arrives later counts in the next open month.
+
+**Files.** `supabase/migrations/0017_royalties.sql`, `supabase/tests/royalties.sql`, `supabase/functions/heard/`, `services/playback-worker/src/index.ts` (`/play` tickets, `/heard`), `services/listener-web/app.js`, `services/studio-web/` (Plays and royalties, statements), `android/.../Heard.kt`, `PlayerService.kt`, `Offline.kt`.
+
+**Security notes.** Barak never moves money and never stores bank details: payments are recorded after they are made elsewhere. Someone patient enough can still leave songs playing to raise a count; the daily limits reduce it and unusual counts should be looked at before closing a month. Plays from app versions before 2.6.0 are not counted.
+
+**Acceptance.** 39 database checks against figures worked out by hand (212 in all), a whole quarter walked through in a browser as owner and as artist, and the live service tried with changed, reused, hurried and forged tickets.
+
+**Outstanding.** No paying agreement exists yet, so nothing is owed. The legal entity, the agreement template, tax withholding rules for each country and society tariffs all need professional advice before the first payment. `revenue_share` needs a written definition of the income it is taken from.
