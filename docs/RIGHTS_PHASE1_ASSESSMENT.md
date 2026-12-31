@@ -162,3 +162,29 @@ An earned royalty is taken from the Fund when its month closes, not when it is p
 **Acceptance.** 27 database checks (239 in all), including attempts to overspend, to use a restricted gift for something else, to record a gift twice, and to promise more than the Fund holds; the pages walked through in a browser in both languages.
 
 **Outstanding.** Barak does not collect donations: that needs a registered organisation, a bank or payment account in its name, and rules on fundraising in each country. A donation number here is a bookkeeping number, not a tax receipt. If royalties are earned in one currency and paid in another, the difference in exchange rate on the payment day is not yet recorded as a gain or loss; an accountant should say how it should be.
+
+## Phase 8: copyright cases, history and reports
+
+**Cases.** Anyone can report a song at `/studio#/report`, without an account. Every complaint gets a number, a private link to follow it, and a record that nobody can edit.
+
+| Rule in the specification | How it is met |
+|---|---|
+| Disputes, unauthorised uploads, samples, ended licences, expired rights, takedown requests | One kind each in `copyright_claims`. Agreements can be ended early on the Agreements page; songs nothing else covers stop at once. Expiry was already automatic (Phase 3). |
+| Counter-notifications | The artist can answer with a signed statement, also after a takedown. Both sides see it; Barak decides. |
+| Restrict recordings while serious disputes are investigated | A rights admin pauses the song: it stops everywhere, kept copies stop at the next check, and its royalties are held (Phase 6). A complaint alone does not pause a song, because one false report could silence an artist. |
+| After a decision | Upheld: the song is taken down. Reversed: it returns only if every permission still holds. |
+| Complete audit trail | `claim_events` for each case; `admin_audit_log` for everything, shown on the History page with who, when, and before and after. |
+
+**Reports.** Catalogue size, cleared, pending and disputed songs, countries covered, agreements and those ending within 90 days, cases, plays online, offline and refused, royalties by month, paid and unpaid, earnings by artist and label, donations, running costs and the Fund. Each can be downloaded as a CSV file.
+
+**Files.** `supabase/migrations/0019_claims_history_reports.sql` (live as `copyright_cases` and `history_and_reports`), `supabase/tests/claims.sql`, `supabase/functions/claims/`, `services/studio-web/`, `services/listener-web/app.js` (report link).
+
+**Security notes.** The email and phone number of a person who complains are kept apart from the case, are seen only by rights admins, never enter the permanent history and can be removed. The artist sees the name and the complaint, nothing more. Reports are limited to 5 a day from one address and 200 a day in all. The older `copyright_reports` table was never used and is replaced by these cases.
+
+**Acceptance.** 27 database checks (266 in all) and a complaint walked from report to decision by three people in a browser.
+
+**Outstanding legal dependencies.** Barak sets no legal deadlines: the time allowed for answers, the wording of the declaration and of counter-notices, and where notices must be sent differ by country (for example the DMCA in the United States needs a registered agent) and need a lawyer. Barak has no email service, so nobody is notified: rights admins must look at the Cases page, and people who complain must keep their link.
+
+## The eight phases together
+
+Every phase is built, tested and live. What still stands between Barak and a public launch with modern artists is not code: a registered legal entity, a lawyer's review of the agreement, declarations and privacy notice, tax advice for payments, a payment account for donations, and an email service.

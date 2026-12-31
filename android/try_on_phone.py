@@ -154,7 +154,7 @@ check("deleted songs leave the phone", "later" not in adb("ls /sdcard/Download")
 adb(f"am force-stop {PKG}"); adb("svc wifi disable"); adb("svc data disable"); time.sleep(3)
 adb(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
 check("opens without internet", bool(wait("Demo Singer", 40))); shot("9-offline")
-tap("^Library"); tap("^Offline"); shot("9-kept"); tap("There Is a Balm in Gilead"); time.sleep(36)
+tap("^Library"); tap("^Offline"); shot("9-kept"); tap("There Is a Balm in Gilead"); time.sleep(20) # under 30 seconds, so a test never counts as a play
 ok, what = playing(); check("plays the kept song without internet", ok and "Balm" in (what or ""), what); shot("9-kept-playing")
 adb("cmd media_session dispatch pause")
 if "root" in sh("adb", "root"):
