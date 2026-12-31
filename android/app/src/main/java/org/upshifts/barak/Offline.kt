@@ -60,6 +60,7 @@ object Offline {
         state = runCatching { JSONObject(String(unseal(stateFile().readBytes()))) }.getOrElse { JSONObject() }
         // Files without a licence, or half finished, are of no use to anyone.
         folder().listFiles()?.forEach { if (it.name != "state" && !(it.name.endsWith(".b") && songs().has(it.name.removeSuffix(".b")))) it.delete() }
+        finish()
     }
 
     private fun folder() = File(app.filesDir, "offline").apply { mkdirs() }
@@ -134,7 +135,7 @@ object Offline {
     /** The account ended here or on another phone: the songs go with it. */
     @Synchronized private fun forgetPhone() {
         songs().keys().asSequence().toList().forEach { songFile(it).delete() }
-        state.remove("phone"); state.put("songs", JSONObject()); state.put("plays", JSONArray()); getting.clear(); runCatching { save() }
+        state.remove("phone"); state.remove("now"); state.put("songs", JSONObject()); state.put("plays", JSONArray()); getting.clear(); runCatching { save() }
     }
 
     fun join(o: JSONObject) = work {
@@ -145,7 +146,8 @@ object Offline {
     fun phones() = work { val r = ask("phones"); main.post { tell?.invoke(r.put("type", "phones")) } }
     fun removePhone(id: String) = work { ask("remove_phone", JSONObject().put("phone", id)); val r = ask("phones"); main.post { tell?.invoke(r.put("type", "phones")) } }
     fun leave(password: String?) = work {
-        if (password == null) { runCatching { sendPlays() }; ask("signout") } else ask("delete_account", JSONObject().put("password", password))
+        synchronized(this) { finish() }; runCatching { sendPlays() }
+        if (password == null) { ask("signout") } else ask("delete_account", JSONObject().put("password", password))
         forgetPhone(); show()
     }
 
@@ -251,12 +253,19 @@ object Offline {
             synchronized(this) { state.put("plays", JSONArray((some.length() until plays().length()).map { plays().getJSONObject(it) })); save() }
         }
     }
-    /** A play from a kept song. The server decides whether it counts. */
-    @Synchronized fun played(id: String, started: Long, ms: Long) {
-        if (state.optJSONObject("phone") == null || ms < 5_000) return
-        if (plays().length() < 5_000) plays().put(JSONObject().put("id", UUID.randomUUID().toString()).put("song", id).put("started", started).put("ms", ms))
+    /**
+     * A play from a kept song. Saved each time it pauses, so closing the app loses nothing, and
+     * queued once it is over. The server decides whether it counts.
+     */
+    @Synchronized fun played(id: String, started: Long, ms: Long, over: Boolean) {
+        if (state.optJSONObject("phone") == null) return
+        val now = state.optJSONObject("now")
+        if (now != null && (now.optString("song") != id || now.optLong("started") != started)) finish()
+        if (ms >= 5_000) state.put("now", (state.optJSONObject("now") ?: JSONObject().put("id", UUID.randomUUID().toString()).put("song", id).put("started", started)).put("ms", ms))
+        if (over) finish()
         touch(); runCatching { save() }
     }
+    private fun finish() { state.optJSONObject("now")?.let { if (plays().length() < 5_000) plays().put(it) }; state.remove("now") }
 
     // ---- reading -------------------------------------------------------------------
     private fun b64(b: ByteArray) = Base64.encodeToString(b, Base64.NO_WRAP)

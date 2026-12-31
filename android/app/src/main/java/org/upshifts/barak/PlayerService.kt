@@ -46,7 +46,7 @@ class PlayerService : MediaSessionService() {
             override fun onIsPlayingChanged(on: Boolean) {
                 val now = SystemClock.elapsedRealtime()
                 if (on) { if (listened == 0L && since == 0L) started = System.currentTimeMillis(); since = now }
-                else if (since > 0) { listened += now - since; since = 0 }
+                else if (since > 0) { listened += now - since; since = 0; playing?.let { if (it in fromKept) Offline.played(it, started, listened, false) } }
             }
             override fun onMediaItemTransition(item: MediaItem?, reason: Int) { heard(playing); playing = item?.mediaId; if (player.isPlaying) { since = SystemClock.elapsedRealtime(); started = System.currentTimeMillis() } }
         })
@@ -65,7 +65,7 @@ class PlayerService : MediaSessionService() {
     private var listened = 0L
     private fun heard(id: String?) {
         if (since > 0) { listened += SystemClock.elapsedRealtime() - since; since = 0 }
-        if (id != null && id in fromKept) Offline.played(id, started, listened)
+        if (id != null && id in fromKept) Offline.played(id, started, listened, true)
         listened = 0
         Offline.check()
     }
